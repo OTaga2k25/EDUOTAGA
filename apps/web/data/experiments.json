@@ -8883,5 +8883,258 @@
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "plant-pigment-chromatography",
+    "slug": "plant-pigment-chromatography",
+    "title": "Separation of Plant Pigments by Paper Chromatography",
+    "subjectId": "plant-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Prepare a spinach leaf extract, develop a paper chromatogram, identify four illustrative pigment bands and measure their Rf values.",
+    "theory": "Ascending paper chromatography separates pigments through differences in their interactions with the mobile solvent and stationary paper phase. Solvent moves by capillary action. Chlorophyll a, chlorophyll b and carotenoids are separated into bands. Rf = distance travelled by pigment centre / distance travelled by solvent front, both from the origin. Rf is dimensionless and depends on experimental conditions. The virtual solvent system and separation are illustrative.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare extract",
+        "description": "Grind green leaves with extraction solvent and filter."
+      },
+      {
+        "order": 2,
+        "title": "Spot paper",
+        "description": "Mark a pencil origin; apply a small concentrated spot and allow it to dry."
+      },
+      {
+        "order": 3,
+        "title": "Develop chromatogram",
+        "description": "Suspend the lower end in solvent, keeping origin above solvent; cover chamber."
+      },
+      {
+        "order": 4,
+        "title": "Mark front",
+        "description": "Stop before solvent reaches paper top; remove and promptly mark solvent front."
+      },
+      {
+        "order": 5,
+        "title": "Measure",
+        "description": "Measure pigment band centres and solvent front from origin."
+      },
+      {
+        "order": 6,
+        "title": "Calculate Rf",
+        "description": "Identify bands provisionally by colour, calculate Rf and record observations."
+      }
+    ],
+    "observation": "Different coloured bands move different distances. Compare the measured Rf values in this illustrative solvent system; do not treat them as universal constants or definitive chemical identification.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What drives the solvent upward through paper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gravity alone"
+          },
+          {
+            "id": "b",
+            "text": "Capillary action"
+          },
+          {
+            "id": "c",
+            "text": "Magnetic force"
+          },
+          {
+            "id": "d",
+            "text": "Electric current"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Capillary action moves solvent through the paper."
+      },
+      {
+        "id": "q2",
+        "question": "Why do pigments separate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They have different interactions with the solvent and paper"
+          },
+          {
+            "id": "b",
+            "text": "They all have identical mobility"
+          },
+          {
+            "id": "c",
+            "text": "The paper destroys pigments"
+          },
+          {
+            "id": "d",
+            "text": "The solvent is a pigment"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Differing partition and adsorption interactions lead to different mobilities."
+      },
+      {
+        "id": "q3",
+        "question": "Where should the pigment origin be relative to the initial solvent?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Below it"
+          },
+          {
+            "id": "b",
+            "text": "At the bottom of the chamber"
+          },
+          {
+            "id": "c",
+            "text": "Above it"
+          },
+          {
+            "id": "d",
+            "text": "Anywhere"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "An immersed origin can dissolve the applied extract into the solvent reservoir."
+      },
+      {
+        "id": "q4",
+        "question": "Why use pencil for the origin?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It increases photosynthesis"
+          },
+          {
+            "id": "b",
+            "text": "It is soluble in the solvent"
+          },
+          {
+            "id": "c",
+            "text": "It releases chlorophyll"
+          },
+          {
+            "id": "d",
+            "text": "Graphite does not normally travel with the solvent"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Ink can dissolve and introduce extra coloured bands."
+      },
+      {
+        "id": "q5",
+        "question": "A pigment travels 4 cm and solvent front 8 cm. Its Rf is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "0.5"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "8"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Rf = 4/8 = 0.50."
+      },
+      {
+        "id": "q6",
+        "question": "Which pigment is blue-green in the illustrative separation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Chlorophyll a"
+          },
+          {
+            "id": "b",
+            "text": "Carotene"
+          },
+          {
+            "id": "c",
+            "text": "Xanthophyll"
+          },
+          {
+            "id": "d",
+            "text": "Chlorophyll b"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Chlorophyll a typically appears blue-green."
+      },
+      {
+        "id": "q7",
+        "question": "Why mark the solvent front promptly after removing paper?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To change the Rf"
+          },
+          {
+            "id": "b",
+            "text": "To increase pigment amount"
+          },
+          {
+            "id": "c",
+            "text": "Solvent can evaporate and the front becomes hard to see"
+          },
+          {
+            "id": "d",
+            "text": "To restart capillary action"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The solvent front must be located before evaporation obscures it."
+      },
+      {
+        "id": "q8",
+        "question": "Are Rf values universal constants for each pigment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, independent of paper"
+          },
+          {
+            "id": "b",
+            "text": "Yes, independent of solvent"
+          },
+          {
+            "id": "c",
+            "text": "Yes, independent of conditions"
+          },
+          {
+            "id": "d",
+            "text": "No, they depend on the chromatography conditions"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Rf depends on the solvent, stationary phase and other experimental conditions."
+      }
+    ],
+    "tags": [
+      "biology",
+      "photosynthesis",
+      "chromatography",
+      "plant pigments",
+      "chlorophyll",
+      "Rf",
+      "plus one"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

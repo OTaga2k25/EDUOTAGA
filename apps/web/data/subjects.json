@@ -151,5 +151,14 @@
     "categoryId": "biology",
     "icon": "flask",
     "color": "sky"
+  },
+  {
+    "id": "plant-physiology",
+    "slug": "plant-physiology",
+    "name": "Plant Physiology",
+    "description": "Investigate photosynthesis, plant pigments, respiration, transpiration and water relations.",
+    "categoryId": "biology",
+    "icon": "leaf",
+    "color": "green"
   }
 ]

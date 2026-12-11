@@ -10,6 +10,12 @@ export function Footer() {
           <p className="text-sm font-bold text-foreground/80">
             © {new Date().getFullYear()} Open-source virtual laboratory platform.
           </p>
+          <p className="text-sm font-bold text-foreground/80">
+            Developed by{' '}
+            <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" className="font-black underline underline-offset-4 hover:text-neo-blue transition-colors">
+              OTAGA (otaga.in)
+            </a>
+          </p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 font-bold text-foreground">
           <Link href="/subjects" className="hover:underline hover:text-neo-blue transition-colors">

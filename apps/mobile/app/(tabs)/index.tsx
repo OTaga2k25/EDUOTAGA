@@ -116,6 +116,14 @@ export default function HomeScreen() {
           </View>
         )}
       </View>
+      <View style={{ borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: theme.spacing.md, alignItems: 'center', gap: 4 }}>
+        <Text style={{ color: theme.colors.muted, fontSize: 12, textAlign: 'center' }}>EDUOTAGA · Virtual Lab</Text>
+        <Link href="https://otaga.in/" asChild>
+          <Pressable accessibilityRole="link" accessibilityLabel="Developed by OTAGA, visit company website" style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
+            <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: '700', textDecorationLine: 'underline', textAlign: 'center' }}>Developed by OTAGA (otaga.in)</Text>
+          </Pressable>
+        </Link>
+      </View>
       </ScrollView>
     </View>
   );

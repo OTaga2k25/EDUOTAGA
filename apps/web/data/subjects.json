@@ -160,5 +160,14 @@
     "categoryId": "biology",
     "icon": "leaf",
     "color": "green"
+  },
+  {
+    "id": "units-measurements",
+    "slug": "units-measurements",
+    "name": "Units & Measurements",
+    "description": "Practice precision measurements, least count, zero error and uncertainty using laboratory instruments.",
+    "categoryId": "physics",
+    "icon": "ruler",
+    "color": "sky"
   }
 ]

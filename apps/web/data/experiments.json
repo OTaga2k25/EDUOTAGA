@@ -9894,5 +9894,258 @@
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "vernier-calipers",
+    "slug": "vernier-calipers",
+    "title": "Vernier Calipers: External Diameter, Internal Diameter and Depth",
+    "subjectId": "units-measurements",
+    "categoryId": "physics",
+    "difficulty": "beginner",
+    "summary": "Calibrate a virtual vernier caliper, adjust its jaws, read the main and vernier scales, correct zero error and measure three dimensions.",
+    "theory": "In a direct vernier caliper, ten vernier divisions occupy nine main-scale divisions of 1 mm each. Least count = 1 − 0.9 = 0.1 mm. Observed reading = main-scale reading + coinciding vernier division × least count. Corrected reading = observed reading − signed zero error. External jaws, internal jaws and depth rod measure distinct dimensions. This schematic simulation uses ideal rigid objects and a constant zero offset.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Check zero",
+        "description": "Close empty jaws and determine signed zero error."
+      },
+      {
+        "order": 2,
+        "title": "Position specimen",
+        "description": "Select external diameter, internal diameter or depth and position the instrument."
+      },
+      {
+        "order": 3,
+        "title": "Make contact",
+        "description": "Adjust the measuring faces or depth rod gently to contact."
+      },
+      {
+        "order": 4,
+        "title": "Read scales",
+        "description": "Record the main scale graduation to the left of vernier zero and the coinciding vernier division."
+      },
+      {
+        "order": 5,
+        "title": "Correct reading",
+        "description": "Calculate observed reading and subtract signed zero error."
+      },
+      {
+        "order": 6,
+        "title": "Repeat",
+        "description": "Record three placements per dimension and compute mean corrected readings."
+      }
+    ],
+    "observation": "Compare observed and corrected dimensions. Positive zero error decreases the corrected reading; negative zero error increases it. In the ideal model repeated placements agree exactly. Real measurements have uncertainty.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is the least count of this direct vernier?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 mm"
+          },
+          {
+            "id": "b",
+            "text": "0.1 mm"
+          },
+          {
+            "id": "c",
+            "text": "0.9 mm"
+          },
+          {
+            "id": "d",
+            "text": "10 mm"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Ten vernier divisions equal nine main-scale millimetres; LC = 1 − 0.9 = 0.1 mm."
+      },
+      {
+        "id": "q2",
+        "question": "Which jaws measure external diameter?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The external jaws"
+          },
+          {
+            "id": "b",
+            "text": "The internal jaws"
+          },
+          {
+            "id": "c",
+            "text": "The depth rod"
+          },
+          {
+            "id": "d",
+            "text": "The locking screw"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "External measuring faces contact the outside of the object."
+      },
+      {
+        "id": "q3",
+        "question": "Which part measures the inside diameter of a tube?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Main beam"
+          },
+          {
+            "id": "b",
+            "text": "Depth rod"
+          },
+          {
+            "id": "c",
+            "text": "Internal jaws"
+          },
+          {
+            "id": "d",
+            "text": "Thumbwheel alone"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Internal jaws expand until they touch the inside walls."
+      },
+      {
+        "id": "q4",
+        "question": "Which reading is correct for MSR 24 mm and coincidence 6?",
+        "options": [
+          {
+            "id": "a",
+            "text": "30 mm"
+          },
+          {
+            "id": "b",
+            "text": "24.06 mm"
+          },
+          {
+            "id": "c",
+            "text": "6 mm"
+          },
+          {
+            "id": "d",
+            "text": "24.6 mm"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Observed reading = 24 + 6 × 0.1 = 24.6 mm."
+      },
+      {
+        "id": "q5",
+        "question": "With observed 24.6 mm and zero error +0.2 mm, corrected value is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "24.4 mm"
+          },
+          {
+            "id": "b",
+            "text": "24.8 mm"
+          },
+          {
+            "id": "c",
+            "text": "24.6 mm"
+          },
+          {
+            "id": "d",
+            "text": "0.2 mm"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Subtract the signed zero error."
+      },
+      {
+        "id": "q6",
+        "question": "With observed 24.6 mm and zero error −0.2 mm, corrected value is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "24.4 mm"
+          },
+          {
+            "id": "b",
+            "text": "24.8 mm"
+          },
+          {
+            "id": "c",
+            "text": "24.6 mm"
+          },
+          {
+            "id": "d",
+            "text": "0.2 mm"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Subtracting a negative error adds its magnitude."
+      },
+      {
+        "id": "q7",
+        "question": "Why take readings at separate placements?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To change least count"
+          },
+          {
+            "id": "b",
+            "text": "To eliminate the vernier"
+          },
+          {
+            "id": "c",
+            "text": "To estimate repeatability and variation"
+          },
+          {
+            "id": "d",
+            "text": "To make zero error larger"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Repeated placements help detect variation and improve the estimate."
+      },
+      {
+        "id": "q8",
+        "question": "Why avoid excessive jaw pressure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To increase the zero error"
+          },
+          {
+            "id": "b",
+            "text": "To make the scale longer"
+          },
+          {
+            "id": "c",
+            "text": "To change the least count"
+          },
+          {
+            "id": "d",
+            "text": "To avoid deforming the specimen or damaging the instrument"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Gentle contact helps avoid deformation and instrument damage."
+      }
+    ],
+    "tags": [
+      "physics",
+      "vernier calipers",
+      "least count",
+      "zero error",
+      "precision",
+      "measurement",
+      "plus one"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

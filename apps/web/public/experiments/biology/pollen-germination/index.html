@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -21,25 +21,34 @@
 
 <main class="wrap">
 
-  <div class="pin-scope"><div class="pin-area">
-  <section class="bench" aria-label="Microscope field of view">
-    <svg id="apparatus" viewBox="0 0 640 420" role="img" aria-label="Pollen grains under the microscope, some with pollen tubes"><g id="app"></g></svg>
-  </section>
-
-  <section class="panel">
-    <div class="status" id="status" role="status" aria-live="polite"></div>
-    <div class="ctl-h" style="margin-top:8px">Medium</div>
-    <div class="chips" id="concChips" role="group" aria-label="Sucrose concentration">
-      <button type="button" class="chip" data-c="0">0% (water)</button><button type="button" class="chip" data-c="5">5%</button><button type="button" class="chip" data-c="10">10%</button><button type="button" class="chip" data-c="15">15%</button><button type="button" class="chip" data-c="20">20%</button>
-    </div>
-    <div class="actrow">
-      <button type="button" class="btn sm" id="boricBtn">Boric acid: none</button>
-      <button type="button" class="btn" id="prepBtn">Prepare a slide</button>
-      <button type="button" class="btn primary" id="waitBtn">Wait 10 min and look</button>
-    </div>
-    <p class="mini">Tap each germinated grain to mark it (tap again to unmark).</p>
-    <div class="actrow"><button type="button" class="btn accent" id="recBtn">Record this field</button></div>
-  </section>
+  <div class="pollen-workbench">
+    <section class="panel pollen-setup" aria-label="Slide preparation">
+      <h2 class="disp pollen-heading">1. Prepare your slide</h2>
+      <div class="ctl-h">Sucrose concentration</div>
+      <div class="chips" id="concChips" role="group" aria-label="Sucrose concentration">
+        <button type="button" class="chip" data-c="0" aria-label="0% (water)">0%</button><button type="button" class="chip" data-c="5">5%</button><button type="button" class="chip" data-c="10">10%</button><button type="button" class="chip" data-c="15">15%</button><button type="button" class="chip" data-c="20">20%</button>
+      </div>
+      <div class="pollen-actions setup-actions">
+        <button type="button" class="btn sm" id="boricBtn">Boric acid: none</button>
+        <button type="button" class="btn" id="prepBtn">Prepare a slide</button>
+      </div>
+    </section>
+    <section class="bench pollen-bench" aria-label="Microscope field of view">
+      <h2 class="disp pollen-heading">2. Observe and record</h2>
+      <div class="pollen-hud" aria-label="Current slide readings">
+        <div><span>Medium</span><strong id="mobileMedium">10%</strong></div>
+        <div><span>Time</span><strong id="mobileTime">—</strong></div>
+        <div><span>Marked</span><strong id="mobileMarked">—</strong></div>
+      </div>
+      <svg id="apparatus" viewBox="0 0 640 420" role="img" aria-label="Pollen grains under the microscope, some with pollen tubes"><g id="app"></g></svg>
+      <p class="pollen-rule">Tap each germinated grain. Its tube must be at least as long as the grain is wide. Tap again to unmark.</p>
+      <div class="pollen-actions observation-actions">
+        <button type="button" class="btn primary" id="waitBtn">Wait 10 min and look</button>
+        <button type="button" class="btn accent" id="recBtn">Record this field</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+  </div>
 
   <section class="card formula">
     <h2 class="disp">The idea</h2>
@@ -70,7 +79,6 @@
       <button type="button" class="btn sm" id="newSet">Clear the table</button>
     </div>
   </section>
-  </div>
 
   <section class="card">
     <h2 class="disp">Precautions</h2>
@@ -88,7 +96,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </div>
 </body>
 </html>

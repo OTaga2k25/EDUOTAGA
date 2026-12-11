@@ -59,7 +59,7 @@ if (typeof document !== 'undefined') (function () {
   $('boricBtn').addEventListener('click', function () { st.boric = !st.boric; if (st.slide) { st.slide = null; say('', 'Medium changed. Prepare a new slide.'); } else st.msg = null; render(); });
   $('prepBtn').addEventListener('click', function () {
     st.slide = P.newSlide((Math.random() * 1e9) >>> 0, st.conc, st.boric); st.slide.id = st.nextSlideId++; st.t = 0; st.marks = {}; st.tries = 0; st.show = false;
-    say('', 'Slide ' + st.slide.id + ': a drop of ' + st.conc + '% sucrose' + (st.boric ? ' + boric acid' : '') + ' on a cavity slide, pollen dusted on from a fresh flower, coverslip placed. Wait, then look under the microscope.'); render();
+    say('', 'Slide ' + st.slide.id + ' prepared with ' + st.conc + '% sucrose' + (st.boric ? ' and boric acid' : '') + '. Wait 10 minutes, then inspect the grains.'); render();
   });
   $('waitBtn').addEventListener('click', function () {
     if (!st.slide) { say('err', 'Prepare a slide first.'); return render(); }
@@ -68,10 +68,10 @@ if (typeof document !== 'undefined') (function () {
     say('', st.t + ' minutes. Tap every pollen grain that has germinated: its pollen tube is at least as long as the grain is wide.'); render();
   });
   $('apparatus').addEventListener('click', function (e) {
-    if (!st.slide || !st.t) return; var svg = $('apparatus'); if (!svg.createSVGPoint || !svg.getScreenCTM) return;
+    if (!st.slide || !st.t || P.hasObservation(st.rows, st.slide.id, st.t)) return; var svg = $('apparatus'); if (!svg.createSVGPoint || !svg.getScreenCTM) return;
     var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); if (!m) return; var p = pt.matrixTransform(m.inverse()); tapAt(p.x, p.y);
   });
-  function tapAt(x, y) { var best = -1, bd = 22; st.slide.grains.forEach(function (g, i) { var d = Math.hypot(g.x - x, g.y - y); if (d < bd) { bd = d; best = i; } }); if (best < 0) return; if (st.marks[best]) delete st.marks[best]; else st.marks[best] = true; st.msg = null; render(); }
+  function tapAt(x, y) { if (!st.slide || !st.t || P.hasObservation(st.rows, st.slide.id, st.t)) return; var best = -1, bd = 22; st.slide.grains.forEach(function (g, i) { var d = Math.hypot(g.x - x, g.y - y); if (d < bd) { bd = d; best = i; } }); if (best < 0) return; if (st.marks[best]) delete st.marks[best]; else st.marks[best] = true; st.msg = null; render(); }
   $('recBtn').addEventListener('click', function () {
     if (!st.slide || !st.t) { say('err', 'Prepare a slide and wait at least 10 minutes first.'); return render(); }
     if (P.hasObservation(st.rows, st.slide.id, st.t)) { say('warn', 'Slide ' + st.slide.id + ' at ' + st.t + ' min is already recorded. Wait for the next time point or prepare a new slide for a repeat trial.'); return render(); }
@@ -114,6 +114,10 @@ if (typeof document !== 'undefined') (function () {
     ids.forEach(function (id) { var times = P.slideReadings(st.rows, id); if (times.length >= 2) out.push({ k: 'ok', t: 'Slide ' + id + ' (' + times[0].conc + '%' + (times[0].boric ? ' + boric acid' : '') + '): ' + times.map(function (r) { return r.t + ' min ' + (r.germ / r.total * 100).toFixed(0) + '%'; }).join(', ') + '. Compare time points only within this slide.' }); });
     return out;
   }
+  var compactView = window.matchMedia('(max-width:599px)');
+  function syncViewBox() { $('apparatus').setAttribute('viewBox', compactView.matches ? '0 0 420 420' : '0 0 640 420'); }
+  syncViewBox();
+  if (compactView.addEventListener) compactView.addEventListener('change', syncViewBox); else if (compactView.addListener) compactView.addListener(syncViewBox);
   function draw() {
     var g = $('app'); while (g.firstChild) g.removeChild(g.firstChild);
     var cx = 206, cy = 212, R = 190;
@@ -167,7 +171,14 @@ if (typeof document !== 'undefined') (function () {
     st.rows.forEach(function (r, i) { var tr = document.createElement('tr'); [String(r.slideId), r.conc + '%' + (r.boric ? ' + boric' : ''), r.t + ' min', String(r.total), String(r.germ), (r.germ / r.total * 100).toFixed(1)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
     var list = $('checks'), items = readingChecks(); list.innerHTML = '';
     items.forEach(function (c) { var li = document.createElement('li'); li.className = c.k; li.textContent = c.t; list.appendChild(li); }); $('checksH').hidden = !items.length;
-    $('recBtn').textContent = st.slide && P.hasObservation(st.rows, st.slide.id, st.t) ? 'Field already recorded' : 'Record this field';
+    var recorded = !!(st.slide && P.hasObservation(st.rows, st.slide.id, st.t));
+    $('mobileMedium').textContent = st.conc + '%' + (st.boric ? ' + boric' : '') + (st.slide ? ' · S' + st.slide.id : '');
+    $('mobileTime').textContent = st.slide ? st.t + ' min' : '—';
+    $('mobileMarked').textContent = st.slide && st.t ? Object.keys(st.marks).length + '/' + st.slide.grains.length : '—';
+    $('waitBtn').disabled = !st.slide || st.t >= 30;
+    $('waitBtn').textContent = st.slide && st.t >= 30 ? '30 min complete' : 'Wait 10 min and look';
+    $('recBtn').disabled = !st.slide || !st.t || recorded;
+    $('recBtn').textContent = recorded ? 'Field recorded ✓' : 'Record this field';
     var stt = $('status'), m = st.msg || { kind: '', text: 'Choose a sucrose concentration, prepare a slide, and wait 10 minutes before looking.' }; stt.textContent = m.text; stt.className = 'status' + (m.kind ? ' ' + m.kind : '');
     draw(); drawGraph();
   }

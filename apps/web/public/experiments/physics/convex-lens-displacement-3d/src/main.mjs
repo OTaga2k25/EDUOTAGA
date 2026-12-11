@@ -71,6 +71,7 @@ function record() {
     say('err', 'The image is not sharp at this lens position. Move the lens ' + (n > state.p ? 'towards the screen' : 'towards the object') + ' in small steps until the arrow’s edges look sharpest.');
     return render();
   }
+  if (!state.pending && state.rows.some((r) => r.D === state.D)) { say('warn', 'This screen distance is already recorded. Choose a different D for the next measurement, or delete the last reading to repeat it.'); return render(); }
   if (!state.pending) {
     state.pending = { D: state.D, p1: state.p }; state.revealed = false;
     say('good', 'Lens position 1 recorded: ' + fmt(state.p, 1) + ' cm from the object (' + (state.u < state.vs ? 'large, magnified image' : 'small, diminished image') + '). Without moving the screen, slide the lens to find the second position of sharp focus.');
@@ -150,7 +151,7 @@ function renderTable() {
   if (state.revealed) {
     rv.hidden = false;
     if (m === null) rv.textContent = 'Not yet: record both sharp lens positions for at least one value of D first.';
-    else { const e = Math.abs(m - state.lens.f) / state.lens.f * 100; rv.textContent = 'Actual focal length: ' + fmt(state.lens.f, 1) + ' cm. Your mean f = ' + fmt(m, 2) + ' cm, an error of ' + fmt(e, 2) + '%.' + (state.rows.length < 3 ? ' Take at least 3 values of D for a reliable result.' : e > 2 ? ' To improve it, find each sharp position more carefully; see the checks above.' : ' Well done: that is within normal laboratory accuracy.'); }
+    else { const e = Math.abs(m - state.lens.f) / state.lens.f * 100; rv.textContent = 'Actual focal length: ' + fmt(state.lens.f, 1) + ' cm. Your mean f = ' + fmt(m, 2) + ' cm, an error of ' + fmt(e, 2) + '%.' + (state.rows.length < 3 ? ' Take at least 3 values of D for a reliable result.' : e > 2 ? ' To improve it, find each sharp position more carefully; see the checks above.' : ' Well done: the result is within 2% of the simulated focal length.'); }
   } else rv.hidden = true;
 }
 function render() {

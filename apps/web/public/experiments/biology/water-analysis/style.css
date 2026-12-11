@@ -270,3 +270,20 @@ body.pinned{height:100%;overflow:hidden;}
   .tablewrap{min-width:0;max-width:100%;}
   #qBox select{font-size:16px;}
 }
+
+/* Compact lab guidance and mobile-safe layout. */
+.lab-guide{margin-top:12px;}
+.lab-guide p,.lab-conclusion p{margin:6px 0;font-size:14px;line-height:1.5;}
+.lab-kicker{font:700 11px/1.4 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#11674f;margin-bottom:6px;}
+.lab-guide details{border-top:1px solid #e3ddcc;margin-top:10px;padding-top:8px;}
+.lab-guide summary{cursor:pointer;font:700 14px/1.5 'Space Grotesk',system-ui,sans-serif;padding:5px 0;}
+.lab-guide ol{font-size:14px;padding-left:20px;margin:6px 0;}
+.lab-note{color:var(--muted);font:13px/1.45 'Space Grotesk',system-ui,sans-serif;overflow-wrap:anywhere;margin:8px 0;}
+.lab-result{background:#eaf6ee;padding:10px;border-radius:8px;color:#173b26;overflow-wrap:anywhere;}
+.tablewrap{min-width:0;max-width:100%;}
+@media(max-width:999px) and (orientation:portrait){
+ .pin-area>.bench,.pin-area>.stage{position:relative;top:auto;z-index:auto;box-shadow:none;}
+ .wrap{padding-left:12px;padding-right:12px;}
+ .card,.panel{padding:14px;min-width:0;}
+ .chip,.btn{min-height:44px;}
+}

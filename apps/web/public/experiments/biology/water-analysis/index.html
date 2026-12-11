@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -21,6 +21,13 @@
 
 <main class="wrap">
 
+  <section class="card lab-guide" aria-label="Aim and procedure">
+    <div class="lab-kicker">Virtual practical · Simulated readings</div>
+    <h2 class="disp">Aim &amp; procedure</h2><p>Compare the pH, transparency and observable organisms in simulated tap, pond and drain water.</p>
+    <details><summary>Materials and laboratory procedure</summary><p><b>Materials:</b> Labelled sample bottles, universal pH paper and colour chart, transparent 30 cm measuring tube, white card with black cross, dropper, slide, coverslip and microscope.</p><ol><li>Select a water sample and compare the indicator colour to the pH chart.</li><li>For clarity, increase depth gradually until the black cross just disappears. If still visible at 30 cm, record > 30 cm.</li><li>For microscopy, select and name each visible organism, then record the kinds observed. Record none seen when the field is empty.</li><li>Repeat all three tests for all three samples and compare the observation table.</li></ol></details>
+    <details><summary>Simulation assumptions and limitations</summary><p>The samples use illustrative ranges and schematic organisms, not real water measurements. pH and transparency alone do not establish pollution or safety. Microscopy here illustrates organism identification; actual identification, especially bacteria, requires appropriate magnification and laboratory methods. BOD is discussed but not measured. Drinking-water safety requires appropriate microbiological and chemical testing.</p></details>
+  </section>
+
   <div class="pin-scope"><div class="pin-area">
   <section class="bench" aria-label="Water test apparatus">
     <svg id="apparatus" viewBox="0 0 640 420" role="img" aria-label="Apparatus for the selected water test"><g id="app"></g></svg>
@@ -32,6 +39,7 @@
     <div class="chips" id="sampleChips" role="group" aria-label="Sample">
       <button type="button" class="chip" data-i="0">A: Tap water</button><button type="button" class="chip" data-i="1">B: Pond water</button><button type="button" class="chip" data-i="2">C: Drain water</button>
     </div>
+    <p class="lab-note">Complete all three tests for A, B and C.</p>
     <div class="ctl-h" style="margin-top:10px">Test</div>
     <div class="chips" id="testChips" role="group" aria-label="Test">
       <button type="button" class="chip" data-t="ph">pH</button><button type="button" class="chip" data-t="clr">Clarity</button><button type="button" class="chip" data-t="org">Living organisms</button>
@@ -52,19 +60,25 @@
 
   <section class="card">
     <h2 class="disp">Observations</h2>
+    <p class="lab-note" id="labProgress" role="status" aria-live="polite">0 of 9 tests recorded.</p>
     <div class="tablewrap"><table><thead><tr><th>Sample</th><th>pH</th><th>Cross disappears at (cm)</th><th>Organisms seen</th></tr></thead><tbody id="obsBody"></tbody></table></div>
     <h3 class="checks-h" id="checksH" hidden>Check your readings</h3>
     <ul class="checks" id="checks"></ul>
     <div class="ctl" style="margin-top:12px">
       <div class="ctl-h">Compare the samples</div>
       <div id="qBox"></div>
-      <div class="mini" id="qFb"></div>
+      <div class="mini" id="qFb" role="status" aria-live="polite"></div>
     </div>
     <div class="actions">
       <button type="button" class="btn sm" id="newSet">New samples</button>
     </div>
   </section>
 
+  <section class="card lab-conclusion">
+    <h2 class="disp">Result &amp; conclusion</h2>
+    <p class="lab-result" id="labConclusion" role="status" aria-live="polite">Complete all nine tests to compare the samples.</p>
+    <p class="lab-note">Transparency is recorded as a depth in centimetres, not an NTU measurement. The organism list represents only the visible field. These simulated observations cannot confirm potability.</p>
+  </section>
   <section class="card">
     <h2 class="disp">Precautions</h2>
     <ul class="plain">
@@ -81,7 +95,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </div>
 </body>
 </html>

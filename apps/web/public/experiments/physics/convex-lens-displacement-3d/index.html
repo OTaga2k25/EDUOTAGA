@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -21,6 +21,13 @@
 
 <main class="wrap">
 
+  <section class="card lab-guide" aria-label="Aim and procedure">
+    <div class="lab-kicker">Virtual practical · Simulated readings</div>
+    <h2 class="disp">Aim &amp; procedure</h2><p>Determine the focal length of an unknown convex lens by measuring two sharp-image positions at a fixed object-to-screen distance.</p>
+    <details><summary>Materials and laboratory procedure</summary><p><b>Materials:</b> Optical bench, illuminated object, convex lens and holder, white screen, centimetre scale.</p><ol><li>Set the screen distance D well above four times the focal length (try 90 cm in this model).</li><li>Move the lens until a sharp inverted image appears. Fine-tune using the 0.1 cm controls; record the first position.</li><li>Without moving the screen, move the lens to the other sharp-image position and record it. The image changes size.</li><li>Calculate d as the absolute difference between the two positions, then f = (D² − d²)/(4D). Repeat at three different values of D, take the mean and check your answer.</li></ol></details>
+    <details><summary>Simulation assumptions and limitations</summary><p>This virtual bench uses a thin-lens model, a hidden focal length of 10–20 cm and small simulated focusing errors. The sharpness percentage is a simulation aid, not a real instrument reading. Two distinct positions require D > 4f; this simulation also requires a minimum theoretical separation of 2.7 cm for reliable recording. The 3D view is schematic; aberrations and real alignment errors are not fully modeled.</p></details>
+  </section>
+
   <div class="pin-scope"><div class="pin-area">
   <section class="stage" id="stage" aria-label="3D optical bench">
     <div class="view" id="view"></div>
@@ -31,7 +38,7 @@
         <button type="button" data-view="top">Top view</button>
         <button type="button" class="fsbtn" id="fsBtn">Full screen</button>
       </div>
-      <div class="hudtags"><div class="ltag" id="uTag">u = 25.0 cm</div><div class="ltag v" id="vTag">v = 40.0 cm</div></div>
+      <div class="hudtags"><div class="ltag" id="uTag">D = 80.0 cm</div><div class="ltag v" id="vTag">lens at 20.0 cm</div></div>
     </div>
     <p class="stage-hint">Drag the lens or the screen along the bench · drag the background to rotate · scroll or pinch to zoom</p>
     <p class="rotatehint">Tap “Full screen” and turn your phone sideways for a bigger view</p>
@@ -39,7 +46,9 @@
   </section>
 
   <section class="panel">
+    <h2 class="disp">Adjust and record</h2>
     <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="lab-note">Keep D fixed for each pair. Look for two separate sharp images; use the screen preview below even if 3D is unavailable.</p>
     <div class="grid">
       <div class="ctl">
         <label for="dSl" class="ctl-h">Screen distance from the object D</label>
@@ -99,7 +108,10 @@
         <tfoot><tr><td colspan="4">Mean f</td><td class="mono" id="meanF">—</td></tr></tfoot>
       </table>
     </div>
-    <p class="resultline" id="resultLine"></p>
+    <p class="lab-note"><b>Worked example:</b> D = 80 cm, lens positions 20 cm and 60 cm. Then d = 40 cm and f = (80² − 40²)/(4 × 80) = 15 cm. These are example values, not your unknown lens.</p>
+    <h2 class="disp">Result &amp; conclusion</h2>
+    <p class="lab-note">Record three different screen distances. The mean focal length and lens power appear here after a complete pair. Check your answer to compare with the simulated true value.</p>
+    <p class="resultline" id="resultLine" role="status" aria-live="polite"></p>
     <h3 class="checks-h" id="checksH" hidden>Check your readings</h3>
     <ul class="checks" id="checks"></ul>
     <div class="actions">
@@ -128,7 +140,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </div>
 </body>
 </html>

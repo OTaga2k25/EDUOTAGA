@@ -401,23 +401,240 @@
     "categoryId": "physics",
     "difficulty": "intermediate",
     "summary": "A story of work, energy & power. Roll, launch, haul & light.",
-    "theory": "Energy is never created or destroyed, only traded between forms.",
+    "theory": "Work transfers energy. In an isolated system total energy is conserved; friction converts mechanical energy to thermal energy. Elastic energy is ½kx² and power is energy transferred per unit time. Hydroelectric output is ηρghQ.",
     "procedure": [
       {
         "order": 1,
-        "title": "Launch the Coaster",
-        "description": "Release the coaster and watch the trade between kinetic and potential energy."
+        "title": "Roller coaster",
+        "description": "Release from different heights and compare kinetic and potential energy."
+      },
+      {
+        "order": 2,
+        "title": "Spring launcher",
+        "description": "Compare compression, stored energy and maximum height."
+      },
+      {
+        "order": 3,
+        "title": "Skatepark",
+        "description": "Compare mechanical and thermal energy with and without friction at equal release heights."
+      },
+      {
+        "order": 4,
+        "title": "Power challenge",
+        "description": "Lift a crate and compare work and average power."
+      },
+      {
+        "order": 5,
+        "title": "Hydroelectric model",
+        "description": "Vary head, flow and rated bulb load; compare generated power."
       }
     ],
-    "observation": "Energy always conserves.",
+    "observation": "Compare energy ledgers, spring compression, crate work and power, and modeled hydroelectric head and flow. Total energy in the coaster and skatepark model is conserved; thermal energy grows with friction. Readings are simulated.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],
-    "quiz": [],
-    "tags": ["physics", "energy", "power"],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "A 2 kg object is lifted 5 m. Using g = 10 m/s², what is its gain in gravitational PE?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10 J"
+          },
+          {
+            "id": "b",
+            "text": "25 J"
+          },
+          {
+            "id": "c",
+            "text": "100 J"
+          },
+          {
+            "id": "d",
+            "text": "200 J"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "PE = mgh = 2 × 10 × 5 = 100 J."
+      },
+      {
+        "id": "q2",
+        "question": "A frictionless coaster is released from rest. What happens to gravitational PE as it rolls downhill?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is destroyed"
+          },
+          {
+            "id": "b",
+            "text": "It becomes kinetic energy"
+          },
+          {
+            "id": "c",
+            "text": "It becomes electrical energy"
+          },
+          {
+            "id": "d",
+            "text": "It doubles"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "PE decreases as KE increases; their sum remains constant."
+      },
+      {
+        "id": "q3",
+        "question": "Doubling compression of the same ideal spring changes its elastic energy by what factor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "8"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "E = ½kx², so doubling x quadruples stored energy."
+      },
+      {
+        "id": "q4",
+        "question": "On the rough skatepark, where does lost mechanical energy go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Thermal energy"
+          },
+          {
+            "id": "b",
+            "text": "Nothing; energy disappears"
+          },
+          {
+            "id": "c",
+            "text": "New gravitational mass"
+          },
+          {
+            "id": "d",
+            "text": "Only sound in this model"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The model accounts for frictional loss as thermal energy."
+      },
+      {
+        "id": "q5",
+        "question": "Two identical crates are lifted through the same height, one in half the time. Which statement is correct?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Work doubles"
+          },
+          {
+            "id": "b",
+            "text": "Work halves"
+          },
+          {
+            "id": "c",
+            "text": "Power halves"
+          },
+          {
+            "id": "d",
+            "text": "Work is equal and average power doubles"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Work = mgh; average power = work/time."
+      },
+      {
+        "id": "q6",
+        "question": "What average power transfers 500 J in 2 seconds?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1000 W"
+          },
+          {
+            "id": "b",
+            "text": "250 W"
+          },
+          {
+            "id": "c",
+            "text": "502 W"
+          },
+          {
+            "id": "d",
+            "text": "25 W"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "P = 500/2 = 250 W."
+      },
+      {
+        "id": "q7",
+        "question": "At fixed flow and efficiency, doubling hydroelectric head does what to electrical output?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Halves it"
+          },
+          {
+            "id": "b",
+            "text": "Leaves it unchanged"
+          },
+          {
+            "id": "c",
+            "text": "Doubles it"
+          },
+          {
+            "id": "d",
+            "text": "Quadruples it"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "P = ηρghQ, so output is proportional to head at fixed Q."
+      },
+      {
+        "id": "q8",
+        "question": "Why does a simulated 100 W bulb not reach full brightness with 60 W available?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Available power is below its rating"
+          },
+          {
+            "id": "b",
+            "text": "Head is always zero"
+          },
+          {
+            "id": "c",
+            "text": "Energy is destroyed"
+          },
+          {
+            "id": "d",
+            "text": "Power is unrelated to energy transfer"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The model compares available power to rated load. Real brightness depends on the circuit and bulb characteristics."
+      }
+    ],
+    "tags": [
+      "physics",
+      "energy",
+      "power"
+    ],
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-09-03T00:00:00.000Z",
-    "updatedAt": "2026-09-03T00:00:00.000Z"
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   },
   {
     "id": "gravitation",

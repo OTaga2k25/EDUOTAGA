@@ -62,35 +62,22 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                        -118*Math.exp(-Math.pow((x-400)/85,2))
                        -62*Math.exp(-Math.pow((x-640)/80,2));
   const g=1.0, m=1;
-  let carX=110, v=0, running=false, startH=0, dragging=false, hot=false;
-  document.getElementById('coasterGo').onclick=()=>{running=true;v=0;startH=ground-track(carX);};
+  let carX=111, v=0, running=false, startH=0, dragging=false, hot=false, ride=null;
+  const height=x=>ground-track(x);
+  document.getElementById('coasterGo').onclick=()=>{running=true;v=0;startH=height(carX);ride={x:carX,dir:1,heat:0,total:9*startH};};
 
   cv.addEventListener('pointerdown',e=>{const p=pos(cv,e);
     if(dist(p.x,p.y,carX,track(carX)-10)<38){dragging=true;running=false;v=0;cv.setPointerCapture(e.pointerId);}});
   cv.addEventListener('pointermove',e=>{const p=pos(cv,e);
     hot=dist(p.x,p.y,carX,track(carX)-10)<38;
-    if(dragging)carX=Math.max(28,Math.min(210,p.x));});
+    if(dragging)carX=Math.max(111,Math.min(210,p.x));});
   cv.addEventListener('pointerup',()=>dragging=false);
   cv.addEventListener('pointerleave',()=>hot=false);
 
   function frame(){
     ctx.clearRect(0,0,W,H);
-    const h=ground-track(carX);
-    if(running){
-      /* energy conservation: v² = 2g(h0 - h) */
-      const v2=2*g*(startH-h)*9;
-      if(v2<=0){v=-v*0.999;              // turn around at the same height
-        carX+=Math.sign(v||1)*0.6;}
-      else{
-        const sp=Math.sqrt(v2);
-        const slope=(track(carX+2)-track(carX-2))/4;
-        const dirx=1/Math.sqrt(1+slope*slope);
-        v=(v>=0?1:-1)*sp;
-        carX+=v*dirx/34;
-      }
-      if(carX>W-24){carX=W-24;v=-Math.abs(v);}
-      if(carX<24){carX=24;v=Math.abs(v);}
-    }
+    if(running){ride=EnergyModel.advanceTrack(ride,height,9,0,24,W-24,0.025);carX=ride.x;}
+    const h=height(carX);
     /* ground + track */
     ctx.fillStyle='#1c150e';ctx.fillRect(0,ground,W,H-ground);
     ctx.strokeStyle='#3aa8d8';ctx.lineWidth=4;ctx.beginPath();
@@ -118,7 +105,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       ctx.fillText('drag me up the hill',carX-46,cy-32);}
 
     /* energy bars */
-    const PE=m*g*h*9, KE=running?Math.max(0,2*g*(startH-h)*9/2*m):0;
+    const PE=9*h, KE=running?EnergyModel.ledger(ride,height,9).ke:0;
     const TOT=running?m*g*startH*9:PE;
     bars(ctx,30,H-52,W-60,[{v:KE,c:'#f5a623'},{v:PE,c:'#3aa8d8'}],Math.max(TOT,1));
     legend(ctx,30,H-62,[{n:'KE',v:KE,c:'#f5a623'},{n:'PE',v:PE,c:'#3aa8d8'},{n:'TOTAL',v:TOT,c:'#e8c33a'}]);
@@ -499,36 +486,24 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cx=W/2, floorY=H-104;
   /* half-pipe: rises at both edges */
   const yy=x=>floorY-0.0024*Math.pow(x-cx,2);
-  let sx=cx-230, v=0, mu=0, run=false, hot=false, drag=false, thermal=0, startH=0;
+  let sx=cx-230, v=0, mu=0, run=false, hot=false, drag=false, thermal=0, startH=0, ride=null;
+  const height=x=>floorY-yy(x);
   const seg=document.getElementById('fricSeg');
-  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mu=+b.dataset.f;thermal=0;});
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mu=+b.dataset.f;run=false;ride=null;thermal=0;v=0;});
 
   cv.addEventListener('pointerdown',e=>{const p=pos(cv,e);
     if(dist(p.x,p.y,sx,yy(sx)-16)<42){drag=true;run=false;v=0;cv.setPointerCapture(e.pointerId);}});
   cv.addEventListener('pointermove',e=>{const p=pos(cv,e);
     hot=dist(p.x,p.y,sx,yy(sx)-16)<42;
     if(drag)sx=Math.max(cx-260,Math.min(cx+260,p.x));});
-  cv.addEventListener('pointerup',()=>{if(drag){run=true;thermal=0;startH=floorY-yy(sx);}drag=false;});
+  cv.addEventListener('pointerup',()=>{if(drag){run=true;thermal=0;startH=height(sx);ride={x:sx,dir:sx<cx?1:-1,heat:0,total:1.4*startH};}drag=false;});
   cv.addEventListener('pointerleave',()=>hot=false);
 
   const g=0.5;
   function frame(){
     ctx.clearRect(0,0,W,H);
-    const h=floorY-yy(sx);
-    if(run){
-      const slope=(yy(sx+2)-yy(sx-2))/4;
-      const a=g*slope/(1+slope*slope);      /* screen y is down: downhill = +g·dy/dx */
-      v+=a;
-      if(mu>0&&Math.abs(v)>0.05){
-        const fr=mu*g*0.9*Math.sign(v);
-        v-=fr;
-        thermal+=Math.abs(fr)*Math.abs(v)*2.2;
-      }
-      sx+=v;
-      if(sx<cx-262){sx=cx-262;v=Math.abs(v)*0.6;}
-      if(sx>cx+262){sx=cx+262;v=-Math.abs(v)*0.6;}
-      if(Math.abs(v)<0.04&&Math.abs(h)<6)v=0;
-    }
+    if(run){ride=EnergyModel.advanceTrack(ride,height,1.4,mu*1.4,cx-262,cx+262,0.3);sx=ride.x;thermal=ride.heat;}
+    const h=height(sx);
     /* pipe */
     ctx.strokeStyle='#8a7c66';ctx.lineWidth=5;ctx.beginPath();
     for(let x=cx-280;x<=cx+280;x+=4){const y=yy(x);x===cx-280?ctx.moveTo(x,y):ctx.lineTo(x,y);}
@@ -562,16 +537,16 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       ctx.fillText('drag up the wall & release',sx-64,y-58);}
 
     /* energies */
-    const PE=h*1.4, KE=0.5*Math.pow(v*6,2)*0.5;
-    const TOT=Math.max(PE+KE+thermal,1);
+    const e=run?EnergyModel.ledger(ride,height,1.4):{pe:h*1.4,ke:0,heat:0,total:h*1.4};
+    const PE=e.pe, KE=e.ke, TOT=e.total;thermal=e.heat;
     bars(ctx,30,H-52,W-60,[{v:KE,c:'#f5a623'},{v:PE,c:'#3aa8d8'},{v:thermal,c:'#e04f3d'}],TOT);
     legend(ctx,30,H-62,[{n:'KE',v:KE,c:'#f5a623'},{n:'PE',v:PE,c:'#3aa8d8'},{n:'thermal',v:thermal,c:'#e04f3d'},{n:'TOTAL',v:TOT,c:'#e8c33a'}]);
 
     read.innerHTML= mu===0
-      ? (run?`Frictionless: mechanical energy is perfectly conserved — <span class="win">she returns to exactly the release height, forever.</span> KE=<b>${Math.round(KE)}</b> ⇄ PE=<b>${Math.round(PE)}</b>.`
+      ? (run?`Frictionless model: mechanical energy is conserved; the release height is the energy limit. KE=<b>${Math.round(KE)}</b> ⇄ PE=<b>${Math.round(PE)}</b>.`
             :`Frictionless track. Drag the skater up a wall and release — she will return to precisely that height on the far side.`)
       : `μ = <b>${mu}</b> · KE=<b>${Math.round(KE)}</b> · PE=<b>${Math.round(PE)}</b> · <span style="color:#ff9b8b">thermal=<b>${Math.round(thermal)}</b></span>. `+
-        `<span class="win">Each pass falls short — but the total bar doesn't shrink.</span> The ride is being converted into warmth in the track, exactly joule for joule.`;
+        `<span class="win">Mechanical energy becomes thermal energy; the total remains constant.</span> The ride is being converted into warmth in the track, exactly joule for joule.`;
     requestAnimationFrame(frame);
   }
   frame();
@@ -584,7 +559,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const read=document.getElementById('powerRead'),hintEl=document.getElementById('powerHint');
   const floorY=H-70, pulleyY=64, ropeX=W*0.30;
   let m=20, crateY=floorY-40, work=0, power=0, peakPower=0, sustain=0;
-  let grab=false,hot=false,lastY=0,lastT=0;
+  let grab=false,hot=false,lastY=0,lastT=0,lastMotion=0,lastFrame=performance.now();
   const g=9.81, PXM=0.02;                      // 1 px = 0.02 m
   let mission='work';
   const done={work:false,power:false,horse:false};
@@ -613,20 +588,23 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const dW=m*g*dy*PXM;
         work+=dW;
         const now=performance.now(),dt=Math.max(0.008,(now-lastT)/1000);
-        power=dW/dt;
+        power=dW/dt;lastMotion=now;
         peakPower=Math.max(peakPower,power);
-      }
+      }else{power=0;sustain=0;}
       crateY=ny;lastT=performance.now();lastY=p.y;
     }});
-  cv.addEventListener('pointerup',()=>{grab=false;power=0;});
+  cv.addEventListener('pointerup',()=>{grab=false;power=0;sustain=0;});
+  cv.addEventListener('pointercancel',()=>{grab=false;power=0;sustain=0;});
+  cv.addEventListener('lostpointercapture',()=>{grab=false;power=0;sustain=0;});
   cv.addEventListener('pointerleave',()=>hot=false);
 
   const ptrace=[];
   function frame(){
     ctx.clearRect(0,0,W,H);
-    if(!grab)power*=0.90;
+    const now=performance.now(),dt=Math.max(0,(now-lastFrame)/1000);lastFrame=now;
+    if(!grab||now-lastMotion>120||dt>0.15)power=0;
     ptrace.push(power);if(ptrace.length>280)ptrace.shift();
-    if(power>200)sustain+=1/60;else sustain=Math.max(0,sustain-1/40);
+    if(grab&&power>200)sustain+=dt;else sustain=0;
 
     /* floor + beam */
     ctx.fillStyle='#1c150e';ctx.fillRect(0,floorY,W,H-floorY);
@@ -718,12 +696,10 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* scale: headFrac maps to head metres 10–80 m; gate flow to m³/s */
   function headM(){return 10+headFrac*70;}
   function waterY(){return waterMaxY+(1-headFrac)*(waterMinY-waterMaxY);}
-  function maxQ(){return 0.35+headFrac*1.1;}  // m³/s at full open (toy scale)
+  function maxQ(){return (0.35+headFrac*1.1)*0.00018;}  // modeled m³/s at full open
   function flowQ(){return gateAnim*maxQ();}
   function powerW(){
-    /* P = η ρ g h Q  — toy-scaled so medium head + open gate ≈ 80–140 W */
-    const raw=eta*rho*g*headM()*flowQ();
-    return raw*0.00018;                       // display watts for bulb
+    return EnergyModel.hydroPower(eta,rho,g,headM(),flowQ());
   }
 
   gateBtn.onclick=()=>{
@@ -771,7 +747,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(Math.abs(gateAnim-(gateOpen?1:0))<0.002)gateAnim=gateOpen?1:0;
 
     const P=powerW();
-    const lit=P>=loadW*0.92;                  // needs ~rating to light fully
+    const lit=P>=loadW;                  // needs ~rating to light fully
     const bright=Math.max(0,Math.min(1,P/loadW));
     spin+=gateAnim*(0.08+headFrac*0.14);
     genGlow+=(bright-genGlow)*0.12;
@@ -958,12 +934,12 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const elBar=Math.min(100,P);
     const lightBar=Math.min(100,bright*100);
     const items=[
-      {v:peBar,c:'#3aa8d8',n:'PE (head)'},
+      {v:peBar,c:'#3aa8d8',n:'head index'},
       {v:keBar,c:'#7bc043',n:'flow'},
-      {v:elBar,c:'#5be08a',n:'electrical'},
-      {v:lightBar,c:'#e8c33a',n:'light'}
+      {v:elBar,c:'#5be08a',n:'power index'},
+      {v:lightBar,c:'#e8c33a',n:'brightness %'}
     ];
-    bars(ctx,24,H-48,W-48,items,Math.max(100,peBar));
+    bars(ctx,24,H-48,W-48,items,Math.max(100,items.reduce((sum,item)=>sum+item.v,0)));
     legend(ctx,24,H-58,items);
 
     /* equation chip */
@@ -973,7 +949,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     ctx.fillStyle='#e8c33a';ctx.font="12px 'Space Mono',monospace";
     ctx.fillText('P = η ρ g h Q',W-238,36);
     ctx.fillStyle='#c0b09c';ctx.font="11px 'Space Mono',monospace";
-    ctx.fillText('h='+headM().toFixed(0)+' m  Q='+flowQ().toFixed(2)+' m³/s',W-238,54);
+    ctx.fillText('h='+headM().toFixed(0)+' m  Q='+flowQ().toFixed(6)+' m³/s',W-238,54);
 
     /* readout */
     let msg;
@@ -984,8 +960,8 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         `PE → KE (penstock) → turbine → generator → light. ηρghQ = <b>${P.toFixed(0)} W</b>. `+
         (P>loadW*1.4?'Plenty of head and flow — try a heavier bulb.':'Just enough power for this filament.');
     }else{
-      msg=`Generating <b>${P.toFixed(0)} W</b> but the <b>${loadW} W</b> bulb stays dark (need ~${loadW} W). `+
-        `Raise the head, keep the gate open, or switch to a smaller load. Flow Q = <b>${flowQ().toFixed(2)}</b> m³/s.`;
+      msg=`Generating <b>${P.toFixed(0)} W</b> but the <b>${loadW} W</b> bulb is below full brightness (needs ${loadW} W). `+
+        `Raise the head, keep the gate open, or switch to a smaller load. Flow Q = <b>${flowQ().toFixed(6)}</b> m³/s.`;
     }
     read.innerHTML=msg;
     requestAnimationFrame(frame);

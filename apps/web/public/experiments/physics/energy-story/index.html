@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
   <div class="wrap">
     <div class="eyebrow">Work · Energy · Power · a conservation story</div>
     <h1 class="disp">THE ENERGY<br><span class="thin">EXCHANGE</span></h1>
-    <p class="lede">A roller coaster never climbs higher than its first hill. A stretched spring remembers exactly how hard you pulled. Rub your hands and the motion doesn't vanish — it warms.</p>
+    <p class="lede">An unpowered roller coaster released from rest cannot climb above its initial height. A stretched spring remembers exactly how hard you pulled. Rub your hands and the motion doesn't vanish — it warms.</p>
     <p class="hook">Energy is never created or destroyed, only traded between forms. Let's follow the trades — and launch, roll and lift them yourself.</p>
     <div class="scrollcue">scroll to begin<span>↓</span></div>
   </div>
@@ -28,7 +28,12 @@
 <section class="intro">
   <div class="wrap">
     <h2 class="disp">The universe's strictest accountant.</h2>
-    <p>Push something and you do <strong>work</strong>: <span class="mono" style="font-size:15px">W = F·d</span>. That work doesn't disappear — it becomes energy stored somewhere, and it can always be traced. Lift a book and the work is banked as height. Compress a spring and it's stored in the coils. Speed a car up and it's carried as motion.</p>
+    <div class="lab-guide"><div class="lab-kicker">Virtual practical · Simulated readings</div>
+      <h3>Aim &amp; procedure</h3><p>Investigate work, energy conservation, elastic energy, friction, mechanical power and hydroelectric generation through five interactive models.</p>
+      <details><summary>Apparatus and practical steps</summary><p>Virtual coaster track and car, spring and block, half-pipe, pulley and crate, reservoir, turbine, generator and bulb.</p><ol><li>Release the coaster from different heights; compare PE, KE and total energy.</li><li>Compress the same spring by different amounts; compare stored energy and maximum height.</li><li>Release the skater from the same height with and without friction; compare thermal and mechanical energy.</li><li>Lift the same crate through the same height at different rates; compare work and power.</li><li>Change reservoir head, gate and bulb rating; compare flow and generated electrical power.</li></ol></details>
+      <details><summary>Model assumptions and limitations</summary><p>Coaster, spring and skatepark use illustrative model units and accelerated animation, not calibrated distances or times. The skatepark uses simplified resistance per path length. Spring return ends the trial and resets it. The crate is an idealized lift with power estimated from pointer movement, not a measurement of human strength. The hydro model uses illustrative SI head and flow, fixed efficiency and a simplified bulb load; voltage and turbine dynamics are not modeled.</p></details>
+    </div>
+    <p>Push something through a displacement and you can do <strong>work</strong>. For a constant force parallel to the displacement: <span class="mono" style="font-size:15px">W = F·d</span>. That work doesn't disappear — it becomes energy stored somewhere, and it can always be traced. Lift a book and the work is banked as height. Compress a spring and it's stored in the coils. Speed a car up and it's carried as motion.</p>
     <p>Every process in this chapter is a <em>trade</em> between those accounts. The total never changes; it just moves. That single accounting rule is arguably the most useful idea in all of physics.</p>
     <div class="twocard">
       <div class="card a">
@@ -49,7 +54,7 @@
   <div class="wrap">
     <div class="ch-eyebrow"><span class="dot"></span><span class="ac">Experiment 01 · Conservation · Paris, 1740<small>s</small></span></div>
     <h2 class="disp">Why no hill is ever taller than the first.</h2>
-    <p class="dropcap">Every coaster ever built obeys one iron rule: after the lift hill, no later hill may be as tall. The reason had to be settled by an argument that raged for fifty years. Newton's followers insisted a moving body's "quantity of motion" went as <em>mv</em>. Leibniz argued for <em>mv²</em>. In the 1740<small>s</small> <strong>Émilie du Châtelet</strong> ended it — dropping brass balls into soft clay and showing that a ball at twice the speed sank <em>four</em> times as deep. Energy goes as the square of speed.</p>
+    <p class="dropcap">An ideal unpowered coaster released from rest cannot rise above its starting height; real friction usually makes later hills lower. The reason had to be settled by an argument that raged for fifty years. Newton's followers insisted a moving body's "quantity of motion" went as <em>mv</em>. Leibniz argued for <em>mv²</em>. In the 1740<small>s</small> <strong>Émilie du Châtelet</strong> ended it — dropping brass balls into soft clay and showing that a ball at twice the speed sank <em>four</em> times as deep. Energy goes as the square of speed.</p>
     <p>So the trade is exact: <span class="mono" style="font-size:15px">mgh = ½mv²</span>. Height converts to speed, speed converts back to height, and the sum stays fixed. The car cannot buy a hill it never paid for on the way up.</p>
     <p class="pull">Set the first hill, release the car, and watch the two energy bars trade back and forth without ever changing their total.</p>
 
@@ -67,7 +72,7 @@
       <div class="big">v²</div>
       <div>
         <h4>Why speed limits matter so much</h4>
-        <p>Kinetic energy scales as the square of speed, so a car at 60 km/h carries four times the energy of one at 30 — and needs four times the braking distance. Du Châtelet's clay experiment is quietly built into every crash barrier and airbag on the road.</p>
+        <p>Kinetic energy scales as the square of speed, so a car at 60 km/h carries four times the energy of one at 30 — and needs four times the braking distance if braking deceleration is the same. Du Châtelet's clay experiment is quietly built into every crash barrier and airbag on the road.</p>
       </div>
     </div>
   </div>
@@ -112,7 +117,7 @@
     <div class="ch-eyebrow"><span class="dot"></span><span class="ac">Experiment 03 · Friction &amp; dissipation · Manchester, 1843</span></div>
     <h2 class="disp">The energy that seems to vanish is only hiding.</h2>
     <p class="dropcap">A real skater in a real half-pipe comes back a little lower every time, and eventually stops. For centuries that looked like energy being <em>destroyed</em>. Then a brewer's son named <strong>James Joule</strong> spent years measuring, with fanatical precision, exactly how much heat a falling weight produced when it churned a paddle in water. He even lugged a thermometer on his honeymoon to measure a waterfall's temperature at top and bottom.</p>
-    <p>He proved that the missing mechanical energy turns up precisely as <strong>heat</strong>. Nothing is lost; it is degraded — spread into the disordered jiggling of atoms, from which it will never spontaneously reassemble. Friction does negative work, <span class="mono" style="font-size:15px">W = −μmg·d</span>, and that exact amount appears in the thermal account.</p>
+    <p>He proved that the missing mechanical energy turns up precisely as <strong>heat</strong>. Nothing is lost; it is degraded — spread into the disordered jiggling of atoms, from which it will never spontaneously reassemble. Friction does negative work, <span class="mono" style="font-size:15px">W = −f·d</span> for a constant opposing force. The lost mechanical energy becomes thermal energy in this model.</p>
     <p class="pull">Drop the skater in and watch the total bar refuse to shrink — even as the red thermal slice eats the ride.</p>
 
     <div class="lab">
@@ -183,7 +188,7 @@
     <div class="ch-eyebrow"><span class="dot"></span><span class="ac">Final experiment · Hydroelectric power · Niagara, 1895</span></div>
     <h2 class="disp">Height becomes light in a bulb.</h2>
     <p class="dropcap">The same trade you felt on the coaster — height for speed — can be sold as electricity. In 1895 the Niagara Falls Power Company opened the first large commercial hydroelectric plant: water dropped through penstocks, spun turbines, and generators pushed current to factories miles away. <strong>George Westinghouse</strong> and Tesla's AC system won the “war of the currents” by making that long-distance delivery practical.</p>
-    <p>Ideal hydraulic power is the energy of falling water, delivered every second: <span class="mono" style="font-size:15px">P = η·ρ·g·h·Q</span> — efficiency × density × gravity × head × flow rate. Raise the reservoir (more head) or open the gate (more flow) and the power climbs. That power is the load: a filament that glows only when joules arrive fast enough.</p>
+    <p>Electrical output in this simplified model is the fraction of hydraulic power converted by the turbine and generator: <span class="mono" style="font-size:15px">P = η·ρ·g·h·Q</span> — efficiency × density × gravity × head × flow rate. Raise the reservoir (more head) or open the gate (more flow) and the power climbs. That power is the load: a filament that glows only when joules arrive fast enough.</p>
     <p class="pull">Open the dam gate, spin the turbine, and light the bulb — PE → KE → electrical → light.</p>
 
     <div class="lab">
@@ -203,7 +208,7 @@
         </div>
       </div>
       <div class="readout" id="hydroRead"></div>
-      <div class="hint"><span class="h">✋ Drag the water surface</span> to set reservoir height (head), or use the head buttons. Open the gate to start flow. The bulb only glows when generated power meets its rating — same energy chain as the coaster, sold as light.</div>
+      <div class="hint"><span class="h">✋ Drag the water surface</span> to set reservoir height (head), or use the head buttons. Open the gate to start flow. The brightness indicator increases with available power and reaches full brightness at the rated power — same energy chain as the coaster, sold as light.</div>
     </div>
 
     <div class="today">
@@ -224,8 +229,9 @@
     <div class="threeprinc">
       <div><div class="mono" style="color:var(--pe)">WORK &amp; ENERGY</div><p style="margin:8px 0 10px">Work done is energy transferred; stored as height or squeeze.</p><div class="eq">W = F·d ; PE = mgh ; ½kx²</div></div>
       <div><div class="mono" style="color:var(--ke)">CONSERVATION</div><p style="margin:8px 0 10px">The total never changes — it only moves between accounts.</p><div class="eq">KE + PE + thermal = constant</div></div>
-      <div><div class="mono" style="color:var(--heat)">POWER</div><p style="margin:8px 0 10px">The rate of the trade. Same work, less time, more power.</p><div class="eq">P = W/t = F·v · ηρghQ</div></div>
+      <div><div class="mono" style="color:var(--heat)">POWER</div><p style="margin:8px 0 10px">The rate of the trade. Same work, less time, more power.</p><div class="eq">P = W/t; P = F·v; Pₑ = ηρghQ</div></div>
     </div>
+    <div class="lab-guide result-guide"><h3>Observations &amp; conclusion</h3><ul><li>Coaster: compare release height, PE, KE and total energy.</li><li>Spring: compare compression and stored energy; twice the compression gives four times the energy for the same spring.</li><li>Skatepark: compare total and thermal energy at equal release heights.</li><li>Power: compare work and time; 500 J in 2 s is 250 W on average.</li><li>Hydro: compare head (m), flow (m³/s), efficiency and power (W).</li></ul><p>Energy is conserved in the chosen closed-system model; mechanical energy may become thermal energy. Power measures the rate of transfer, not total work. All readings are simulated.</p><p>Precautions: compare one variable at a time, reset before a fresh trial, and use the same release height or mass when comparing conditions.</p></div>
     <p>Once you see the ledger you see it everywhere: food becoming muscle motion, sunlight becoming wind, a phone battery draining into light and sound, a dam trading height for electricity, and every joule you have ever spent still out there somewhere, quietly warmer.</p>
     <p style="color:var(--gold);font-style:italic">Energy is the universe's currency, and no one has ever caught it being counterfeited. That's the whole chapter.</p>
   </div>
@@ -233,6 +239,7 @@
 
 <div class="foot">The Energy Exchange · a teaching companion to "Work, Energy &amp; Power" · roll, launch, haul &amp; light <span class="otaga-credit" style="display:inline-block;white-space:normal;">· Developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;">OTAGA (otaga.in)</a></span></div>
 
-<script src="script.js"></script>
+<script src="energy-model.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -21,10 +21,25 @@
 
 <main class="wrap">
 
+  <section class="card lab-guide" aria-labelledby="aim-title">
+    <div class="lab-kicker">Virtual practical · Simulated data</div>
+    <h2 class="disp" id="aim-title">Aim &amp; procedure</h2>
+    <p>Study how sucrose concentration affects pollen germination and compare the effect of adding boric acid.</p>
+    <details><summary>Materials and real laboratory method</summary>
+      <p><b>Materials:</b> fresh flower pollen (e.g. Hibiscus), cavity slide, dropper, sucrose solutions, coverslip, moist chamber and microscope.</p>
+      <ol><li>Place a drop of the selected sucrose solution on the slide.</li><li>Dust fresh pollen thinly onto the drop and place a coverslip carefully.</li><li>Keep the slide moist and observe under a microscope at equal intervals.</li><li>Count all grains, identify germinated grains and calculate the percentage. Repeat with fresh slides and other concentrations.</li></ol>
+      <p>In this virtual lab, preparing a slide represents these preparation steps; the wait button advances simulated time, not a real incubation.</p>
+    </details>
+    <details><summary>About the simulation and its limitations</summary>
+      <p>The model uses generic pollen, illustrative random growth probabilities and accelerated time. No particular flower species, exact boric-acid dose, temperature or complete nutrient-medium recipe is modeled. The figures are not measured laboratory data. Optimum sucrose concentration, incubation time and boron requirements vary by species and conditions.</p>
+      <p>The microscope is a schematic drawing, not an actual magnified specimen. Concentrations are nominal sucrose percentages; the boric-acid switch models a qualitative effect only. Do not use these settings as a real laboratory recipe.</p>
+    </details>
+  </section>
   <div class="pollen-workbench">
     <section class="panel pollen-setup" aria-label="Slide preparation">
       <h2 class="disp pollen-heading">1. Prepare your slide</h2>
-      <div class="ctl-h">Sucrose concentration</div>
+      <div class="ctl-h">Sucrose concentration (%)</div>
+      <p class="lab-note">0% is the water control. Keep the boric-acid setting unchanged when comparing concentrations.</p>
       <div class="chips" id="concChips" role="group" aria-label="Sucrose concentration">
         <button type="button" class="chip" data-c="0" aria-label="0% (water)">0%</button><button type="button" class="chip" data-c="5">5%</button><button type="button" class="chip" data-c="10">10%</button><button type="button" class="chip" data-c="15">15%</button><button type="button" class="chip" data-c="20">20%</button>
       </div>
@@ -32,6 +47,7 @@
         <button type="button" class="btn sm" id="boricBtn">Boric acid: none</button>
         <button type="button" class="btn" id="prepBtn">Prepare a slide</button>
       </div>
+      <p class="lab-note">Prepare a fresh slide for each medium or repeat trial. The boric-acid option is qualitative, not a specified dose.</p>
     </section>
     <section class="bench pollen-bench" aria-label="Microscope field of view">
       <h2 class="disp pollen-heading">2. Observe and record</h2>
@@ -41,7 +57,12 @@
         <div><span>Marked</span><strong id="mobileMarked">—</strong></div>
       </div>
       <svg id="apparatus" viewBox="0 0 640 420" role="img" aria-label="Pollen grains under the microscope, some with pollen tubes"><g id="app"></g></svg>
-      <p class="pollen-rule">Tap each germinated grain. Its tube must be at least as long as the grain is wide. Tap again to unmark.</p>
+      <div class="pollen-legend" aria-label="Counting guide">
+        <div><svg viewBox="0 0 54 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#f0c84a" stroke="#8a6d1d"/><path d="M19 12h26" stroke="#c9b26a" stroke-width="3" stroke-linecap="round"/></svg><span>Germinated: tube ≥ grain diameter</span></div>
+        <div><svg viewBox="0 0 54 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="#f0c84a" stroke="#8a6d1d"/><path d="M19 12h7" stroke="#c9b26a" stroke-width="3" stroke-linecap="round"/></svg><span>Not yet: short or absent tube</span></div>
+        <div><svg viewBox="0 0 54 24" aria-hidden="true"><path d="M5 12a7 7 0 1 1 14 0l-3 4-3-5-3 5-3-4z" fill="#e6c45a" stroke="#8a6d1d"/><circle cx="27" cy="9" r="1.5" fill="#e6c45a"/><circle cx="31" cy="16" r="1.5" fill="#e6c45a"/></svg><span>Burst: included in total, not germinated</span></div>
+      </div>
+      <p class="pollen-rule">Tap each germinated grain to mark it with a blue ring. Tap again to unmark. Record at 10, 20 and 30 simulated minutes before comparing slides.</p>
       <div class="pollen-actions observation-actions">
         <button type="button" class="btn primary" id="waitBtn">Wait 10 min and look</button>
         <button type="button" class="btn accent" id="recBtn">Record this field</button>
@@ -56,8 +77,8 @@
       <li>A grain has <b>germinated</b> when its pollen tube is at least as long as the grain is wide</li>
       <li>% germination = <b>germinated grains ÷ total grains × 100</b></li>
       <li>Sucrose: food for the growing tube and an osmotic balance for the grain</li>
-      <li>In water grains <b>burst</b> (water enters); in strong sugar solution water is drawn out</li>
-      <li>Boric acid (boron) helps the pollen tube to grow</li>
+      <li>In plain water, some grains may <b>burst</b> as water enters; a highly concentrated sugar solution can reduce germination</li>
+      <li>Suitable boron levels support pollen tube growth; excessive levels can inhibit it. The virtual model illustrates only the beneficial setting.</li>
     </ul>
   </section>
 
@@ -66,20 +87,27 @@
     <div class="tablewrap"><table><thead><tr><th>Slide ID</th><th>Medium</th><th>Time</th><th>Total grains</th><th>Germinated</th><th>% germination</th></tr></thead><tbody id="obsBody"></tbody></table></div>
     <p class="mini">Each slide is a separate trial. Record each time point once. The graph pools germinated and total grains from all 30-minute trials at the same concentration and boric-acid setting.</p>
     <canvas id="graph" aria-label="Graph of percentage germination against sucrose concentration"></canvas>
+    <p class="lab-note">To isolate the sucrose effect, compare equal incubation times without boric acid. To isolate the boric-acid effect, compare the same sucrose concentration with and without it.</p>
     <h3 class="checks-h" id="checksH" hidden>Check your readings</h3>
     <ul class="checks" id="checks"></ul>
     <div class="ctl" style="margin-top:12px">
       <div class="ctl-h">Your calculation</div>
       <div class="result"><label>% germination of the last field<input id="pcIn" inputmode="decimal"></label><button type="button" class="btn" id="pcBtn">Check</button></div>
-      <div class="mini" id="pcFb"></div>
+      <div class="mini" id="pcFb" role="status" aria-live="polite"></div>
       <div class="result"><label>Best sucrose concentration (30 min, no boric acid)<select id="optSel"><option value="">Choose…</option><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select></label><button type="button" class="btn" id="optBtn">Check</button></div>
-      <div class="mini" id="optFb"></div>
+      <div class="mini" id="optFb" role="status" aria-live="polite"></div>
     </div>
     <div class="actions">
       <button type="button" class="btn sm" id="newSet">Clear the table</button>
     </div>
   </section>
 
+  <section class="card lab-conclusion">
+    <h2 class="disp">3. Result &amp; conclusion</h2>
+    <p id="conclusion" role="status" aria-live="polite">Record 30-minute observations at three or more sucrose concentrations without boric acid to compare the results.</p>
+    <p id="boricConclusion" class="lab-note">Record matching concentrations with and without boric acid to compare its effect.</p>
+    <p class="lab-note">Report the highest observed germination among the concentrations tested, not a universal optimum. Use repeat trials to reduce random variation. All readings here are simulated.</p>
+  </section>
   <section class="card">
     <h2 class="disp">Precautions</h2>
     <ul class="plain">
@@ -96,7 +124,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </div>
 </body>
 </html>

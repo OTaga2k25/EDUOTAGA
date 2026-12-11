@@ -15,6 +15,17 @@
       grains.push({ x: x, y: y, dir: rnd() * 2 * Math.PI, bend: (rnd() - 0.5) * 1.2, burst: burst,
         ts: germ ? 3 + rnd() * (boric ? 9 : 14) : 1e9, rate: (boric ? 0.16 : 0.12) + rnd() * 0.1 });   // tube length in grain diameters per minute
     }
+    // Keep the schematic tube inside the field so every scored grain is inspectable.
+    // Only adjust drawing direction, never the simulated germination or growth rate.
+    grains.forEach(function (g) {
+      var L = tubeLen(g, 30) * D, r = D / 2;
+      if (!L) return;
+      var ex = g.x + Math.cos(g.dir) * (r + L), ey = g.y + Math.sin(g.dir) * (r + L);
+      var mx = g.x + Math.cos(g.dir + g.bend) * (r + L / 2), my = g.y + Math.sin(g.dir + g.bend) * (r + L / 2);
+      if (Math.hypot(ex - cx, ey - cy) > 184 || Math.hypot(mx - cx, my - cy) > 184) {
+        g.dir = Math.atan2(cy - g.y, cx - g.x); g.bend = 0;
+      }
+    });
     return { seed: seed, conc: conc, boric: !!boric, grains: grains, cx: cx, cy: cy, R: R };
   }
   function tubeLen(g, t) { return Math.max(0, (t - g.ts) * g.rate); }            // in grain diameters
@@ -46,7 +57,12 @@
     var best = Math.max.apply(null, ks.map(function (k) { return m[k]; }));
     return ks.filter(function (k) { return Math.abs(m[k] - best) < 1e-9; }).map(Number);
   }
-  var exp = { hasObservation: hasObservation, addObservation: addObservation, slideReadings: slideReadings, at30: at30, bestConcentrations: bestConcentrations, mulberry32: mulberry32, CONC: CONC, TIMES: TIMES, D: D, newSlide: newSlide, tubeLen: tubeLen, isGerminated: isGerminated, count: count };
+  function parsePercentage(value) {
+    var s = String(value).trim();
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return NaN;
+    var v = Number(s); return v >= 0 && v <= 100 ? v : NaN;
+  }
+  var exp = { parsePercentage: parsePercentage, hasObservation: hasObservation, addObservation: addObservation, slideReadings: slideReadings, at30: at30, bestConcentrations: bestConcentrations, mulberry32: mulberry32, CONC: CONC, TIMES: TIMES, D: D, newSlide: newSlide, tubeLen: tubeLen, isGerminated: isGerminated, count: count };
   if (typeof module !== 'undefined' && module.exports) module.exports = exp; else root.Pol = exp;
 })(this);
 if (typeof document !== 'undefined') (function () {
@@ -89,9 +105,10 @@ if (typeof document !== 'undefined') (function () {
     say('good', 'Recorded slide ' + st.slide.id + ': ' + c.germ + ' of ' + c.total + ' grains germinated at ' + st.t + ' min. ' + (st.t < 30 ? 'Wait and look again, or' : 'Now') + ' try another sucrose concentration.'); render();
   });
   $('pcBtn').addEventListener('click', function () {
-    var r = st.rows[st.rows.length - 1], v = parseFloat($('pcIn').value), fb = $('pcFb'); if (!r) { fb.textContent = 'Record a field first.'; return; }
+    var r = st.rows[st.rows.length - 1], v = P.parsePercentage($('pcIn').value), fb = $('pcFb'); if (!r) { fb.textContent = 'Record a field first.'; return; }
+    if (!Number.isFinite(v)) { fb.textContent = 'Enter a percentage between 0 and 100, using numbers only.'; return; }
     var pc = r.germ / r.total * 100;
-    fb.textContent = isFinite(v) && Math.abs(v - pc) <= 0.15 ? 'Correct: ' + r.germ + ' ÷ ' + r.total + ' × 100 = ' + pc.toFixed(1) + '%.' : isFinite(v) && Math.abs(v - r.germ / (r.total - r.germ) * 100) <= 0.15 ? 'Divide by the TOTAL number of grains (' + r.total + '), not by the ungerminated ones.' : '% germination = germinated grains (' + r.germ + ') ÷ total grains in the field (' + r.total + ') × 100.';
+    fb.textContent = isFinite(v) && Math.abs(v - pc) <= 0.15 ? 'Correct: ' + r.germ + ' ÷ ' + r.total + ' × 100 = ' + pc.toFixed(1) + '%.' : r.total > r.germ && isFinite(v) && Math.abs(v - r.germ / (r.total - r.germ) * 100) <= 0.15 ? 'Divide by the TOTAL number of grains (' + r.total + '), not by the ungerminated ones.' : '% germination = germinated grains (' + r.germ + ') ÷ total grains in the field (' + r.total + ') × 100.';
   });
   $('optBtn').addEventListener('click', function () {
     var fb = $('optFb'), v = $('optSel').value, best = P.bestConcentrations(st.rows); if (!v) { fb.textContent = 'Choose a concentration.'; return; }
@@ -179,6 +196,10 @@ if (typeof document !== 'undefined') (function () {
     $('waitBtn').textContent = st.slide && st.t >= 30 ? '30 min complete' : 'Wait 10 min and look';
     $('recBtn').disabled = !st.slide || !st.t || recorded;
     $('recBtn').textContent = recorded ? 'Field recorded ✓' : 'Record this field';
+    var plain = P.at30(st.rows, false), plus = P.at30(st.rows, true), best = P.bestConcentrations(st.rows);
+    $('conclusion').textContent = best.length ? 'Highest observed pooled germination among tested concentrations without boric acid: ' + best.join('% and ') + '% sucrose (' + plain[best[0]].toFixed(1) + '% germination at 30 simulated minutes).' : 'Record 30-minute observations at three or more sucrose concentrations without boric acid to compare the results.';
+    var matched = P.CONC.filter(function (k) { return plain[k] != null && plus[k] != null; });
+    $('boricConclusion').textContent = matched.length ? 'Matched 30-minute comparisons: ' + matched.map(function (k) { var delta = plus[k] - plain[k]; return k + '% sucrose: ' + plain[k].toFixed(1) + '% without → ' + plus[k].toFixed(1) + '% with boric acid (' + (delta > 0 ? '+' : '') + delta.toFixed(1) + ' percentage points)'; }).join('; ') + '. Repeat trials before interpreting the effect.' : 'Record matching concentrations with and without boric acid to compare its effect.';
     var stt = $('status'), m = st.msg || { kind: '', text: 'Choose a sucrose concentration, prepare a slide, and wait 10 minutes before looking.' }; stt.textContent = m.text; stt.className = 'status' + (m.kind ? ' ' + m.kind : '');
     draw(); drawGraph();
   }

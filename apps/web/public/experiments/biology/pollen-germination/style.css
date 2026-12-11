@@ -291,3 +291,16 @@ body.pinned{height:100%;overflow:hidden;}
 @media(max-height:540px) and (orientation:landscape){
   .pollen-bench #apparatus{max-height:48vh;}
 }
+
+/* Compact, explicit lab guidance and results. */
+.lab-guide,.lab-conclusion{margin-top:12px;}
+.lab-guide p,.lab-conclusion p{margin:6px 0;font-size:14px;line-height:1.5;}
+.lab-kicker{font:700 11px/1.4 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#11674f;margin-bottom:6px;}
+.lab-guide details{border-top:1px solid #e3ddcc;margin-top:10px;padding-top:8px;}
+.lab-guide summary{cursor:pointer;font:700 14px/1.5 'Space Grotesk',system-ui,sans-serif;padding:5px 0;}
+.lab-guide ol{font-size:14px;padding-left:20px;margin:6px 0;}
+.lab-note{color:var(--muted);font:13px/1.45 'Space Grotesk',system-ui,sans-serif;overflow-wrap:anywhere;margin:8px 0;}
+.pollen-legend{display:grid;gap:4px;border-top:1px solid rgba(255,255,255,.15);padding-top:8px;}
+.pollen-legend div{display:flex;align-items:center;gap:6px;font:12px/1.4 'Space Grotesk',system-ui,sans-serif;color:#e6eef2;}
+.pollen-legend svg{width:54px;height:24px;flex:none;}
+.lab-conclusion #conclusion{background:#eaf6ee;padding:10px;border-radius:8px;color:#173b26;}

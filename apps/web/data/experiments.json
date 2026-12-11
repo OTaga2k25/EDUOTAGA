@@ -10401,5 +10401,257 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "simple-pendulum",
+    "slug": "simple-pendulum",
+    "title": "Simple Pendulum: Time Period and Acceleration Due to Gravity",
+    "subjectId": "oscillations",
+    "categoryId": "physics",
+    "difficulty": "beginner",
+    "summary": "Adjust pendulum length, mass and small release angle, time ten oscillations, calculate gravity and compare T² against length.",
+    "theory": "For an ideal simple pendulum at small amplitude, T = 2π√(L/g), where L is measured from the pivot to the bob centre. Therefore T² is proportional to L and g = 4π²L/T². The period is independent of bob mass and, in the small-angle approximation, amplitude. The virtual model uses g = 9.81 m/s² and no damping or reaction-time noise; stopwatch values are rounded to 0.01 s.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose length",
+        "description": "Set the pivot-to-bob-centre length, mass and small release angle."
+      },
+      {
+        "order": 2,
+        "title": "Prepare",
+        "description": "Displace the bob without pushing."
+      },
+      {
+        "order": 3,
+        "title": "Time oscillations",
+        "description": "Release and time ten complete cycles."
+      },
+      {
+        "order": 4,
+        "title": "Calculate",
+        "description": "Divide time by ten; convert length to metres and calculate g."
+      },
+      {
+        "order": 5,
+        "title": "Repeat",
+        "description": "Record three repeats at each length, holding mass and angle fixed."
+      },
+      {
+        "order": 6,
+        "title": "Analyze",
+        "description": "Plot mean period squared versus length and compare the calculated gravity."
+      }
+    ],
+    "observation": "The ideal period increases with length as its square root, is independent of bob mass, and is approximately independent of small amplitude. The T² versus L graph is linear; estimated g is near 9.81 m/s². Simulated readings may repeat exactly.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Where is pendulum length measured?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pivot to bob centre"
+          },
+          {
+            "id": "b",
+            "text": "Pivot to bob top"
+          },
+          {
+            "id": "c",
+            "text": "Thread only regardless of bob"
+          },
+          {
+            "id": "d",
+            "text": "Bob diameter"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Effective length is the distance from the pivot to the centre of the ideal bob."
+      },
+      {
+        "id": "q2",
+        "question": "One complete oscillation means:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Moving to the opposite extreme"
+          },
+          {
+            "id": "b",
+            "text": "Returning to the initial position in the same direction"
+          },
+          {
+            "id": "c",
+            "text": "Passing the middle once"
+          },
+          {
+            "id": "d",
+            "text": "Moving half the length"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "One full cycle returns the bob to its initial phase."
+      },
+      {
+        "id": "q3",
+        "question": "For small angles, how does period depend on length?",
+        "options": [
+          {
+            "id": "a",
+            "text": "T ∝ L"
+          },
+          {
+            "id": "b",
+            "text": "T ∝ 1/L"
+          },
+          {
+            "id": "c",
+            "text": "T ∝ √L"
+          },
+          {
+            "id": "d",
+            "text": "T is independent of L"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "T = 2π√(L/g)."
+      },
+      {
+        "id": "q4",
+        "question": "If length is quadrupled, the ideal period becomes:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Four times"
+          },
+          {
+            "id": "b",
+            "text": "Half"
+          },
+          {
+            "id": "c",
+            "text": "Unchanged"
+          },
+          {
+            "id": "d",
+            "text": "Twice"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The square root of four is two."
+      },
+      {
+        "id": "q5",
+        "question": "What happens if bob mass doubles in the ideal model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Period remains the same"
+          },
+          {
+            "id": "b",
+            "text": "Period doubles"
+          },
+          {
+            "id": "c",
+            "text": "Period halves"
+          },
+          {
+            "id": "d",
+            "text": "Gravity doubles"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Mass cancels from the ideal small-angle equation."
+      },
+      {
+        "id": "q6",
+        "question": "Time for ten oscillations is 16.80 s. Period is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "16.8 s"
+          },
+          {
+            "id": "b",
+            "text": "1.680 s"
+          },
+          {
+            "id": "c",
+            "text": "168 s"
+          },
+          {
+            "id": "d",
+            "text": "0.168 s"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "T = 16.80/10 = 1.680 s."
+      },
+      {
+        "id": "q7",
+        "question": "Which graph is linear in the ideal model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "T versus L"
+          },
+          {
+            "id": "b",
+            "text": "g versus mass"
+          },
+          {
+            "id": "c",
+            "text": "T² versus L"
+          },
+          {
+            "id": "d",
+            "text": "T versus mass at all angles"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "T² = (4π²/g)L."
+      },
+      {
+        "id": "q8",
+        "question": "Why use a small release angle?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To make gravity zero"
+          },
+          {
+            "id": "b",
+            "text": "To change the bob mass"
+          },
+          {
+            "id": "c",
+            "text": "To eliminate the need for a stopwatch"
+          },
+          {
+            "id": "d",
+            "text": "To keep the small-angle approximation valid"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "At larger amplitudes the true period increases relative to the small-angle model."
+      }
+    ],
+    "tags": [
+      "physics",
+      "simple pendulum",
+      "oscillations",
+      "gravity",
+      "time period",
+      "plus one"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 30,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

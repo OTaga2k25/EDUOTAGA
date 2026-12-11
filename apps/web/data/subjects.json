@@ -169,5 +169,14 @@
     "categoryId": "physics",
     "icon": "ruler",
     "color": "sky"
+  },
+  {
+    "id": "oscillations",
+    "slug": "oscillations",
+    "name": "Oscillations",
+    "description": "Study periodic motion, time period and simple harmonic motion.",
+    "categoryId": "physics",
+    "icon": "atom",
+    "color": "sky"
   }
 ]

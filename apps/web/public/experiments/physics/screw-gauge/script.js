@@ -16,15 +16,18 @@ function setGap(n){if(!placed||recorded)return;gap=Math.max(dim(),Math.min(300,M
 function scale(){
  const raw=M.indicated(sample,gap),p=M.split(raw),start=p.sleeve-100,spacing=72,x=v=>20+(v-start)/50*spacing;
  // Thimble edge follows actual fractional sleeve pitch.
- const edge=x(raw),s=$('scaleSleeve'),th=$('scaleThimble');s.replaceChildren();th.replaceChildren();
+ const edge=M.geometry(gap,raw).scaleEdge,s=$('scaleSleeve'),th=$('scaleThimble');s.replaceChildren();th.replaceChildren();
  for(let v=start;v<=p.sleeve;v+=50){const X=x(v),whole=v%100===0;s.append(el('line',{x1:X,y1:93,x2:X,y2:whole?59:121,stroke:'#304a5b','stroke-width':1.4}));s.append(el('text',{x:X,y:whole?50:139,fill:'#203744','font-size':11,'text-anchor':'middle'},(v/100).toFixed(1)));}
- const bg=$('thimbleBackground');bg.setAttribute('x',edge);bg.setAttribute('width',338-edge);
+ $('sleeveBackground').setAttribute('width',edge-12);$('thimbleBackground').setAttribute('d','M'+(edge+26)+' 12H338V173H'+(edge+26)+'Z');$('scaleBevel').setAttribute('d','M'+edge+' 20L'+(edge+26)+' 12V173L'+edge+' 165Z');
  for(let i=-4;i<=4;i++){const y=93+i*15,d=(p.division+i+50)%50;th.append(el('line',{x1:edge,y1:y,x2:Math.min(337,edge+24),y2:y,stroke:'#304a5b','stroke-width':i===0?2:1.2}));th.append(el('text',{x:Math.min(326,edge+35),y:y+4,fill:'#203744','font-size':11},String(d)));}
  const copy=$('recordScale');if(touch()&&!recorded){copy.replaceChildren(...Array.from($('scale').children,c=>c.cloneNode(true)));for(const node of copy.querySelectorAll('[id]'))node.removeAttribute('id');}
 }
 function draw(){
- const shift=gap*.08;$('moving').setAttribute('transform','translate('+shift+' 0)');$('spindle').setAttribute('width',Math.max(1,95-shift));
- const specimen=$('specimen');specimen.setAttribute('opacity',placed?'1':'0');specimen.setAttribute('width',placed?dim()*.08:0);specimen.setAttribute('rx',mode()==='wire'?'5':'1');specimen.setAttribute('fill',mode()==='wire'?'#c68b52':'#a4b9c4');
+ const g=M.geometry(gap,M.indicated(sample,gap)),shift=g.shift;$('moving').setAttribute('transform','translate('+shift+' 0)');
+ const specimen=$('specimen');specimen.setAttribute('opacity',placed?'1':'0');specimen.setAttribute('width',placed?dim()*.12:0);specimen.setAttribute('rx',mode()==='wire'?Math.min(5,(dim()??0)*.06):.5);specimen.setAttribute('fill',mode()==='wire'?'#c68b52':'#a4b9c4');
+ $('gapLine').setAttribute('d',gap?'M85 177H'+g.face:'');$('gapHint').textContent=gap?'Opening (magnified)':'Faces closed';
+ $('spindleLeader').setAttribute('d','M'+(160+shift)+' 118V62H125');$('circularLeader').setAttribute('d','M'+(359+shift)+' 98V32H325');$('thimbleLeader').setAttribute('d','M'+(453+shift)+' 94V66H419');$('ratchetLeader').setAttribute('d','M'+(515+shift)+' 108V48H540');
+ const marks=$('collarMarks');marks.replaceChildren();for(let i=-3;i<=3;i++){const y=130+i*7,d=(g.division+i+50)%50;marks.append(el('line',{x1:0,y1:y,x2:13,y2:y,stroke:'#415460','stroke-width':i===0?1.5:.8}));if(d%5===0)marks.append(el('text',{x:15,y:y+2.5,'font-size':6,fill:'#293e49'},String(d)));}
  $('modeLabel').textContent=!pitchOK?'Pitch demonstration':calibrating?'Zero check':names[mode()];$('trialLabel').textContent=!zeroOK?'Calibration':trial===null?'Complete':'Trial '+trial+' of 3';$('artHint').textContent=touch()?'Gentle contact achieved.':placed?'Adjust spindle to contact.':calibrating?'Faces closed.':'Schematic overview';scale();
 }
 function render(){
@@ -52,5 +55,5 @@ $('showReading').onclick=()=>{if(!touch()||recorded)return;const p=M.split(M.ind
 $('calculate').onclick=()=>{if(!touch()||recorded)return;const a=M.parse($('sleeve').value),b=M.parse($('division').value);if(!Number.isFinite(a)||a<0||!Number.isInteger(b)||b<0||b>=50){feedback('Enter a valid sleeve reading and circular division first.');return;}const v=a+b*.01;$('observed').value=v.toFixed(2);$('corrected').value=(v-sample.zero/100).toFixed(2);updateCalc();feedback('');};
 $('record').onclick=()=>{if(!touch()||recorded||!zeroOK)return;const obs=M.indicated(sample,gap),p=M.split(obs),result=M.evaluate(values(),obs,sample.zero);if(result!=='ok'){feedback({sleeve:'Check the last sleeve mark before the thimble edge, including half-mm marks.',division:'Find the circular division aligned with the orange datum.',observed:'Observed = sleeve + circular division × 0.01 mm.',corrected:'Subtract the signed zero error from the observed reading.'}[result]);return;}if(rows.some(r=>r.mode===mode()&&r.trial===trial))return;rows.push({mode:mode(),trial,sleeve:p.sleeve,division:p.division,observed:obs,corrected:gap});recorded=true;feedback('✓ Recorded '+fmt(gap)+' mm. Choose the next position or specimen.');say('Measurement saved.','good');render();};
 $('next').onclick=()=>{if(recorded)placement();};$('delete').onclick=()=>{if(!rows.length)return;rows.pop();placement();say('Last reading removed.');};$('reset').onclick=()=>{if(!rows.length||confirm('Clear readings and generate a new instrument?'))reset();};
-for(let i=0;i<10;i++)$('knurl').append(el('line',{x1:297+i*6,y1:76,x2:297+i*6,y2:139,stroke:'#607b88','stroke-width':1}));for(let i=0;i<8;i++)$('sleeveArt').append(el('line',{x1:215+i*10,y1:107,x2:215+i*10,y2:97,stroke:'#4b6473','stroke-width':1}));reset();
+for(let i=-7;i<=4;i++){const x=347+i*12;$('sleeveArt').append(el('line',{x1:x,y1:130,x2:x,y2:116,stroke:'#4b6473','stroke-width':1}));if(i>=0)$('sleeveArt').append(el('text',{x,y:112,'font-size':8,'text-anchor':'middle',fill:'#344954'},i));if(x+6<=399)$('sleeveArt').append(el('line',{x1:x+6,y1:130,x2:x+6,y2:140,stroke:'#4b6473','stroke-width':.8}));}reset();
 })();

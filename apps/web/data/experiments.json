@@ -8601,5 +8601,287 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
     "updatedAt": "2026-11-16T00:00:00.000Z"
+  },
+  {
+    "id": "kmno4-redox-titration",
+    "slug": "kmno4-redox-titration",
+    "title": "Redox Titration: Strength of KMnO₄",
+    "subjectId": "volumetric-analysis",
+    "categoryId": "chemistry",
+    "difficulty": "intermediate",
+    "summary": "Standardize unknown potassium permanganate against oxalic acid. Prepare glassware, acidify and warm the flask, read the upper meniscus, titrate to persistent faint pink and calculate molarity and strength.",
+    "theory": "In acidic medium, permanganate oxidizes oxalate: 2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O. KMnO₄ is a self-indicator; the endpoint is the first persistent faint pink. For the known 20.00 mL of 0.0500 M oxalic acid, M(KMnO₄) = 2 × 0.0500 × 20.00 / (5 × concordant titre). Normality = 5M in acidic medium and strength = M × 158.034 g/L. The virtual model uses fixed drop size and simplified mixing.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Condition glassware",
+        "description": "Rinse the burette with permanganate, pipette with oxalic acid and conical flask with distilled water."
+      },
+      {
+        "order": 2,
+        "title": "Prepare burette",
+        "description": "Fill with KMnO₄ and remove air from the jet."
+      },
+      {
+        "order": 3,
+        "title": "Prepare aliquot",
+        "description": "Pipette 20.00 mL standard oxalic acid; add sufficient dilute sulfuric acid under the virtual protocol."
+      },
+      {
+        "order": 4,
+        "title": "Warm and read",
+        "description": "Warm to 50–60 °C; note upper meniscus at eye level."
+      },
+      {
+        "order": 5,
+        "title": "Titrate",
+        "description": "Add titrant while swirling; use individual drops near endpoint and check persistent faint pink."
+      },
+      {
+        "order": 6,
+        "title": "Repeat",
+        "description": "Record final reading and titre. Exclude rough and overshot trials; obtain two accurate titres within 0.10 mL."
+      },
+      {
+        "order": 7,
+        "title": "Calculate",
+        "description": "Calculate molarity, normality and strength from concordant mean."
+      }
+    ],
+    "observation": "Purple permanganate decolourises while oxalate remains. Slight excess produces persistent faint pink after mixing. Record initial and final readings, calculate titre and compare concordant accurate trials. All data are simulated.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Which substance acts as the indicator?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Phenolphthalein"
+          },
+          {
+            "id": "b",
+            "text": "Methyl orange"
+          },
+          {
+            "id": "c",
+            "text": "KMnO₄ itself"
+          },
+          {
+            "id": "d",
+            "text": "Starch"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Permanganate is intensely coloured; its slight excess produces faint pink."
+      },
+      {
+        "id": "q2",
+        "question": "Which meniscus is read for a dark KMnO₄ solution?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Upper"
+          },
+          {
+            "id": "b",
+            "text": "Lower"
+          },
+          {
+            "id": "c",
+            "text": "Either at random"
+          },
+          {
+            "id": "d",
+            "text": "Neither"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The upper edge is easier to see with the strongly coloured liquid."
+      },
+      {
+        "id": "q3",
+        "question": "Which acid supplies the acidic medium in this practical?",
+        "options": [
+          {
+            "id": "a",
+            "text": "HCl"
+          },
+          {
+            "id": "b",
+            "text": "Dilute H₂SO₄"
+          },
+          {
+            "id": "c",
+            "text": "HNO₃"
+          },
+          {
+            "id": "d",
+            "text": "Acetic acid"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Dilute sulfuric acid supplies hydrogen ions without introducing chloride oxidation."
+      },
+      {
+        "id": "q4",
+        "question": "Why is the acidified oxalic acid warmed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To evaporate all the solvent"
+          },
+          {
+            "id": "b",
+            "text": "To change the stoichiometric ratio"
+          },
+          {
+            "id": "c",
+            "text": "To make KMnO₄ colourless"
+          },
+          {
+            "id": "d",
+            "text": "To speed the otherwise slow reaction"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Warming promotes the oxidation of oxalate."
+      },
+      {
+        "id": "q5",
+        "question": "The balanced reaction uses how many moles of permanganate per five moles of oxalate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "5"
+          },
+          {
+            "id": "c",
+            "text": "2"
+          },
+          {
+            "id": "d",
+            "text": "10"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Two permanganate ions accept ten electrons released by five oxalate ions."
+      },
+      {
+        "id": "q6",
+        "question": "20 mL of 0.0500 M oxalic acid requires 20 mL KMnO₄. What is its molarity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.0200 M"
+          },
+          {
+            "id": "b",
+            "text": "0.0500 M"
+          },
+          {
+            "id": "c",
+            "text": "0.1000 M"
+          },
+          {
+            "id": "d",
+            "text": "0.1250 M"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "5 M₁V₁ = 2 M₂V₂; the result is 0.0200 M."
+      },
+      {
+        "id": "q7",
+        "question": "What is the endpoint?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Permanent deep purple"
+          },
+          {
+            "id": "b",
+            "text": "First persistent faint pink"
+          },
+          {
+            "id": "c",
+            "text": "Colourless before adding KMnO₄"
+          },
+          {
+            "id": "d",
+            "text": "Brown precipitate"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A slight excess of permanganate remains after oxalate is consumed."
+      },
+      {
+        "id": "q8",
+        "question": "What is the strength of 0.0200 M KMnO₄ (158.034 g/mol)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.316 g/L"
+          },
+          {
+            "id": "b",
+            "text": "158 g/L"
+          },
+          {
+            "id": "c",
+            "text": "31.6 g/L"
+          },
+          {
+            "id": "d",
+            "text": "3.16 g/L"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Strength equals molarity multiplied by molar mass."
+      },
+      {
+        "id": "q9",
+        "question": "Which readings should be averaged?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rough trial only"
+          },
+          {
+            "id": "b",
+            "text": "All trials including overshoots"
+          },
+          {
+            "id": "c",
+            "text": "Two accurate concordant endpoint titres"
+          },
+          {
+            "id": "d",
+            "text": "Initial readings only"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Concordant endpoint titres reduce uncertainty; rough and overshot trials are excluded."
+      }
+    ],
+    "tags": [
+      "chemistry",
+      "redox",
+      "potassium permanganate",
+      "oxalic acid",
+      "volumetric analysis",
+      "titration",
+      "plus two"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 30,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

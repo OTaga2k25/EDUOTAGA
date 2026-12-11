@@ -139,13 +139,16 @@ export default async function ExperimentsPage({ searchParams }: ExperimentsPageP
           { name: 'Experiments', path: '/experiments' },
         ])}
       />
-      <Link
+      {/* Use a native navigation for this reset: the destination is the same
+          pathname with no category query. Do not rely on a cached client transition. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a
         href="/experiments"
-        className="text-foreground mb-6 inline-flex items-center gap-2 rounded-full border-2 border-black px-4 py-1.5 text-sm font-black hover:bg-black/5 dark:border-white/40 dark:hover:bg-white/10"
+        className="text-foreground mb-6 inline-flex min-h-[44px] touch-manipulation items-center gap-2 rounded-full border-2 border-black px-4 py-1.5 text-sm font-black hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:border-white/40 dark:hover:bg-white/10"
       >
-        <ArrowLeft className="h-4 w-4" />
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         All subjects
-      </Link>
+      </a>
       <SectionHeading
         eyebrow="Experiments"
         title={`${current?.name ?? 'Experiments'} labs`}

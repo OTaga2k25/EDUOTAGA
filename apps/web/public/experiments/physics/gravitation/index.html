@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<script src="gravity-model.js?v=1"></script>
 <script src="script.js"></script>
 </head>
 <body>
@@ -40,7 +41,12 @@
 <section class="intro">
   <div class="wrap">
     <h2 class="disp">The weakest force, and the one that shapes everything.</h2>
-    <p>Gravity is pitifully feeble — a fridge magnet beats the entire Earth in a tug of war over a paperclip. But it has two advantages nothing else has: it is always attractive, never cancelling out, and it reaches across infinite distance. Given enough mass and enough time, it wins everywhere.</p>
+    <div class="lab-guide"><div class="lab-kicker">Virtual practical · Simulated readings</div><h3>Aim &amp; procedure</h3>
+      <p>Investigate the inverse-square law, orbital motion, Kepler's laws, escape velocity and geostationary orbits.</p>
+      <details><summary>Apparatus and practical steps</summary><p>Virtual central mass, projectile launcher, planetary orbit display, escape-speed throttle and satellite mission controller.</p><ol><li>Launch the cannonball at different speeds and directions; compare collision, bound orbit and escape.</li><li>Launch the planet tangentially and vary its speed; compare eccentricity, orbital distances and swept areas.</li><li>Select a world and compare radial launches below, at and above 100% of its escape speed.</li><li>For the mission, launch tangentially in the direction of the ground-station rotation and compare the satellite's position over time.</li></ol></details>
+      <details><summary>Simulation assumptions and limitations</summary><p>The motion uses Newtonian point-mass gravity, a fixed central body and a numerical time step. Diagram distances, speeds and time are scaled model units unless explicitly marked km/s or km. The model excludes atmosphere, thrust after launch, other bodies, relativity and orbital perturbations. The escape experiment uses radial launches; for general launches, sufficient energy alone does not prevent a collision. Mission radii and Earth rotation are illustrative, not to scale. The geostationary test uses a circular prograde equatorial model and small numerical tolerances.</p></details>
+    </div>
+    <p>Gravity is pitifully feeble — a fridge magnet beats the entire Earth in a tug of war over a paperclip. But it has two advantages nothing else has: gravity between positive masses is attractive and has infinite range in Newtonian theory, although fields from different masses can cancel at particular locations. Given enough mass and enough time, it wins everywhere.</p>
     <p>Newton's insight was that the force pulling an apple down is the <em>same</em> force holding the Moon in the sky, and it obeys one line: <span class="mono" style="font-size:15px">F = G M m / r²</span> — every mass pulling every other mass, everywhere, forever.</p>
     <div class="twocard">
       <div class="card a">
@@ -105,7 +111,7 @@
         </div>
       </div>
       <div class="readout" id="keplerRead"></div>
-      <div class="hint"><span class="h">✋ Drag out from the planet</span> to draw a velocity arrow — direction and length both matter — then release to launch. Watch the coloured wedges: every one covers the same area, so the planet must move fastest when closest.</div>
+      <div class="hint"><span class="h">✋ Drag back from the planet</span> like a slingshot to set the opposite launch velocity — direction and length both matter — then release to launch. Watch the coloured wedges: each represents the area swept over the same simulated time interval, approximately equal in this model.</div>
     </div>
 
     <div class="today">
@@ -124,7 +130,7 @@
     <div class="ch-eyebrow"><span class="dot"></span><span class="ac">Experiment 03 · Escape velocity · Thornhill, 1783</span></div>
     <h2 class="disp">Escape velocity and black holes.</h2>
     <p class="dropcap">Throw a ball up and it returns. Throw it harder and it goes higher. Is there a speed beyond which it simply <em>never</em> comes back? Yes — and it depends only on the world you're standing on: <span class="mono" style="font-size:15px">v_esc = √(2GM/R)</span>. On Earth, 11.2 km/s. On the Moon, a modest 2.4. On Jupiter, a brutal 59.5.</p>
-    <p>In 1783 an English country rector named <strong>John Michell</strong> followed the logic to its end. If a star were massive and compact enough, its escape velocity would exceed the speed of light — and the star would be invisible, since no light could ever leave it. He called them "dark stars." He had described a black hole, 130 years before Einstein, using nothing but Newton.</p>
+    <p>In 1783 an English country rector named <strong>John Michell</strong> followed the logic to its end. If a star were massive and compact enough, its escape velocity would exceed the speed of light — and the star would be invisible, since no light could ever leave it. He called them "dark stars." His Newtonian dark star was a historical precursor to, not the same as, a relativistic black hole.</p>
     <p class="pull">Tune the launch speed on three worlds and find the exact threshold where gravity loses its grip forever.</p>
 
     <div class="lab">
@@ -146,7 +152,7 @@
       <div class="big">c</div>
       <div>
         <h4>When escape velocity beats light</h4>
-        <p>Squeeze the Earth to the size of a marble and its escape velocity would exceed 300,000 km/s — nothing, not even light, could leave. That radius is the Schwarzschild radius, and Michell's 18th-century "dark star" turned out to be a real object at the centre of nearly every galaxy.</p>
+        <p>For Earth's mass the Schwarzschild radius is about 9 mm. In general relativity, an event horizon prevents light from escaping from inside it; a Newtonian escape-speed analogy is not a full description of a black hole.</p>
       </div>
     </div>
   </div>
@@ -157,7 +163,7 @@
   <div class="wrap">
     <div class="ch-eyebrow"><span class="dot"></span><span class="ac">Capstone · Satellite mission · you, now</span></div>
     <h2 class="disp">Fly the missions yourself.</h2>
-    <p class="dropcap">In 1945, long before any rocket reached orbit, the writer <strong>Arthur C. Clarke</strong> published a short paper pointing out that a satellite at exactly 35,786 km would circle the Earth once every 24 hours — perfectly matching the planet's spin, and so appearing to hang motionless in the sky. Three such satellites, he noted, could relay signals to the whole world. Every television dish on Earth now points at that ring, which is officially called the Clarke Orbit.</p>
+    <p class="dropcap">In 1945, long before any rocket reached orbit, the writer <strong>Arthur C. Clarke</strong> published a short paper pointing out that a satellite at roughly 35,786 km above Earth's equator, moving eastward in a circular orbit, would circle once per sidereal day (about 23 h 56 min) — perfectly matching the planet's spin, and so appearing to hang motionless in the sky. Three such satellites, he noted, could relay signals to the whole world. Many satellite television dishes point at this ring, also known as the Clarke belt.</p>
     <p>You have Mission Control. Three flights are on the board: a stable low orbit, Clarke's geostationary ring, and a one-way trip out of Earth's grip altogether. Everything depends on the single vector you draw at launch.</p>
     <p class="pull">Three missions. Draw the burn, read the telemetry, and fly them clean.</p>
 
@@ -193,9 +199,10 @@
     <p>Everything you just flew by hand — the cannonball that finally missed the ground, the planet that raced at perihelion, the throttle that crossed the point of no return, the ring where satellites hang still — comes from a single inverse-square line written in a plague year.</p>
     <div class="threeprinc">
       <div><div class="mono" style="color:var(--orbit)">UNIVERSAL GRAVITATION</div><p style="margin:8px 0 10px">Every mass pulls every other, weakening as the square of distance.</p><div class="eq">F = G M m / r²</div></div>
-      <div><div class="mono" style="color:var(--star)">ORBITS</div><p style="margin:8px 0 10px">Ellipses with equal areas swept in equal times; period tied to size.</p><div class="eq">v = √(GM/r) ; T² ∝ a³</div></div>
+      <div><div class="mono" style="color:var(--star)">ORBITS</div><p style="margin:8px 0 10px">Ellipses with equal areas swept in equal times; period tied to size.</p><div class="eq">v_circular = √(GM/r) ; T² ∝ a³</div></div>
       <div><div class="mono" style="color:var(--escape)">ESCAPE VELOCITY</div><p style="margin:8px 0 10px">Cross this speed and gravity can never reel you back.</p><div class="eq">v_esc = √(2GM/R)</div></div>
     </div>
+    <div class="lab-guide result-guide"><h3>Observations &amp; conclusion</h3><ul><li>Gravity falls with the square of centre-to-centre distance: twice the distance gives one-quarter the force.</li><li>Compare bound orbital shapes and collision paths. A bound orbit has negative specific mechanical energy.</li><li>For the same central mass, larger semi-major axis gives a longer period; a planet moves faster near periapsis.</li><li>Compare escape thresholds: radial launch at escape speed has zero total specific energy in the ideal model.</li><li>A geostationary satellite requires a circular equatorial prograde orbit with the same angular speed as Earth.</li></ul><p>Precautions: vary one launch parameter at a time; reset the activity before comparing paths. These are illustrative simulations, not real satellite navigation data.</p></div>
     <p>The same equation that drops an apple keeps the ISS aloft, times your GPS, steers Voyager out of the solar system, spins the galaxies, and once — long ago, in the dark — pulled scattered hydrogen together tightly enough to ignite the very first star.</p>
     <p style="color:var(--gold);font-style:italic">The weakest force in nature, given enough time, builds everything. That's the whole chapter.</p>
   </div>
@@ -245,16 +252,8 @@ function starfield(ctx,W,H,seed){
   }
   ctx.globalAlpha=1;
 }
-/* orbit integrator: leapfrog around a central mass at (cx,cy) */
-function step(p,cx,cy,GM,dt,Rsurf){
-  const dx=p.x-cx, dy=p.y-cy;
-  let r=Math.hypot(dx,dy);
-  if(r<1)r=1;
-  const a=-GM/(r*r);
-  p.vx+=a*dx/r*dt; p.vy+=a*dy/r*dt;
-  p.x+=p.vx*dt; p.y+=p.vy*dt;
-  return Math.hypot(p.x-cx,p.y-cy);
-}
+/* Velocity-Verlet integration with symmetric half-kicks. */
+const step=GravityModel.step;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ HERO · orbiting system ============ */
@@ -317,6 +316,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
     lastV={vx,vy};
     ball={x:launch.x,y:launch.y,vx,vy,pts:[{x:launch.x,y:launch.y}],alive:true};
+    ball.orbit=GravityModel.elements(ball,cx,cy,GM);
     status='';
   }
 
@@ -393,9 +393,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         ball.pts.push({x:ball.x,y:ball.y});
         if(ball.pts.length>4000)ball.pts.shift();
         if(r<=R){ball.alive=false;status='crash';break;}
-        if(r>Math.max(W,H)*1.9){ball.alive=false;status='escape';break;}
+        if(r>Math.max(W,H)*1.9){ball.alive=false;status=ball.orbit.energy>=-1e-8?'escape':'distant';break;}
       }
-      if(ball.pts.length>2600&&status==='')status='orbit';
+      if(ball.pts.length>2600&&status===''&&ball.orbit.energy<0&&ball.orbit.peri>R)status='orbit';
     }
     if(ball){
       const col=status==='crash'?'#ff8b8b':(status==='escape'?'#e453a0':'#ffd54f');
@@ -458,7 +458,8 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     read.innerHTML=`speed = <b>${ratio.toFixed(2)}×</b> circular (escape 1.41×) · direction = <b>${angDisp.toFixed(0)}°</b> (0° = horizontal right). `+
       (status==='crash'?`<span style="color:#ff8b8b">Too slow or aimed inward — it hit the surface.</span> Gravity reeled it in before the ground could curve away.`
        :status==='escape'?`<span class="win">Escaped!</span> Past escape speed along a path that never turns back.`
-       :status==='orbit'?`<span class="win">In orbit — falling forever, and forever missing.</span> Sideways speed matched the curve of the Earth.`
+       :status==='distant'?`Bound trajectory outside the viewing area; distance alone does not establish escape.`
+       :status==='orbit'?`<span class="win">Bound orbit without surface intersection.</span>`
        :drag? (ratio<0.95?`Pull further for circular speed, or aim more sideways (not straight up).`
               :Math.abs(ratio-1)<0.08&&tangHint?`<span class="win">Near circular + nearly horizontal</span> — release for a clean orbit.`
               :ratio<1.41?`Solid pull — release for an ellipse (or tilt the aim to reshape it).`
@@ -476,7 +477,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const read=document.getElementById('keplerRead');
   const GM=150000;
   let start={x:cx+200,y:cy}, drag=false, dragPt=null, hot=false, showArea=1;
-  let p=null, pts=[], wedges=[], wedgeAcc=0, rmin=1e9, rmax=0, vmin=1e9, vmax=0;
+  let p=null, pts=[], wedges=[], wedgeAcc=0, rmin=1e9, rmax=0, vmin=1e9, vmax=0, orbit=null, outcome='';
   const seg=document.getElementById('areaSeg');
   seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showArea=+b.dataset.a;});
 
@@ -489,7 +490,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(drag&&dragPt){
       const vx=(dragPt.x-start.x)*0.5, vy=(dragPt.y-start.y)*0.5;
       p={x:start.x,y:start.y,vx:-vx*0.9,vy:-vy*0.9};
-      pts=[];wedges=[];wedgeAcc=0;rmin=1e9;rmax=0;vmin=1e9;vmax=0;
+      orbit=GravityModel.elements(p,cx,cy,GM);outcome='';pts=[];wedges=[{x:p.x,y:p.y,i:0}];wedgeAcc=0;rmin=1e9;rmax=0;vmin=1e9;vmax=0;
     }
     drag=false;dragPt=null;});
   cv.addEventListener('pointerleave',()=>hot=false);
@@ -510,7 +511,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           wedges.push({x:p.x,y:p.y,i:wedges.length});
           if(wedges.length>60)wedges.shift();
         }
-        if(r<16||r>2600){p=null;break;}
+        if(r<16||r>2600){outcome=r<16?'Collision with the star.':orbit.energy>=0?'Unbound trajectory.':'Bound trajectory outside the viewing area.';p=null;break;}
       }
     }
     /* equal-area wedges */
@@ -545,11 +546,11 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(dragPt.x,dragPt.y);ctx.stroke();ctx.setLineDash([]);
     }
 
-    const ecc=rmax>0&&rmin<1e9?((rmax-rmin)/(rmax+rmin)):0;
+    const ecc=orbit?orbit.ecc:0;
     read.innerHTML= p||pts.length
-      ? `perihelion <b>${Math.round(rmin)}</b> · aphelion <b>${Math.round(rmax)}</b> → eccentricity <b>${ecc.toFixed(2)}</b>. `+
+      ? `Observed minimum radius <b>${Math.round(rmin)}</b> · maximum radius <b>${Math.round(rmax)}</b> · orbital eccentricity <b>${ecc.toFixed(2)}</b>. `+
         `speed ranges <b>${vmin.toFixed(0)}–${vmax.toFixed(0)}</b>. `+
-        (ecc<0.08?`<span class="win">Almost a perfect circle.</span>`
+        (outcome?outcome:orbit.energy>=0?'Unbound path, not an ellipse.':orbit.peri<=16?'Bound path intersects the star.':ecc<0.08?`<span class="win">Almost a perfect circle.</span>`
          :`<span class="win">An ellipse with the star at one focus.</span> Every coloured wedge has the same area — so near the star the planet must sweep a short, fat wedge <em>fast</em>.`)
       : `Drag outward from the green planet to set its launch velocity, then release. Pull sideways for a circle, harder for an ellipse.`;
     requestAnimationFrame(frame);
@@ -576,7 +577,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   cv.addEventListener('pointerdown',e=>{const p=pos(cv,e);
     if(dist(p.x,p.y,knobX(),barY)<32){grab=true;cv.setPointerCapture(e.pointerId);}});
   cv.addEventListener('pointermove',e=>{const p=pos(cv,e);hot=dist(p.x,p.y,knobX(),barY)<32;
-    if(grab)frac=Math.max(0.05,Math.min(1.3,(p.x-barX)/barW*1.3));});
+    if(grab&&!craft){const f=Math.max(0.05,Math.min(1.3,(p.x-barX)/barW*1.3));frac=Math.abs(f-1)<.015?1:f;}else if(grab&&craft&&craft.done){craft=null;status='';frac=Math.max(.05,Math.min(1.3,(p.x-barX)/barW*1.3));}});
   cv.addEventListener('pointerup',()=>grab=false);
   cv.addEventListener('pointerleave',()=>hot=false);
 
@@ -584,7 +585,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const w=WORLDS[wk];
     const vesc=Math.sqrt(2*w.GM/w.R);
     const v=vesc*frac;
-    craft={x:cx,y:cy-w.R-4,vx:v*0.30,vy:-v*0.954,pts:[{x:cx,y:cy-w.R-4}],done:false,impact:null};
+    craft={x:cx,y:cy-w.R,vx:0,vy:-v,pts:[{x:cx,y:cy-w.R}],done:false,impact:null,escape:frac>=1,launchFrac:frac};
     apo=0;status='';
   }
   document.getElementById('escFire').onclick=launch;
@@ -621,9 +622,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         }
         craft.pts.push({x:craft.x,y:craft.y});
         if(craft.pts.length>4200)craft.pts.shift();
-        if(r>2400){status='escaped';craft.done=true;break;}
+        if(r>2400){status=craft.escape?'escaped':'distant';craft.done=true;break;}
       }
-      if(!craft.done&&craft.pts.length>3000&&status==='')status='orbit';
+      if(!craft.done&&craft.escape&&craft.pts.length>3000&&status==='')status='escaping';
     }
     /* world */
     const g=ctx.createRadialGradient(cx-16,cy-18,8,cx,cy,w.R);
@@ -670,8 +671,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     read.innerHTML=`<b>${w.name}</b> · v_esc = √(2GM/R) = <b>${w.v} km/s</b> · launching at <b>${(w.v*frac).toFixed(1)} km/s</b>. `+
       (status==='fell'?`<span style="color:#ff8b8b">Impact — trajectory stopped on the surface.</span> Climbed ${Math.round(apo)} px, then hit ${w.name}. Below 100% of escape velocity, gravity always wins.`
        :status==='escaped'?`<span class="win">Escaped — gone for good.</span> Above escape velocity there is no turning point, no matter how far it travels.`
-       :status==='orbit'?`<span class="win">Captured into orbit</span> — fast enough to miss the surface, too slow to leave.`
-       :frac<0.99?`Below the threshold: however high it climbs, it must fall back and collide with ${w.name}.`
+       :status==='distant'?`Still gravitationally bound; the path extends beyond this viewing area.`
+       :status==='escaping'?`Unbound radial launch: the craft continues outward.`
+       :(craft?craft.launchFrac:frac)<1?`Below the threshold: however high it climbs, it must fall back and collide with ${w.name}.`
        :`At or above escape velocity — press Launch and it will never return.`);
     requestAnimationFrame(frame);
   }
@@ -692,7 +694,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let earthAng=-Math.PI/2;                          // surface marker angle (top at start)
   let drag=false,dragPt=null,hot=false;
   let p=null,pts=[],rmin=1e9,rmax=0,mission='leo';
-  let crashed=false,escaped=false,stationary=false;
+  let crashed=false,escaped=false,stationary=false,initialOrbit=null,elapsed=0,geoHold=0,distant=false;
   const done={leo:false,geo:false,escape:false};
   const MIS={
     leo:'① Draw a burn that puts the craft into a stable, nearly circular low orbit — eccentricity under 0.12, without touching the atmosphere. Pull sideways (tangentially), not upward.',
@@ -713,7 +715,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     hintEl.innerHTML=`<span class="h">${MIS[mission]}</span>`;
   });
   hintEl.innerHTML=`<span class="h">${MIS.leo}</span>`;
-  function reset(){p=null;pts=[];rmin=1e9;rmax=0;crashed=false;escaped=false;stationary=false;}
+  function reset(){p=null;pts=[];rmin=1e9;rmax=0;crashed=false;escaped=false;stationary=false;initialOrbit=null;elapsed=0;geoHold=0;distant=false;earthAng=-Math.PI/2;drag=false;dragPt=null;}
   document.getElementById('misReset').onclick=reset;
 
   cv.addEventListener('pointerdown',e=>{
@@ -729,7 +731,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(drag&&dragPt){
       const s=startPos();
       p={x:s.x,y:s.y,vx:-(dragPt.x-s.x)*0.46,vy:-(dragPt.y-s.y)*0.46};
-      pts=[];rmin=1e9;rmax=0;crashed=false;escaped=false;stationary=false;
+      pts=[];rmin=1e9;rmax=0;crashed=false;escaped=false;stationary=false;distant=false;initialOrbit=GravityModel.elements(p,cx,cy,GM);elapsed=0;geoHold=0;earthAng=Math.atan2(p.y-cy,p.x-cx);
     }
     drag=false;dragPt=null;
   });
@@ -740,20 +742,16 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     starfield(ctx,W,H,29);
 
     /* advance Earth rotation (matches GEO period so a true GEO sat stays over the marker) */
-    if(!drag){
-      const dtSpin=0.09*2;
-      earthAng+=OMEGA_EARTH*dtSpin;
-      if(earthAng>Math.PI*8)earthAng-=Math.PI*8;
-    }
+    // Earth and spacecraft advance by exactly the same simulated time.
 
     if(p){
       for(let s=0;s<4;s++){
-        const r=step(p,cx,cy,GM,0.09,R);
+        const r=step(p,cx,cy,GM,0.09,R);elapsed+=.09;earthAng=(earthAng+OMEGA_EARTH*.09)%(2*Math.PI);
         pts.push({x:p.x,y:p.y});
         if(pts.length>5000)pts.shift();
         rmin=Math.min(rmin,r);rmax=Math.max(rmax,r);
         if(r<=R+4){crashed=true;p=null;break;}
-        if(r>1600){escaped=true;p=null;break;}
+        if(r>1600){escaped=initialOrbit.energy>=-1e-8;distant=!escaped;p=null;break;}
       }
     }
 
@@ -840,23 +838,13 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       ctx.fillText('Δv '+v.toFixed(0)+(mission==='geo'?`  (circular ≈ ${V_GEO.toFixed(0)})`:''),s.x+16,s.y+22);
     }
 
-    const ecc=(rmax>0&&rmin<1e9)?((rmax-rmin)/(rmax+rmin)):1;
-    const aAvg=(rmin+rmax)/2;
-    /* check if craft hangs over the ground station (geostationary) */
-    if(p&&mission==='geo'&&pts.length>400){
-      const satAng=Math.atan2(p.y-cy,p.x-cx);
-      let dAng=Math.abs(satAng-earthAng)%(Math.PI*2);
-      if(dAng>Math.PI)dAng=Math.PI*2-dAng;
-      const rNow=Math.hypot(p.x-cx,p.y-cy);
-      stationary=dAng<0.18&&Math.abs(rNow-GEO)<20&&ecc<0.18;
-    }else stationary=false;
-
-    /* detection */
-    if(!crashed&&!escaped&&pts.length>900){
-      if(mission==='leo'&&ecc<0.12&&rmin>R+12&&rmax<GEO*0.8)done.leo=true;
-      if(mission==='geo'&&ecc<0.12&&Math.abs(aAvg-GEO)<16)done.geo=true;
-      if(mission==='geo'&&stationary&&pts.length>600)done.geo=true;
-    }
+    const ecc=initialOrbit?initialOrbit.ecc:1;
+    const aAvg=initialOrbit?initialOrbit.a:0;
+    const period=initialOrbit&&initialOrbit.energy<0?2*Math.PI*Math.sqrt(initialOrbit.a**3/GM):Infinity;
+    stationary=!!(p&&mission==='geo'&&GravityModel.geostationary(p,cx,cy,GM,GEO,earthAng));
+    geoHold=stationary?geoHold+.36:0;
+    if(p&&mission==='leo'&&elapsed>=period&&ecc<.12&&initialOrbit.peri>R+12&&initialOrbit.apo<GEO*.8)done.leo=true;
+    if(p&&mission==='geo'&&geoHold>=2*Math.PI/OMEGA_EARTH)done.geo=true;
     if(mission==='escape'&&escaped)done.escape=true;
     Object.keys(done).forEach(k=>{if(done[k]){const b=missBtns.querySelector(`[data-m="${k}"]`);if(b)b.classList.add('done');}});
     const all=done.leo&&done.geo&&done.escape;
@@ -864,9 +852,10 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let msg;
     if(all)msg=`<span class="win">🏆 All three missions flown — you're mission control!</span> Every orbit is the same equation: sideways speed versus the pull inward.`;
     else if(crashed)msg=`<span style="color:#ff8b8b">Impact.</span> Not enough sideways speed — the ground didn't curve away fast enough. Pull the burn arrow more <b>tangentially</b> and a bit harder.`;
+    else if(distant)msg='Bound path outside the viewing area; it has not escaped.';
     else if(escaped)msg=mission==='escape'?`<span class="win">Escape achieved — the craft is never coming back.</span>`
       :`<span style="color:#e453a0">Overshot — it escaped.</span> Too much Δv for this mission; ease off.`;
-    else if(pts.length>200)msg=`perigee <b>${Math.round(rmin)}</b> · apogee <b>${Math.round(rmax)}</b> · eccentricity <b>${ecc.toFixed(2)}</b>`+
+    else if(pts.length>200)msg=`Observed minimum radius <b>${Math.round(rmin)}</b> · maximum radius <b>${Math.round(rmax)}</b> · eccentricity <b>${ecc.toFixed(2)}</b>`+
       (mission==='geo'?` · target radius ${GEO} (you're at ${Math.round(aAvg)})`+(stationary?` · <span class="win">locked over ground station!</span>`:''):'')+
       (done[mission]?` — <span class="win">mission accomplished!</span>`:` — ${ecc<0.12?'nicely circular':'too elliptical, even out the burn'}`);
     else if(mission==='geo')msg=`Craft is at <b>geostationary height</b>. Pull sideways (along the gold hint) with Δv ≈ <b>${V_GEO.toFixed(0)}</b> for a circular GEO orbit. Watch the <b>red arrow</b> on Earth — if your period matches Earth's spin, you stay fixed above it.`;

@@ -644,23 +644,236 @@
     "categoryId": "physics",
     "difficulty": "intermediate",
     "summary": "A story of gravity, orbits & escape velocity. Fire, sling & fly.",
-    "theory": "Every mass pulls every other mass, weakening as the square of distance.",
+    "theory": "Newtonian gravity follows F = GMm/r². Circular orbital speed is √(GM/r); bound two-body orbits are ellipses and obey Kepler's laws. Escape speed is √(2GM/r). Geostationary motion requires a circular prograde equatorial orbit matching Earth's sidereal rotation.",
     "procedure": [
       {
         "order": 1,
-        "title": "Newton's Cannon",
-        "description": "Fire a cannonball fast enough to fall around the Earth without hitting the ground."
+        "title": "Newton's cannon",
+        "description": "Vary launch speed and direction; compare collisions, bound orbits and escape."
+      },
+      {
+        "order": 2,
+        "title": "Kepler's planetary launcher",
+        "description": "Observe eccentricity and areas swept over equal intervals."
+      },
+      {
+        "order": 3,
+        "title": "Escape velocity",
+        "description": "Compare radial launches on the Moon, Earth and Jupiter below, at and above escape speed."
+      },
+      {
+        "order": 4,
+        "title": "Satellite missions",
+        "description": "Compare low orbit, prograde geostationary orbit and escape trajectories."
       }
     ],
-    "observation": "An orbit is just a fall that never lands.",
+    "observation": "Compare orbital distances, eccentricity, swept areas and escape outcomes. Observe the difference between a distant bound orbit and an unbound path. A geostationary satellite stays over one longitude. All readings are simulated.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],
-    "quiz": [],
-    "tags": ["physics", "gravity", "orbit", "escape velocity"],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "If the centre-to-centre distance between two masses doubles, their gravitational force becomes:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Twice as large"
+          },
+          {
+            "id": "b",
+            "text": "One-quarter as large"
+          },
+          {
+            "id": "c",
+            "text": "Half as large"
+          },
+          {
+            "id": "d",
+            "text": "Four times as large"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "F = GMm/r²; doubling r reduces force by a factor of four."
+      },
+      {
+        "id": "q2",
+        "question": "Why do astronauts in a circular orbit feel weightless?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gravity is zero"
+          },
+          {
+            "id": "b",
+            "text": "They are outside Earth's field"
+          },
+          {
+            "id": "c",
+            "text": "They and the spacecraft fall together"
+          },
+          {
+            "id": "d",
+            "text": "Their mass vanishes"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Both accelerate under gravity in continuous free fall."
+      },
+      {
+        "id": "q3",
+        "question": "For a circular orbit around a fixed mass, the orbital speed is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "√(GM/r)"
+          },
+          {
+            "id": "b",
+            "text": "GM/r²"
+          },
+          {
+            "id": "c",
+            "text": "√(2GM/r)"
+          },
+          {
+            "id": "d",
+            "text": "2πr"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Gravity provides centripetal acceleration: GM/r² = v²/r."
+      },
+      {
+        "id": "q4",
+        "question": "Kepler's second law states that a planet sweeps:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Equal angles in equal times"
+          },
+          {
+            "id": "b",
+            "text": "Equal distances in equal times"
+          },
+          {
+            "id": "c",
+            "text": "Equal speeds in equal times"
+          },
+          {
+            "id": "d",
+            "text": "Equal areas in equal times"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Central gravity conserves angular momentum, so areal velocity is constant."
+      },
+      {
+        "id": "q5",
+        "question": "If the semi-major axis of a bound orbit increases, its period:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Decreases"
+          },
+          {
+            "id": "b",
+            "text": "Increases"
+          },
+          {
+            "id": "c",
+            "text": "Remains constant"
+          },
+          {
+            "id": "d",
+            "text": "Becomes zero"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "For a fixed central mass, T² is proportional to a³."
+      },
+      {
+        "id": "q6",
+        "question": "Escape speed at radius R in an ideal Newtonian model is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "GM/R"
+          },
+          {
+            "id": "b",
+            "text": "GM/R²"
+          },
+          {
+            "id": "c",
+            "text": "√(2GM/R)"
+          },
+          {
+            "id": "d",
+            "text": "√(GM/R)"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Zero specific mechanical energy gives v²/2 = GM/R."
+      },
+      {
+        "id": "q7",
+        "question": "A radial outward launch at exactly escape speed has what specific mechanical energy?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zero"
+          },
+          {
+            "id": "b",
+            "text": "Positive infinity"
+          },
+          {
+            "id": "c",
+            "text": "Negative infinity"
+          },
+          {
+            "id": "d",
+            "text": "Always positive"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "At the ideal threshold the kinetic and gravitational potential terms cancel."
+      },
+      {
+        "id": "q8",
+        "question": "A geostationary satellite requires:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Any orbit with a 24-hour period"
+          },
+          {
+            "id": "b",
+            "text": "A circular polar orbit"
+          },
+          {
+            "id": "c",
+            "text": "A westward equatorial orbit"
+          },
+          {
+            "id": "d",
+            "text": "A circular eastward equatorial orbit matching Earth's sidereal rotation"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Matching the rotation direction and angular speed in the equatorial plane keeps it over one longitude."
+      }
+    ],
+    "tags": [
+      "physics",
+      "gravity",
+      "orbit",
+      "escape velocity"
+    ],
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-09-03T00:00:00.000Z",
-    "updatedAt": "2026-09-03T00:00:00.000Z"
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   },
   {
     "id": "esp32-prototype-bench",

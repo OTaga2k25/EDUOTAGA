@@ -178,5 +178,32 @@
     "categoryId": "physics",
     "icon": "atom",
     "color": "sky"
+  },
+  {
+    "id": "chemical-kinetics",
+    "slug": "chemical-kinetics",
+    "name": "Chemical Kinetics",
+    "description": "Investigate the factors that affect reaction rates.",
+    "categoryId": "chemistry",
+    "icon": "flask-conical",
+    "color": "amber"
+  },
+  {
+    "id": "electrochemistry",
+    "slug": "electrochemistry",
+    "name": "Electrochemistry",
+    "description": "Explore electrochemical cells, oxidation, reduction and EMF.",
+    "categoryId": "chemistry",
+    "icon": "zap",
+    "color": "amber"
+  },
+  {
+    "id": "mechanical-properties",
+    "slug": "mechanical-properties",
+    "name": "Mechanical Properties",
+    "description": "Study elasticity, spring stiffness, surface tension and capillary effects.",
+    "categoryId": "physics",
+    "icon": "atom",
+    "color": "sky"
   }
 ]

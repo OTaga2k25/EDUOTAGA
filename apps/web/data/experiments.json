@@ -10653,5 +10653,1762 @@
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "potato-osmometer",
+    "slug": "potato-osmometer",
+    "title": "Potato Osmometer: Demonstration of Osmosis",
+    "subjectId": "plant-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Prepare a potato cavity, vary sucrose concentration inside and outside, and observe the signed change in liquid level.",
+    "theory": "Water can move through selectively permeable membranes in response to a water potential difference. In a fresh potato osmometer, dissolved sucrose changes the water potential of the cavity solution. A difference in concentration can cause the cavity level to rise or fall. A boiled-potato control illustrates loss of selective permeability in the simplified model. Actual water potential also depends on pressure and tissue properties.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare cavity",
+        "description": "Peel the potato and create a cavity without piercing its base."
+      },
+      {
+        "order": 2,
+        "title": "Select conditions",
+        "description": "Choose cavity and surrounding sucrose concentrations and fresh or boiled tissue."
+      },
+      {
+        "order": 3,
+        "title": "Mark level",
+        "description": "Fill the cavity, add surrounding liquid and mark the starting level."
+      },
+      {
+        "order": 4,
+        "title": "Observe",
+        "description": "Start the simulated exposure and watch the signed level change."
+      },
+      {
+        "order": 5,
+        "title": "Record",
+        "description": "Enter the difference between final and initial levels in centimetres."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Repeat at matched concentrations and compare fresh and boiled tissue."
+      }
+    ],
+    "observation": "In the fresh-tissue model, the cavity level rises when its sucrose concentration is higher, falls when it is lower, and remains unchanged at equal concentrations. The boiled-tissue model shows no selective response. Changes are illustrative rather than measured data.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is osmosis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Net movement of water across a selectively permeable membrane"
+          },
+          {
+            "id": "b",
+            "text": "Active transport of sucrose"
+          },
+          {
+            "id": "c",
+            "text": "Movement of air through a tube"
+          },
+          {
+            "id": "d",
+            "text": "Diffusion of potato starch"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Water moves in response to a water potential difference."
+      },
+      {
+        "id": "q2",
+        "question": "With water outside and concentrated sucrose inside fresh tissue, the cavity level usually:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Falls"
+          },
+          {
+            "id": "b",
+            "text": "Rises"
+          },
+          {
+            "id": "c",
+            "text": "Always stays unchanged"
+          },
+          {
+            "id": "d",
+            "text": "Becomes solid"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Water moves toward the lower water potential of the cavity solution in this arrangement."
+      },
+      {
+        "id": "q3",
+        "question": "Why avoid piercing the potato base?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To increase starch"
+          },
+          {
+            "id": "b",
+            "text": "To heat the cavity"
+          },
+          {
+            "id": "c",
+            "text": "To prevent bulk leakage"
+          },
+          {
+            "id": "d",
+            "text": "To remove the ruler"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "A hole permits direct mixing or leakage, confounding the demonstration."
+      },
+      {
+        "id": "q4",
+        "question": "What does boiling illustrate in the simplified control?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Higher selectively permeable membrane activity"
+          },
+          {
+            "id": "b",
+            "text": "Faster photosynthesis"
+          },
+          {
+            "id": "c",
+            "text": "A larger ruler"
+          },
+          {
+            "id": "d",
+            "text": "Loss of selective permeability"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Heat damages living membranes; the control model removes the selective response."
+      },
+      {
+        "id": "q5",
+        "question": "If the final level is 1.2 cm below its initial mark, signed change is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "−1.2 cm"
+          },
+          {
+            "id": "b",
+            "text": "+1.2 cm"
+          },
+          {
+            "id": "c",
+            "text": "0 cm"
+          },
+          {
+            "id": "d",
+            "text": "12 cm"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Final minus initial is negative for a decrease."
+      },
+      {
+        "id": "q6",
+        "question": "With equal concentrations and other factors matched, the simplified model predicts:",
+        "options": [
+          {
+            "id": "a",
+            "text": "A rapid rise"
+          },
+          {
+            "id": "b",
+            "text": "No net level change"
+          },
+          {
+            "id": "c",
+            "text": "A rapid fall"
+          },
+          {
+            "id": "d",
+            "text": "Sucrose production"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The model has no concentration gradient."
+      },
+      {
+        "id": "q7",
+        "question": "Which should remain constant during a concentration comparison?",
+        "options": [
+          {
+            "id": "a",
+            "text": "All concentrations"
+          },
+          {
+            "id": "b",
+            "text": "The outcome"
+          },
+          {
+            "id": "c",
+            "text": "Potato geometry and observation interval"
+          },
+          {
+            "id": "d",
+            "text": "The direction of osmosis"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Control other conditions to isolate the concentration effect."
+      },
+      {
+        "id": "q8",
+        "question": "Can the virtual level change alone establish real tissue osmotic pressure?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, always"
+          },
+          {
+            "id": "b",
+            "text": "Yes, without geometry"
+          },
+          {
+            "id": "c",
+            "text": "Yes, without calibration"
+          },
+          {
+            "id": "d",
+            "text": "No"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The model is illustrative and does not measure real pressure or tissue permeability."
+      }
+    ],
+    "tags": [
+      "biology",
+      "plant-physiology",
+      "potato-osmometer",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "plasmolysis",
+    "slug": "plasmolysis",
+    "title": "Plasmolysis and Deplasmolysis in Onion Epidermis",
+    "subjectId": "cell-biology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Observe onion epidermal cells in different salt concentrations, compare water loss and recovery after washing, and calculate the plasmolysed percentage.",
+    "theory": "A hypertonic surrounding solution can cause water to leave a living plant cell by osmosis. The protoplast shrinks and separates from the cell wall, which is plasmolysis. If cells remain viable, replacing the solution with water can reverse the process (deplasmolysis). The simulator uses 12 schematic cells and illustrative concentration thresholds.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare slide",
+        "description": "Mount a thin epidermal peel in water."
+      },
+      {
+        "order": 2,
+        "title": "Select salt concentration",
+        "description": "Choose the sodium chloride solution."
+      },
+      {
+        "order": 3,
+        "title": "Apply solution",
+        "description": "Introduce solution at the coverslip edge."
+      },
+      {
+        "order": 4,
+        "title": "Observe",
+        "description": "Watch the protoplast separate from the cell wall."
+      },
+      {
+        "order": 5,
+        "title": "Record",
+        "description": "Count plasmolysed cells and calculate their percentage."
+      },
+      {
+        "order": 6,
+        "title": "Compare recovery",
+        "description": "Select exposure followed by washing and compare with salt exposure alone."
+      }
+    ],
+    "observation": "Higher salt exposure produces more plasmolysed cells in the illustrative model. Cell walls remain fixed. Washing is modeled as reversing separation in viable cells.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What shrinks during plasmolysis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Protoplast"
+          },
+          {
+            "id": "b",
+            "text": "Cell wall"
+          },
+          {
+            "id": "c",
+            "text": "Microscope"
+          },
+          {
+            "id": "d",
+            "text": "Cover slip"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The protoplast loses water and pulls away from the cell wall."
+      },
+      {
+        "id": "q2",
+        "question": "Which environment can cause plasmolysis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pure water only"
+          },
+          {
+            "id": "b",
+            "text": "Hypertonic solution"
+          },
+          {
+            "id": "c",
+            "text": "Dry slide only"
+          },
+          {
+            "id": "d",
+            "text": "Isotonic solution always"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A hypertonic solution draws water out of the cell."
+      },
+      {
+        "id": "q3",
+        "question": "What process causes the water movement?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mitosis"
+          },
+          {
+            "id": "b",
+            "text": "Respiration"
+          },
+          {
+            "id": "c",
+            "text": "Osmosis"
+          },
+          {
+            "id": "d",
+            "text": "Transcription"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Water moves through selectively permeable membranes."
+      },
+      {
+        "id": "q4",
+        "question": "What may reverse plasmolysis in viable cells?",
+        "options": [
+          {
+            "id": "a",
+            "text": "More concentrated salt"
+          },
+          {
+            "id": "b",
+            "text": "Heating"
+          },
+          {
+            "id": "c",
+            "text": "Removing the wall"
+          },
+          {
+            "id": "d",
+            "text": "Replacing salt solution with water"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Water can re-enter viable cells in a more dilute solution."
+      },
+      {
+        "id": "q5",
+        "question": "If 9 of 12 cells plasmolyse, the percentage is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "75%"
+          },
+          {
+            "id": "b",
+            "text": "9%"
+          },
+          {
+            "id": "c",
+            "text": "12%"
+          },
+          {
+            "id": "d",
+            "text": "108%"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "9 ÷ 12 × 100 = 75%."
+      },
+      {
+        "id": "q6",
+        "question": "What happens to the cell wall in this model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It dissolves"
+          },
+          {
+            "id": "b",
+            "text": "It retains its outline"
+          },
+          {
+            "id": "c",
+            "text": "It detaches from the slide"
+          },
+          {
+            "id": "d",
+            "text": "It disappears"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The rigid wall remains in place."
+      },
+      {
+        "id": "q7",
+        "question": "Why use a thin peel?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To increase salt concentration"
+          },
+          {
+            "id": "b",
+            "text": "To stop osmosis"
+          },
+          {
+            "id": "c",
+            "text": "To observe individual cells clearly"
+          },
+          {
+            "id": "d",
+            "text": "To remove the nuclei"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "A thin peel reduces overlapping layers."
+      },
+      {
+        "id": "q8",
+        "question": "Do the simulated thresholds represent all real onions?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "Yes, at every temperature"
+          },
+          {
+            "id": "c",
+            "text": "Yes, for every tissue"
+          },
+          {
+            "id": "d",
+            "text": "No"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Biological responses vary; the thresholds are illustrative."
+      }
+    ],
+    "tags": [
+      "biology",
+      "cell-biology",
+      "plasmolysis",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "chemical-kinetics",
+    "slug": "chemical-kinetics",
+    "title": "Chemical Kinetics: Disappearance of a Cross",
+    "subjectId": "chemical-kinetics",
+    "categoryId": "chemistry",
+    "difficulty": "intermediate",
+    "summary": "Vary thiosulfate concentration or temperature and time the appearance of sulfur turbidity until a cross becomes indistinguishable.",
+    "theory": "Acid reacts with thiosulfate to form sulfur, sulfur dioxide and water. The sulfur turbidity progressively obscures a black cross. Under matched total volume, acid concentration and optical conditions, 1/t is a relative rate proxy for the chosen endpoint, not a direct rate constant. The simulation assumes inverse dependence of endpoint time on thiosulfate concentration and a Q10 of 2 for illustration.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Arrange cross",
+        "description": "Place the flask over the black cross."
+      },
+      {
+        "order": 2,
+        "title": "Set conditions",
+        "description": "Select final thiosulfate concentration and temperature."
+      },
+      {
+        "order": 3,
+        "title": "Prepare endpoint trial",
+        "description": "Keep acid amount, total volume and cross geometry fixed in the model."
+      },
+      {
+        "order": 4,
+        "title": "Start reaction",
+        "description": "Mix and time the development of turbidity."
+      },
+      {
+        "order": 5,
+        "title": "Record",
+        "description": "Record disappearance time and calculate 1/t."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Change one condition at a time and compare relative rates."
+      }
+    ],
+    "observation": "A higher concentration or temperature shortens the modeled endpoint time. The reciprocal time increases. No experimental reaction order is established from this illustrative model.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What obscures the cross in this reaction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sulfur turbidity"
+          },
+          {
+            "id": "b",
+            "text": "Ice"
+          },
+          {
+            "id": "c",
+            "text": "Copper"
+          },
+          {
+            "id": "d",
+            "text": "Oxygen bubbles alone"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Sulfur particles scatter light and obscure the cross."
+      },
+      {
+        "id": "q2",
+        "question": "What is the relative rate proxy used?",
+        "options": [
+          {
+            "id": "a",
+            "text": "t"
+          },
+          {
+            "id": "b",
+            "text": "1/t"
+          },
+          {
+            "id": "c",
+            "text": "t²"
+          },
+          {
+            "id": "d",
+            "text": "Temperature alone"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A shorter time to the same endpoint gives a larger reciprocal."
+      },
+      {
+        "id": "q3",
+        "question": "If disappearance time is 20 s, 1/t is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "20 s⁻¹"
+          },
+          {
+            "id": "b",
+            "text": "2 s⁻¹"
+          },
+          {
+            "id": "c",
+            "text": "0.050 s⁻¹"
+          },
+          {
+            "id": "d",
+            "text": "0.5 s⁻¹"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "1 divided by 20 equals 0.05."
+      },
+      {
+        "id": "q4",
+        "question": "To compare concentration, keep which conditions fixed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the outcome"
+          },
+          {
+            "id": "b",
+            "text": "Concentration itself"
+          },
+          {
+            "id": "c",
+            "text": "Only flask colour"
+          },
+          {
+            "id": "d",
+            "text": "Temperature, acid amount and optical geometry"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Matched conditions help isolate the selected independent variable."
+      },
+      {
+        "id": "q5",
+        "question": "In the illustrative model, doubling thiosulfate concentration at constant temperature:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Halves endpoint time"
+          },
+          {
+            "id": "b",
+            "text": "Doubles time"
+          },
+          {
+            "id": "c",
+            "text": "Stops the reaction"
+          },
+          {
+            "id": "d",
+            "text": "Has no effect"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The model assumes inverse concentration dependence."
+      },
+      {
+        "id": "q6",
+        "question": "Increasing temperature commonly speeds reactions because:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Atoms become heavier"
+          },
+          {
+            "id": "b",
+            "text": "More collisions can overcome the activation barrier"
+          },
+          {
+            "id": "c",
+            "text": "Mass is created"
+          },
+          {
+            "id": "d",
+            "text": "The cross changes colour on its own"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A larger fraction of molecular collisions can have sufficient energy."
+      },
+      {
+        "id": "q7",
+        "question": "Which gas may be released in the real reaction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nitrogen only"
+          },
+          {
+            "id": "b",
+            "text": "Helium"
+          },
+          {
+            "id": "c",
+            "text": "Sulfur dioxide"
+          },
+          {
+            "id": "d",
+            "text": "Neon"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Sulfur dioxide is a respiratory irritant; suitable ventilation is required."
+      },
+      {
+        "id": "q8",
+        "question": "Does the virtual rate proxy prove a real reaction order?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "Yes, without measurements"
+          },
+          {
+            "id": "c",
+            "text": "Yes, for any reaction"
+          },
+          {
+            "id": "d",
+            "text": "No"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The response is built into an illustrative model; real kinetics require experiments."
+      }
+    ],
+    "tags": [
+      "chemistry",
+      "chemical-kinetics",
+      "chemical-kinetics",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "electrochemical-cell",
+    "slug": "electrochemical-cell",
+    "title": "Electrochemical Cell: Daniell Cell and EMF",
+    "subjectId": "electrochemistry",
+    "categoryId": "chemistry",
+    "difficulty": "intermediate",
+    "summary": "Assemble zinc and copper half-cells with a salt bridge and voltmeter, vary ion concentrations and measure the ideal open-circuit EMF.",
+    "theory": "In a Daniell cell, zinc is oxidized at the anode and copper ions are reduced at the cathode. Electrons flow externally from zinc toward copper when a circuit is closed. The salt bridge allows ionic charge balance. At 25 °C the ideal Nernst relation is E = 1.10 − (RT/2F) ln(a(Zn²⁺)/a(Cu²⁺)), using concentrations as activity approximations in the model.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Set up zinc half-cell",
+        "description": "Place zinc in the chosen zinc sulfate solution."
+      },
+      {
+        "order": 2,
+        "title": "Set up copper half-cell",
+        "description": "Place copper in the chosen copper sulfate solution."
+      },
+      {
+        "order": 3,
+        "title": "Connect cell",
+        "description": "Select the salt bridge condition and connect voltmeter leads."
+      },
+      {
+        "order": 4,
+        "title": "Read EMF",
+        "description": "Observe the stable open-circuit voltage when the bridge is present."
+      },
+      {
+        "order": 5,
+        "title": "Record",
+        "description": "Enter the measured voltage to three decimals or classify an absent-bridge reading."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Change one ion concentration at a time and compare voltage."
+      }
+    ],
+    "observation": "At equal ideal ion activities the voltage is approximately 1.10 V. The modeled concentration ratio changes the EMF. An absent bridge is represented by no stable reading, not by a universal zero initial voltage.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Which metal is oxidized in the Daniell cell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zinc"
+          },
+          {
+            "id": "b",
+            "text": "Copper"
+          },
+          {
+            "id": "c",
+            "text": "Both at the cathode"
+          },
+          {
+            "id": "d",
+            "text": "Neither"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Zinc loses electrons: Zn → Zn²⁺ + 2e⁻."
+      },
+      {
+        "id": "q2",
+        "question": "Which is the positive electrode in this galvanic cell?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zinc"
+          },
+          {
+            "id": "b",
+            "text": "Copper"
+          },
+          {
+            "id": "c",
+            "text": "Salt bridge"
+          },
+          {
+            "id": "d",
+            "text": "Voltmeter casing"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Copper is the cathode where reduction occurs."
+      },
+      {
+        "id": "q3",
+        "question": "What is the salt bridge's main role?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Conduct electrons through glass"
+          },
+          {
+            "id": "b",
+            "text": "Supply light"
+          },
+          {
+            "id": "c",
+            "text": "Maintain ionic charge balance"
+          },
+          {
+            "id": "d",
+            "text": "Increase electrode mass"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Ion movement balances charge as the half-cell reactions proceed."
+      },
+      {
+        "id": "q4",
+        "question": "Approximate standard EMF of a Daniell cell is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.01 V"
+          },
+          {
+            "id": "b",
+            "text": "5 V"
+          },
+          {
+            "id": "c",
+            "text": "12 V"
+          },
+          {
+            "id": "d",
+            "text": "1.10 V"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The difference between standard reduction potentials is about 1.10 V."
+      },
+      {
+        "id": "q5",
+        "question": "Which particles move through the external wire?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Electrons"
+          },
+          {
+            "id": "b",
+            "text": "Zinc sulfate crystals"
+          },
+          {
+            "id": "c",
+            "text": "Water only"
+          },
+          {
+            "id": "d",
+            "text": "Protons only"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Electrons travel through the external circuit."
+      },
+      {
+        "id": "q6",
+        "question": "At fixed copper ion concentration, reducing zinc ion activity changes ideal EMF by:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Decreasing it"
+          },
+          {
+            "id": "b",
+            "text": "Increasing it"
+          },
+          {
+            "id": "c",
+            "text": "Making it always zero"
+          },
+          {
+            "id": "d",
+            "text": "No change"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A smaller reaction quotient increases the Nernst EMF."
+      },
+      {
+        "id": "q7",
+        "question": "A voltmeter in this experiment approximates:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Maximum power"
+          },
+          {
+            "id": "b",
+            "text": "Short-circuit current"
+          },
+          {
+            "id": "c",
+            "text": "Open-circuit voltage"
+          },
+          {
+            "id": "d",
+            "text": "Salt bridge mass"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "A high-resistance voltmeter draws little current."
+      },
+      {
+        "id": "q8",
+        "question": "Why use concentrations as an approximation only?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Activities never matter"
+          },
+          {
+            "id": "b",
+            "text": "Electrons have no charge"
+          },
+          {
+            "id": "c",
+            "text": "Water cannot contain ions"
+          },
+          {
+            "id": "d",
+            "text": "Real solution activities can differ from concentrations"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Interactions among ions affect effective activities."
+      }
+    ],
+    "tags": [
+      "chemistry",
+      "electrochemistry",
+      "electrochemical-cell",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "flower-dissection",
+    "slug": "flower-dissection",
+    "title": "Flower Dissection: Floral Whorls and Reproductive Parts",
+    "subjectId": "plant-reproduction",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Explore a Hibiscus-type flower, remove floral whorls sequentially, identify the staminal column, pistil and superior ovary.",
+    "theory": "A typical complete flower includes calyx (sepals), corolla (petals), androecium (stamens) and gynoecium (carpels). Stamens bear anthers producing pollen; the pistil includes stigma, style and ovary. A Hibiscus-type flower has five petals, numerous stamens united into a staminal column and a superior ovary. Floral features vary across plant groups.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Inspect intact flower",
+        "description": "Observe its visible petals and sepals."
+      },
+      {
+        "order": 2,
+        "title": "Prepare tray",
+        "description": "Position the flower for dissection."
+      },
+      {
+        "order": 3,
+        "title": "Remove outer whorls",
+        "description": "Remove calyx and corolla sequentially."
+      },
+      {
+        "order": 4,
+        "title": "Inspect androecium",
+        "description": "Observe numerous stamens joined into a column."
+      },
+      {
+        "order": 5,
+        "title": "Expose gynoecium",
+        "description": "Remove the staminal column and locate stigma, style and ovary."
+      },
+      {
+        "order": 6,
+        "title": "Identify",
+        "description": "Record petal number, stamen arrangement and ovary position."
+      }
+    ],
+    "observation": "The illustrated Hibiscus-type flower shows five petals, a staminal column, and a superior ovary. The schematic omits the epicalyx and internal locules; actual floral features vary.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is the collective name for sepals?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Calyx"
+          },
+          {
+            "id": "b",
+            "text": "Corolla"
+          },
+          {
+            "id": "c",
+            "text": "Androecium"
+          },
+          {
+            "id": "d",
+            "text": "Gynoecium"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The calyx is the outer sepal whorl."
+      },
+      {
+        "id": "q2",
+        "question": "What is the collective name for petals?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Calyx"
+          },
+          {
+            "id": "b",
+            "text": "Corolla"
+          },
+          {
+            "id": "c",
+            "text": "Stigma"
+          },
+          {
+            "id": "d",
+            "text": "Ovary"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Petals form the corolla."
+      },
+      {
+        "id": "q3",
+        "question": "Which part produces pollen?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Petal"
+          },
+          {
+            "id": "b",
+            "text": "Ovary wall"
+          },
+          {
+            "id": "c",
+            "text": "Anther"
+          },
+          {
+            "id": "d",
+            "text": "Sepal"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Pollen is produced in the anthers."
+      },
+      {
+        "id": "q4",
+        "question": "What is the pollen-receptive part of the pistil?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Filament"
+          },
+          {
+            "id": "b",
+            "text": "Sepal"
+          },
+          {
+            "id": "c",
+            "text": "Petal"
+          },
+          {
+            "id": "d",
+            "text": "Stigma"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Pollen is received on the stigma."
+      },
+      {
+        "id": "q5",
+        "question": "How many petals are shown in the illustrated Hibiscus-type flower?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Five"
+          },
+          {
+            "id": "b",
+            "text": "Two"
+          },
+          {
+            "id": "c",
+            "text": "Three"
+          },
+          {
+            "id": "d",
+            "text": "Ten"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The model represents a typical five-petalled Hibiscus flower."
+      },
+      {
+        "id": "q6",
+        "question": "How are the stamens arranged in a Hibiscus-type flower?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Absent"
+          },
+          {
+            "id": "b",
+            "text": "United into a staminal column"
+          },
+          {
+            "id": "c",
+            "text": "All attached to roots"
+          },
+          {
+            "id": "d",
+            "text": "Exactly two separate stamens"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Numerous filaments are joined into a column around the style."
+      },
+      {
+        "id": "q7",
+        "question": "What does a superior ovary mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is bigger than the petals"
+          },
+          {
+            "id": "b",
+            "text": "It has no ovules"
+          },
+          {
+            "id": "c",
+            "text": "It lies above the attachment of other floral whorls"
+          },
+          {
+            "id": "d",
+            "text": "It is always outside the flower"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Ovary position is defined relative to insertion of the other whorls."
+      },
+      {
+        "id": "q8",
+        "question": "Are all flowers structurally identical to Hibiscus?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "Yes, except colour"
+          },
+          {
+            "id": "c",
+            "text": "Yes, except size"
+          },
+          {
+            "id": "d",
+            "text": "No"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Flower morphology varies across taxa."
+      }
+    ],
+    "tags": [
+      "biology",
+      "plant-reproduction",
+      "flower-dissection",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "hookes-law",
+    "slug": "hookes-law",
+    "title": "Hooke’s Law: Force and Extension of a Spring",
+    "subjectId": "mechanical-properties",
+    "categoryId": "physics",
+    "difficulty": "intermediate",
+    "summary": "Load an ideal spring with adjustable masses, read extension from the unloaded reference, calculate force and compare the linear elastic response.",
+    "theory": "Within an ideal spring's elastic range, force and extension are proportional: F = kx. A hanging mass at static equilibrium applies weight F = mg. A force versus extension graph for fixed stiffness is a straight line with slope k in N/m. The simulation uses a massless spring and fixed gravitational acceleration 9.81 m/s².",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Suspend spring",
+        "description": "Hang the spring vertically from the stand."
+      },
+      {
+        "order": 2,
+        "title": "Mark reference",
+        "description": "Record the unloaded reference length."
+      },
+      {
+        "order": 3,
+        "title": "Select mass and stiffness",
+        "description": "Choose a load within the modeled elastic range."
+      },
+      {
+        "order": 4,
+        "title": "Apply load",
+        "description": "Observe the spring settle at static extension."
+      },
+      {
+        "order": 5,
+        "title": "Record",
+        "description": "Read extension in cm and calculate applied weight in N."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Repeat at fixed stiffness with different masses."
+      }
+    ],
+    "observation": "At fixed stiffness, extension is proportional to applied force. Stiffer springs extend less under equal loads. Model readings exclude hysteresis, spring mass and permanent deformation.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What does Hooke's law state in the linear elastic region?",
+        "options": [
+          {
+            "id": "a",
+            "text": "F = kx"
+          },
+          {
+            "id": "b",
+            "text": "F = k/x"
+          },
+          {
+            "id": "c",
+            "text": "F = x²"
+          },
+          {
+            "id": "d",
+            "text": "F = mg²"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Restoring force magnitude is proportional to extension."
+      },
+      {
+        "id": "q2",
+        "question": "What is the SI unit of spring stiffness?",
+        "options": [
+          {
+            "id": "a",
+            "text": "N"
+          },
+          {
+            "id": "b",
+            "text": "N/m"
+          },
+          {
+            "id": "c",
+            "text": "m/N"
+          },
+          {
+            "id": "d",
+            "text": "kg"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Stiffness is force divided by extension."
+      },
+      {
+        "id": "q3",
+        "question": "The weight of a 100 g mass is approximately:",
+        "options": [
+          {
+            "id": "a",
+            "text": "98.1 N"
+          },
+          {
+            "id": "b",
+            "text": "9.81 N"
+          },
+          {
+            "id": "c",
+            "text": "0.981 N"
+          },
+          {
+            "id": "d",
+            "text": "100 N"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "0.100 kg × 9.81 m/s² = 0.981 N."
+      },
+      {
+        "id": "q4",
+        "question": "For a fixed spring, doubling force within the elastic range:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Halves extension"
+          },
+          {
+            "id": "b",
+            "text": "Leaves extension unchanged"
+          },
+          {
+            "id": "c",
+            "text": "Quadruples extension"
+          },
+          {
+            "id": "d",
+            "text": "Doubles extension"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Extension is proportional to force."
+      },
+      {
+        "id": "q5",
+        "question": "If k increases at fixed force, extension:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Decreases"
+          },
+          {
+            "id": "b",
+            "text": "Increases"
+          },
+          {
+            "id": "c",
+            "text": "Always remains the same"
+          },
+          {
+            "id": "d",
+            "text": "Becomes negative"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "x = F/k."
+      },
+      {
+        "id": "q6",
+        "question": "Which graph has slope k?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mass against time"
+          },
+          {
+            "id": "b",
+            "text": "Force against extension"
+          },
+          {
+            "id": "c",
+            "text": "Extension against force"
+          },
+          {
+            "id": "d",
+            "text": "Temperature against force"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The slope of F versus x is stiffness."
+      },
+      {
+        "id": "q7",
+        "question": "Convert 5 cm to metres:",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 m"
+          },
+          {
+            "id": "b",
+            "text": "0.5 m"
+          },
+          {
+            "id": "c",
+            "text": "0.05 m"
+          },
+          {
+            "id": "d",
+            "text": "0.005 m"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Divide centimetres by 100."
+      },
+      {
+        "id": "q8",
+        "question": "What should you avoid in real spring measurements?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Recording units"
+          },
+          {
+            "id": "b",
+            "text": "Measuring unloaded length"
+          },
+          {
+            "id": "c",
+            "text": "Gentle loading"
+          },
+          {
+            "id": "d",
+            "text": "Exceeding the elastic limit"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Excessive loads can cause permanent deformation."
+      }
+    ],
+    "tags": [
+      "physics",
+      "mechanical-properties",
+      "hookes-law",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "surface-tension",
+    "slug": "surface-tension",
+    "title": "Surface Tension of a Liquid by Capillary Rise",
+    "subjectId": "mechanical-properties",
+    "categoryId": "physics",
+    "difficulty": "intermediate",
+    "summary": "Observe capillary rise with different tube radii and liquids, measure equilibrium height and estimate surface tension.",
+    "theory": "For a cylindrical capillary, equilibrium between the vertical surface tension force and the weight of the raised liquid gives h = 2γ cos θ/(ρgr). For ideal complete wetting, θ = 0°, so γ = ρgrh/2. Use the internal radius, height in metres, density in kg/m³ and g in m/s². The model uses approximate room-temperature properties for water and ethanol.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose liquid",
+        "description": "Select water or virtual ethanol."
+      },
+      {
+        "order": 2,
+        "title": "Position tube",
+        "description": "Select its internal radius and place vertically in the liquid."
+      },
+      {
+        "order": 3,
+        "title": "Mark reference",
+        "description": "Use the outside liquid level as height zero."
+      },
+      {
+        "order": 4,
+        "title": "Observe",
+        "description": "Wait for modeled equilibrium rise."
+      },
+      {
+        "order": 5,
+        "title": "Calculate",
+        "description": "Record rise in mm and determine surface tension in N/m."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Repeat at different radii while keeping liquid unchanged."
+      }
+    ],
+    "observation": "For a given liquid and ideal wetting, rise varies inversely with radius. The modeled surface tension remains approximately constant across radius choices; water and ethanol differ.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What causes capillary rise in a wetting tube?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Surface tension and adhesion"
+          },
+          {
+            "id": "b",
+            "text": "Magnetic field"
+          },
+          {
+            "id": "c",
+            "text": "Electric current only"
+          },
+          {
+            "id": "d",
+            "text": "Air pressure alone in a closed tank"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Wetting and surface tension provide an upward force balanced by liquid weight."
+      },
+      {
+        "id": "q2",
+        "question": "For the same liquid and contact angle, a narrower tube gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Less rise"
+          },
+          {
+            "id": "b",
+            "text": "More rise"
+          },
+          {
+            "id": "c",
+            "text": "No change"
+          },
+          {
+            "id": "d",
+            "text": "Always zero rise"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "h is inversely proportional to internal radius."
+      },
+      {
+        "id": "q3",
+        "question": "For complete wetting, cos θ is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0"
+          },
+          {
+            "id": "b",
+            "text": "−1"
+          },
+          {
+            "id": "c",
+            "text": "1"
+          },
+          {
+            "id": "d",
+            "text": "2"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Complete wetting is represented by θ = 0°."
+      },
+      {
+        "id": "q4",
+        "question": "SI unit of surface tension is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "kg/m"
+          },
+          {
+            "id": "b",
+            "text": "N"
+          },
+          {
+            "id": "c",
+            "text": "Pa"
+          },
+          {
+            "id": "d",
+            "text": "N/m"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Surface tension is force per unit length."
+      },
+      {
+        "id": "q5",
+        "question": "A tube has internal diameter 1 mm. Its radius is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.5 mm"
+          },
+          {
+            "id": "b",
+            "text": "1 mm"
+          },
+          {
+            "id": "c",
+            "text": "2 mm"
+          },
+          {
+            "id": "d",
+            "text": "0.1 mm"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Radius is half the diameter."
+      },
+      {
+        "id": "q6",
+        "question": "Convert a 30 mm rise to metres:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.3 m"
+          },
+          {
+            "id": "b",
+            "text": "0.030 m"
+          },
+          {
+            "id": "c",
+            "text": "3 m"
+          },
+          {
+            "id": "d",
+            "text": "30 m"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Divide millimetres by 1000."
+      },
+      {
+        "id": "q7",
+        "question": "At θ = 0°, the capillary relation for γ is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "ρgh/r"
+          },
+          {
+            "id": "b",
+            "text": "2ρgrh"
+          },
+          {
+            "id": "c",
+            "text": "ρgrh/2"
+          },
+          {
+            "id": "d",
+            "text": "gh/ρ"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Rearranging h = 2γ/(ρgr) gives γ = ρgrh/2."
+      },
+      {
+        "id": "q8",
+        "question": "What may affect real capillary measurements?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only the tube colour"
+          },
+          {
+            "id": "b",
+            "text": "Only the ruler brand"
+          },
+          {
+            "id": "c",
+            "text": "Nothing"
+          },
+          {
+            "id": "d",
+            "text": "Contact angle, cleanliness and temperature"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "These factors can affect wetting and surface tension."
+      }
+    ],
+    "tags": [
+      "physics",
+      "mechanical-properties",
+      "surface-tension",
+      "plus one",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

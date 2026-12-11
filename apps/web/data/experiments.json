@@ -9641,5 +9641,258 @@
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "yeast-fermentation",
+    "slug": "yeast-fermentation",
+    "title": "Yeast Fermentation: Effect of Temperature and Glucose",
+    "subjectId": "plant-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Prepare yeast and glucose mixtures, vary one condition, collect simulated carbon dioxide in a gas syringe, and compare mean evolution rates.",
+    "theory": "Alcoholic fermentation converts glucose into ethanol and carbon dioxide: C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ + energy. Yeast activity depends on temperature, substrate availability and physiological conditions. Measure gas evolution as an approximate proxy for fermentation under controlled oxygen-limited conditions. This illustrative model has fixed pH and yeast amount, saturating glucose response, reduced activity at high temperature and a short startup lag. It is not measured yeast strain data.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare mixture",
+        "description": "Choose glucose concentration and equal yeast amount, maintaining total liquid volume."
+      },
+      {
+        "order": 2,
+        "title": "Set temperature",
+        "description": "Equilibrate in a controlled water bath."
+      },
+      {
+        "order": 3,
+        "title": "Collect gas",
+        "description": "Connect a freely moving gas syringe, zero it and collect gas for ten simulated minutes."
+      },
+      {
+        "order": 4,
+        "title": "Record",
+        "description": "Read final gas volume to 0.5 mL and calculate mean mL/min."
+      },
+      {
+        "order": 5,
+        "title": "Repeat and control",
+        "description": "Obtain three repeats per condition; include no-glucose and optional no-yeast controls."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Vary temperature at fixed glucose or glucose at fixed temperature; compare means."
+      }
+    ],
+    "observation": "Compare mean gas evolution rates under matched conditions. The model illustrates temperature dependence and a saturating response to glucose, with no modeled gas in the no-yeast or no-glucose controls. Real outcomes depend on the strain and conditions; gas volume alone does not prove ethanol yield.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Which gas is released in alcoholic fermentation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Oxygen"
+          },
+          {
+            "id": "b",
+            "text": "Nitrogen"
+          },
+          {
+            "id": "c",
+            "text": "Carbon dioxide"
+          },
+          {
+            "id": "d",
+            "text": "Hydrogen"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Yeast converts glucose to ethanol and carbon dioxide under suitable oxygen-limited conditions."
+      },
+      {
+        "id": "q2",
+        "question": "Which organism is used in this practical?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hydrilla"
+          },
+          {
+            "id": "b",
+            "text": "Baker's yeast"
+          },
+          {
+            "id": "c",
+            "text": "Paramecium"
+          },
+          {
+            "id": "d",
+            "text": "Spirogyra"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Baker's yeast is a unicellular fungus capable of alcoholic fermentation."
+      },
+      {
+        "id": "q3",
+        "question": "What is the purpose of the no-glucose control?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Compare gas evolution without added substrate"
+          },
+          {
+            "id": "b",
+            "text": "Increase glucose supply"
+          },
+          {
+            "id": "c",
+            "text": "Measure light intensity"
+          },
+          {
+            "id": "d",
+            "text": "Remove the gas syringe"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "A control helps distinguish the effect of the added glucose under the model assumptions."
+      },
+      {
+        "id": "q4",
+        "question": "Why should the gas syringe plunger move freely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To prevent yeast respiration"
+          },
+          {
+            "id": "b",
+            "text": "To increase temperature"
+          },
+          {
+            "id": "c",
+            "text": "To consume carbon dioxide"
+          },
+          {
+            "id": "d",
+            "text": "To collect gas without dangerous pressure buildup"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "A freely moving plunger allows gas expansion; rigid sealed fermentation vessels are unsafe."
+      },
+      {
+        "id": "q5",
+        "question": "20 mL gas is collected in 10 min. What is the mean rate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "20 mL/min"
+          },
+          {
+            "id": "b",
+            "text": "2 mL/min"
+          },
+          {
+            "id": "c",
+            "text": "200 mL/min"
+          },
+          {
+            "id": "d",
+            "text": "0.5 mL/min"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Average rate = 20 ÷ 10 = 2 mL/min."
+      },
+      {
+        "id": "q6",
+        "question": "Why keep glucose constant when testing temperature?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To isolate temperature's effect"
+          },
+          {
+            "id": "b",
+            "text": "To stop fermentation"
+          },
+          {
+            "id": "c",
+            "text": "To double yeast mass"
+          },
+          {
+            "id": "d",
+            "text": "To make all readings identical"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Changing one independent variable makes the comparison meaningful."
+      },
+      {
+        "id": "q7",
+        "question": "Why can very high temperature reduce yeast fermentation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It always adds glucose"
+          },
+          {
+            "id": "b",
+            "text": "It increases gas indefinitely"
+          },
+          {
+            "id": "c",
+            "text": "It can impair enzymes and cell viability"
+          },
+          {
+            "id": "d",
+            "text": "It creates oxygen from ethanol"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Excess heat can damage proteins and living cells; effects depend on conditions."
+      },
+      {
+        "id": "q8",
+        "question": "Does gas volume alone prove how much ethanol was produced?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, in every real experiment"
+          },
+          {
+            "id": "b",
+            "text": "Yes, independent of dissolved gas"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if the syringe is large"
+          },
+          {
+            "id": "d",
+            "text": "No, it is only a proxy under assumptions"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Gas dissolution, respiration, leaks and other factors can affect the observed volume."
+      }
+    ],
+    "tags": [
+      "biology",
+      "yeast",
+      "fermentation",
+      "respiration",
+      "glucose",
+      "carbon dioxide",
+      "plant physiology"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 30,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

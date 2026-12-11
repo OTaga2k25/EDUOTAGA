@@ -68,7 +68,7 @@ if (typeof document !== 'undefined') (function () {
     var ro = $('recOrg'); if (ro) ro.addEventListener('click', function () { var s = smp(), left = s.items.filter(function (it, i) { return !st.lab[i]; }).length;
       if (left) { say('err', left + ' organism' + (left > 1 ? 's are' : ' is') + ' not named yet. Tap each one.'); return render(); }
       var kinds = []; s.items.forEach(function (it) { if (kinds.indexOf(it.k) < 0) kinds.push(it.k); }); st.res[s.k].org = kinds;
-      say('good', kinds.length ? kinds.length + ' kind' + (kinds.length > 1 ? 's' : '') + ' of organism recorded: ' + kinds.map(function (k) { return W.ORG[k].name; }).join(', ') + '.' : 'No living organisms seen: treated water is free of visible life.'); render(); });
+      say('good', kinds.length ? kinds.length + ' kind' + (kinds.length > 1 ? 's' : '') + ' of organism recorded: ' + kinds.map(function (k) { return W.ORG[k].name; }).join(', ') + '.' : 'No organisms seen in this simulated drop. Harmful microbes or chemicals may still be present in real water.'); render(); });
   }
   $('apparatus').addEventListener('click', function (e) {
     if (st.test !== 'org') return; var svg = $('apparatus'); if (!svg.createSVGPoint || !svg.getScreenCTM) return;
@@ -77,7 +77,7 @@ if (typeof document !== 'undefined') (function () {
   function tapAt(x, y) { var s = smp(), best = -1, bd = 40; s.items.forEach(function (it, i) { var d = Math.hypot(it.x - x, it.y - y); if (d < bd) { bd = d; best = i; } }); if (best < 0) return; st.sel = best; st.msg = null; render(); }
   $('qBox').addEventListener('change', function (e) { var s = e.target; if (!s.getAttribute('data-q')) return; st.q[s.getAttribute('data-q')] = s.value; render(); });
   $('newSet').addEventListener('click', function () { fresh(); $('qBox').innerHTML = ''; buildPanel(); say('', 'Fresh samples collected.'); render(); });
-  var QS = [['dirty', 'Which sample is the most polluted?', 'C'], ['life', 'Which sample has the greatest variety of life?', 'B'], ['drink', 'Which sample is safest to drink?', 'A']];
+  var QS = [['dirty', 'Which sample is the most polluted?', 'C'], ['life', 'Which sample has the greatest variety of life?', 'B'], ['drink', 'Which sample is confirmed safe to drink by these tests alone?', 'unknown']];
 
   function readingChecks() {
     var out = [], done = 0; st.set.forEach(function (s) { ['ph', 'clr', 'org'].forEach(function (t) { if (st.res[s.k][t] != null) done++; }); });
@@ -146,9 +146,9 @@ if (typeof document !== 'undefined') (function () {
     var body = $('obsBody'); body.innerHTML = '';
     st.set.forEach(function (s) { var r = st.res[s.k], tr = document.createElement('tr');
       [s.k + ': ' + s.name, r.ph != null ? String(r.ph) : '…', r.clr != null ? String(r.clr) : '…', r.org ? (r.org.length ? r.org.map(function (k) { return W.ORG[k].name; }).join(', ') : 'none seen') : '…'].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
-    var qb = $('qBox'); if (!qb.firstChild) qb.innerHTML = QS.map(function (q) { return '<label>' + q[1] + '<select data-q="' + q[0] + '"><option value="">Choose…</option>' + st.set.map(function (s) { return '<option value="' + s.k + '">' + s.k + ': ' + s.name + '</option>'; }).join('') + '</select></label>'; }).join('');
+    var qb = $('qBox'); if (!qb.firstChild) qb.innerHTML = QS.map(function (q) { return '<label>' + q[1] + '<select data-q="' + q[0] + '"><option value="">Choose…</option>' + st.set.map(function (s) { return '<option value="' + s.k + '">' + s.k + ': ' + s.name + '</option>'; }).join('') + (q[0] === 'drink' ? '<option value="unknown">Cannot determine from these tests</option>' : '') + '</select></label>'; }).join('');
     var all = st.set.every(function (s) { var r = st.res[s.k]; return r.ph != null && r.clr != null && r.org; });
-    $('qFb').textContent = !Object.keys(st.q).length ? '' : !all ? 'Finish all the tests first, then answer from your table.' : QS.map(function (q) { return st.q[q[0]] ? (st.q[q[0]] === q[2] ? '✓ ' : '✗ ') + q[1] : ''; }).filter(Boolean).join(' ');
+    $('qFb').textContent = !Object.keys(st.q).length ? '' : !all ? 'Finish all the tests first, then answer from your table.' : QS.map(function (q) { return st.q[q[0]] ? (st.q[q[0]] === q[2] ? '✓ ' : '✗ ') + q[1] + (q[0] === 'drink' ? ' — pH, clarity and visible organisms cannot establish drinking-water safety. Harmful microbes and chemicals require appropriate testing.' : '') : ''; }).filter(Boolean).join(' ');
     var list = $('checks'), items = readingChecks(); list.innerHTML = '';
     items.forEach(function (c) { var li = document.createElement('li'); li.className = c.k; li.textContent = c.t; list.appendChild(li); }); $('checksH').hidden = !items.length;
     var stt = $('status'), m = st.msg || { kind: '', text: 'Choose a water sample and a test.' }; stt.textContent = m.text; stt.className = 'status' + (m.kind ? ' ' + m.kind : '');

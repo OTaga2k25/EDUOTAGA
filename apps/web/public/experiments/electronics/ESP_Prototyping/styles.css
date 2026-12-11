@@ -631,3 +631,19 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Keep live board visible while browsing parts, instruments and details on phones. */
+@media(max-width:900px) and (orientation:portrait){
+ .app>.top{order:0}
+ .app>.stagecol{order:1}
+ .app>.lib,.app>.panel{order:2}
+ .app>.mobile-nav{order:3}
+ .app[data-active-view="parts"] .stagecol,.app[data-active-view="panel"] .stagecol{display:flex!important;flex:0 0 34%!important;height:auto!important;min-height:105px!important;max-height:240px}
+ .app[data-active-view="parts"] .stagecol>.stage,.app[data-active-view="panel"] .stagecol>.stage{display:block!important;min-height:0!important}
+ .app[data-active-view="parts"] .dock,.app[data-active-view="panel"] .dock{display:none!important}
+ .app[data-active-view="parts"] .lib,.app[data-active-view="panel"] .panel{height:auto!important;min-height:0!important}
+ .app[data-active-view="dock"] .stagecol>.stage{display:block!important;flex:0 0 36%!important;height:auto!important;min-height:105px!important;max-height:240px}
+ .app[data-active-view="dock"] .dock{height:auto!important;min-height:0!important}
+ .mobile-nav-btn{min-height:44px}
+ .panel-footer .btn,.lib-list .part{min-height:44px}
+}

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -20,6 +20,19 @@
 </header>
 
 <main class="wrap">
+
+  <section class="card lab-guide">
+    <div class="lab-kicker">Virtual practical · Simulated readings</div>
+    <h2 class="disp">Aim &amp; procedure</h2>
+    <p>Determine the reduction factor K of a tangent galvanometer and the horizontal component of Earth's magnetic field B<sub>H</sub>.</p>
+    <details><summary>Apparatus and laboratory procedure</summary>
+      <p><b>Apparatus:</b> tangent galvanometer, DC source, key, rheostat, ammeter, commutator, connecting wires and measuring thread.</p>
+      <ol><li>Measure the coil circumference C and calculate radius r = C/(2π). Convert r to metres.</li><li>With the key open, rotate the instrument until the mean of the signed pointer readings is zero. The coil is then in the magnetic meridian.</li><li>Select the number of turns, set the commutator to direct, close the key and adjust the current for a deflection of 30°–60°.</li><li>Record both ends of the pointer. Reverse the current without changing its magnitude or the coil setting, then record both ends again.</li><li>Calculate mean θ, tan θ, K = I/tan θ and B<sub>H</sub> = μ₀nK/(2r). Repeat for at least three different currents at the same number of turns.</li></ol>
+    </details>
+    <details><summary>Simulation assumptions and limitations</summary>
+      <p>The virtual instrument models a circular coil, a uniform horizontal magnetic field, a small pointer-reading offset and 0.5° angular rounding. The coil circumference is supplied as a simulated measurement; the circuit is represented by controls rather than a wiring task. The 3D view is schematic. Temperature, friction, stray fields and real circuit resistance are not fully modeled. Values are simulated, not measurements at your actual location.</p>
+    </details>
+  </section>
 
   <div class="pin-scope"><div class="pin-area">
   <section class="stage" id="stage" aria-label="3D tangent galvanometer">
@@ -39,9 +52,10 @@
   </section>
 
   <section class="panel">
+    <h2 class="disp lab-subhead">Adjust, align and record</h2>
     <div class="status" id="status" role="status" aria-live="polite"></div>
     <ol class="steps" id="steps">
-      <li data-s="0"><b>1</b> No current: turn the coil into the magnetic meridian (pointer 0–0)</li>
+      <li data-s="0"><b>1</b> No current: turn the coil into the magnetic meridian (mean pointer reading 0°)</li>
       <li data-s="1"><b>2</b> Read both pointer ends, current direct</li>
       <li data-s="2"><b>3</b> Reverse the current and read again</li>
     </ol>
@@ -50,6 +64,7 @@
         <div class="ctl-h">Looking into the compass box</div>
         <canvas id="dialView" width="260" height="260" aria-label="Compass box scale and pointer"></canvas>
         <div class="meters mono" id="meters"></div>
+        <p class="lab-note">Signed pointer readings near zero show opposite sides of the scale; use their mean to align. During a normal deflection both readings are positive magnitudes.</p>
       </div>
       <div class="ctl">
         <label for="aSl" class="ctl-h"><span>Turn the whole instrument</span></label>
@@ -85,7 +100,10 @@
     <h2 class="disp">Observations</h2>
     <p class="mono" id="circLine"></p>
     <div class="tablewrap"><table><thead><tr><th>n</th><th>I (A)</th><th>θ₁</th><th>θ₂</th><th>θ₃ (rev.)</th><th>θ₄ (rev.)</th><th>Mean θ</th><th>tan θ</th><th>K = I/tan θ (A)</th></tr></thead><tbody id="obsBody"></tbody></table></div>
-    <p class="resultline" id="resultLine"></p>
+    <p class="lab-note"><b>Worked example:</b> I = 0.10 A, θ = 45°, n = 50, r = 0.09 m. K = 0.10 A and B<sub>H</sub> ≈ 3.49 × 10⁻⁵ T. Use your own recorded values, not this example.</p>
+    <h2 class="disp">Result &amp; conclusion</h2>
+    <p class="lab-note">The mean reduction factor and horizontal field are calculated separately for each coil-turn setting. K should be approximately constant for a fixed number of turns; B<sub>H</sub> should be similar across settings. Use Check my answer to compare your estimate with the simulated true field.</p>
+    <p class="resultline" id="resultLine" role="status" aria-live="polite"></p>
     <h3 class="checks-h" id="checksH" hidden>Check your readings</h3>
     <ul class="checks" id="checks"></ul>
     <div class="actions">
@@ -101,7 +119,7 @@
     <h2 class="disp">Precautions</h2>
     <ul class="plain">
       <li>Keep magnets, iron objects and current-carrying wires away from the tangent galvanometer.</li>
-      <li>Set the plane of the coil in the magnetic meridian: with no current, turn the instrument until the pointer reads 0–0.</li>
+      <li>Set the plane of the coil in the magnetic meridian: with no current, turn the instrument until the mean signed pointer reading is 0°.</li>
       <li>Level the instrument, so the needle moves freely in a horizontal plane.</li>
       <li>Read both ends of the pointer (to remove eccentricity error) and reverse the current (to remove error from imperfect setting in the meridian).</li>
       <li>Adjust the current so that the deflection is between 30° and 60°.</li>
@@ -114,7 +132,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </div>
 </body>
 </html>

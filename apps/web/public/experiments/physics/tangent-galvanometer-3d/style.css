@@ -286,3 +286,26 @@ body.pinned{height:100%;overflow:hidden;}
   .steps li{flex:0 1 auto;min-width:0;padding:3px 9px;border-radius:999px;font-size:12px;border-width:1px;}
   .steps li b{margin-right:2px;}
 }
+
+/* Educational guide and mobile layout without sticky overlap. */
+.lab-guide{margin-top:12px;}
+.lab-guide p{margin:6px 0;font-size:14px;line-height:1.5;}
+.lab-kicker{font:700 11px/1.4 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#11674f;margin-bottom:6px;}
+.lab-guide details{border-top:1px solid #e3ddcc;margin-top:10px;padding-top:8px;}
+.lab-guide summary{cursor:pointer;font:700 14px/1.5 'Space Grotesk',system-ui,sans-serif;padding:5px 0;}
+.lab-guide ol{font-size:14px;padding-left:20px;margin:6px 0;}
+.lab-note{color:var(--muted);font:13px/1.45 'Space Grotesk',system-ui,sans-serif;overflow-wrap:anywhere;margin:8px 0;}
+.lab-subhead{font-size:18px;margin:0 0 10px;}
+.tablewrap{min-width:0;max-width:100%;}
+#dialView{max-width:100%;height:auto;}
+@media(max-width:999px) and (orientation:portrait){
+ .wrap{padding-left:12px;padding-right:12px;}
+ .pin-area>.stage{position:relative;top:auto;z-index:auto;box-shadow:none;margin:12px 0;}
+ .pin-area>.stage .view{height:clamp(230px,40svh,360px);min-height:0;}
+ .panel,.card{padding:14px;min-width:0;}
+ .grid.two{grid-template-columns:minmax(0,1fr);}
+ .nudge,.toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+ .nudge .btn,.tog,.chip,.btn{min-height:44px;min-width:0;}
+ .meters{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .meters div{min-width:0;overflow-wrap:anywhere;}
+}

@@ -17,24 +17,27 @@ const reading = () => P.pointerReadings(state.s, state.n, curI(), state.alpha, s
 const C = () => Math.round(P.circumference(state.s) * 10) / 10;   // cm, as measured
 const rStudent = () => C() / (2 * Math.PI) / 100;                   // m
 
-function setAlpha(v) { state.alpha = Math.round(Math.max(-P.ALPHA_MAX, Math.min(P.ALPHA_MAX, v)) * 2) / 2; if (state.pending) { state.pending = null; say('warn', 'The instrument was turned, so the direct reading no longer matches. Take it again.'); } else state.msg = null; render(); }
+function setAlpha(v) { if (state.key) { state.key = false; state.pending = null; } state.alpha = Math.round(Math.max(-P.ALPHA_MAX, Math.min(P.ALPHA_MAX, v)) * 2) / 2; if (state.pending) { state.pending = null; say('warn', 'The instrument was turned, so the direct reading no longer matches. Take it again.'); } else state.msg = null; render(); }
 function setI(v) { const nv = Math.round(Math.max(0, Math.min(P.I_MAX, v)) * 100) / 100; if (state.pending && nv !== state.pending.I) { state.pending = null; say('warn', 'The current was changed, so the direct reading no longer matches. Take both directions at the same current.'); } else state.msg = null; state.I = nv; render(); }
 $('aSl').addEventListener('input', (e) => setAlpha(parseFloat(e.target.value)));
 $('iSl').addEventListener('input', (e) => setI(parseFloat(e.target.value)));
 Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), (b) => b.addEventListener('click', () => setAlpha(state.alpha + parseFloat(b.getAttribute('data-a')))));
 Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), (b) => b.addEventListener('click', () => setI(state.I + parseFloat(b.getAttribute('data-i')))));
-$('nChips').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; state.n = +b.getAttribute('data-n'); state.pending = null; state.msg = null; render(); });
+$('nChips').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; const next = +b.getAttribute('data-n'); if (next === state.n) return; state.key = false; state.n = next; state.pending = null; state.msg = null; render(); });
 $('keyBtn').addEventListener('click', () => {
-  if (!state.key && !state.aligned) { say('err', 'Before passing any current, set the coil in the magnetic meridian: with the key open, turn the instrument until the pointer reads 0–0.'); return render(); }
+  if (!state.key && !state.aligned) { say('err', 'Before passing any current, set the coil in the magnetic meridian: with the key open, turn the instrument until the mean signed pointer reading is zero.'); return render(); }
   state.key = !state.key; state.msg = null; render();
 });
 $('commBtn').addEventListener('click', () => { state.dir = -state.dir; state.msg = null; render(); });
 
 $('recordBtn').addEventListener('click', () => {
+  if (!state.aligned) { say('err', 'Open the key and align the instrument before recording.'); return render(); }
+  if (!state.pending && state.dir !== 1) { say('err', 'Set the commutator to direct for the first reading.'); return render(); }
   if (!state.key || state.I <= 0) { say('err', 'Close the key and set a current with the rheostat first.'); return render(); }
   const r = reading(), th = (r.t1 + r.t2) / 2;
   if (th < 10) { say('err', 'θ ≈ ' + fmt(th, 1) + '° is too small to read accurately. Increase the current' + (state.n < 50 ? ', or use more turns' : '') + '. Aim for 30°–60°.'); return render(); }
   if (th > 75) { say('err', 'θ ≈ ' + fmt(th, 1) + '° is too large: near 90° a small reading error gives a big error in tan θ. Reduce the current' + (state.n > 2 ? ' or use fewer turns' : '') + '.'); return render(); }
+  if (!state.pending && state.rows.some((x) => x.n === state.n && x.I === state.I)) { say('warn', 'This current is already recorded for these turns. Choose a different current or delete the last row to repeat.'); return render(); }
   if (!state.pending) {
     state.pending = { n: state.n, I: state.I, t1: r.t1, t2: r.t2, dir: state.dir };
     say('good', 'Recorded θ₁ = ' + fmt(r.t1, 1) + '°, θ₂ = ' + fmt(r.t2, 1) + '°. Now reverse the current with the commutator (keep the same current) and read both ends again.');
@@ -65,7 +68,7 @@ function drawDial() {
   const d = P.deflection(state.s, state.n, curI(), state.alpha, state.dir), na = (90 + d) * RAD;   // needle direction on the dial: up = along the coil plane
   ctx.strokeStyle = '#2c2c2c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(c - 26 * Math.cos(na), c + 26 * Math.sin(na)); ctx.lineTo(c + 26 * Math.cos(na), c - 26 * Math.sin(na)); ctx.stroke();
   ctx.strokeStyle = '#d8342a'; ctx.beginPath(); ctx.moveTo(c + 10 * Math.cos(na), c - 10 * Math.sin(na)); ctx.lineTo(c + 26 * Math.cos(na), c - 26 * Math.sin(na)); ctx.stroke();
-  const pa = d * RAD; ctx.strokeStyle = '#0c6fae'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c - (R - 4) * Math.cos(pa), c + (R - 4) * Math.sin(pa)); ctx.lineTo(c + (R - 4) * Math.cos(pa), c - (R - 4) * Math.sin(pa)); ctx.stroke();
+  const readings = reading(), sign = d < 0 ? -1 : 1, p1 = sign * readings.t1 * RAD, p2 = sign * readings.t2 * RAD; ctx.strokeStyle = '#0c6fae'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c - (R - 4) * Math.cos(p2), c + (R - 4) * Math.sin(p2)); ctx.lineTo(c, c); ctx.lineTo(c + (R - 4) * Math.cos(p1), c - (R - 4) * Math.sin(p1)); ctx.stroke();
   ctx.fillStyle = '#c9a14a'; ctx.beginPath(); ctx.arc(c, c, 4, 0, Math.PI * 2); ctx.fill();
 }
 
@@ -78,7 +81,7 @@ function readingChecks() {
   const g = byN();
   Object.keys(g).forEach((n) => { const k = g[n].length; out.push(k >= 3 ? { k: 'ok', t: 'n = ' + n + ': ' + k + ' currents.' } : { k: 'warn', t: 'n = ' + n + ': only ' + k + ' current' + (k > 1 ? 's' : '') + '. Take 3–4 different currents giving θ between 30° and 60°.' }); });
   const bad = rows.filter((r) => Math.abs((r.t1 + r.t2) / 2 - (r.t3 + r.t4) / 2) > 2);
-  if (bad.length) out.push({ k: 'warn', t: 'For ' + bad.length + ' reading' + (bad.length > 1 ? 's' : '') + ' the direct and reversed deflections differ by more than 2°. The coil is not exactly in the magnetic meridian. Switch the current off and turn the instrument until the pointer reads exactly 0–0. (The mean of both directions still largely cancels this error.)' });
+  if (bad.length) out.push({ k: 'warn', t: 'For ' + bad.length + ' reading' + (bad.length > 1 ? 's' : '') + ' the direct and reversed deflections differ by more than 2°. The coil is not exactly in the magnetic meridian. Switch the current off and turn the instrument until the mean signed pointer reading is zero. (The mean of both directions still largely cancels this error.)' });
   else out.push({ k: 'ok', t: 'Direct and reversed deflections agree, so the coil is in the magnetic meridian.' });
   const out45 = rows.filter((r) => meanTh(r) < 30 || meanTh(r) > 60);
   if (out45.length) out.push({ k: 'warn', t: out45.length + ' reading' + (out45.length > 1 ? 's are' : ' is') + ' outside 30°–60°. The error in K is smallest near 45°.' });
@@ -87,14 +90,15 @@ function readingChecks() {
   return out;
 }
 function render() {
-  const r = reading(), noI = curI() === 0;
-  if (noI && Math.abs(r.raw) < 0.25) { if (!state.aligned) { state.aligned = true; if (!state.msg) say('good', 'The pointer reads 0–0: the coil is in the magnetic meridian. Now choose the number of turns, close the key and set a current.'); } }
+  const r = reading(), wasAligned = state.aligned;
+  state.aligned = Math.abs(state.alpha) < 0.25;
+  if (state.aligned && !wasAligned && !state.msg) say('good', 'The mean signed pointer reading is zero. Choose the number of turns, set direct current and close the key.');
   $('aSl').value = state.alpha; $('iSl').value = state.I;
   $('nChips').innerHTML = P.TURNS.map((n) => '<button type="button" class="chip" data-n="' + n + '" aria-pressed="' + (n === state.n) + '">' + n + ' turns</button>').join('');
   $('keyBtn').textContent = state.key ? 'Key closed' : 'Key open'; $('keyBtn').setAttribute('aria-pressed', String(state.key));
   $('commBtn').textContent = 'Commutator: ' + (state.dir > 0 ? 'direct' : 'reversed'); $('commBtn').setAttribute('aria-pressed', String(state.dir < 0));
   $('recordBtn').textContent = state.pending ? 'Record both ends (reversed)' : 'Record both pointer ends (direct)';
-  $('meters').innerHTML = '<div><b>pointer end 1</b><span>' + fmt(r.t1, 1) + '°</span></div><div><b>pointer end 2</b><span>' + fmt(Math.max(0, r.t2), 1) + '°</span></div><div><b>ammeter</b><span>' + fmt(curI(), 2) + ' A</span></div>';
+  $('meters').innerHTML = '<div><b>pointer end 1</b><span>' + fmt(r.t1, 1) + '°</span></div><div><b>pointer end 2</b><span>' + fmt(r.t2, 1) + '°</span></div><div><b>ammeter</b><span>' + fmt(curI(), 2) + ' A</span></div>';
   $('tTag').textContent = 'θ ≈ ' + fmt(Math.abs(r.raw), 1) + '° ' + (Math.abs(r.raw) < 0.25 ? '' : r.side); $('iTag').textContent = 'I = ' + fmt(curI(), 2) + ' A';
   Array.prototype.forEach.call(document.querySelectorAll('#steps li'), (li) => { const k = +li.getAttribute('data-s'); li.className = k === 0 ? (state.aligned ? 'done' : 'now') : k === 1 ? (state.aligned && !state.pending ? 'now' : state.pending ? 'done' : '') : state.pending ? 'now' : ''; });
   $('circLine').textContent = 'Circumference of the coil (measured with a thread): C = ' + fmt(C(), 1) + ' cm, so r = C/2π = ' + fmt(C() / (2 * Math.PI), 2) + ' cm. μ₀ = 4π × 10⁻⁷ T m/A.';
@@ -110,14 +114,15 @@ function render() {
   if (state.revealed) {
     rv.hidden = false;
     if (!bhs.length) rv.textContent = 'Not yet: record at least one complete set (direct and reversed) first, then check your answer.';
-    else { const bh = bhs.reduce((a, b) => a + b) / bhs.length, e = Math.abs(bh - state.s.BH) / state.s.BH * 100; rv.textContent = 'Actual B_H here: ' + fmt(state.s.BH * 1e5, 2) + ' × 10⁻⁵ T. Your B_H = ' + fmt(bh * 1e5, 2) + ' × 10⁻⁵ T, an error of ' + fmt(e, 1) + '%.' + (state.rows.length < 3 ? ' Take at least 3 sets for a reliable value.' : e > 3 ? ' To improve it, check the setting in the meridian and keep θ near 45°.' : ' Well done: that is within normal laboratory accuracy.'); }
+    else { const bh = bhs.reduce((a, b) => a + b) / bhs.length, e = Math.abs(bh - state.s.BH) / state.s.BH * 100; rv.textContent = 'Actual B_H here: ' + fmt(state.s.BH * 1e5, 2) + ' × 10⁻⁵ T. Your B_H = ' + fmt(bh * 1e5, 2) + ' × 10⁻⁵ T, an error of ' + fmt(e, 1) + '%.' + (state.rows.length < 3 ? ' Take at least 3 sets for a reliable value.' : e > 3 ? ' To improve it, check the setting in the meridian and keep θ near 45°.' : ' Well done: your estimate is within 3% of the simulated field.'); }
   } else rv.hidden = true;
   const st = $('status'), m = state.msg || defaultStatus(r); st.textContent = m.text; st.className = 'status' + (m.kind ? ' ' + m.kind : '');
   drawDial();
   if (scene) scene.setState({ alpha: state.alpha, phi: P.needleAzimuth(state.s, state.n, curI(), state.alpha, state.dir), rCm: rStudent() * 100, on: curI() > 0 });
 }
 function defaultStatus(r) {
-  if (!state.aligned) return { kind: '', text: 'Step 1: the instrument was put down at a random angle (the pointer reads ' + fmt(Math.abs(r.raw), 1) + '°, not 0–0). With no current, turn the instrument until the pointer reads 0–0. The coil is then in the magnetic meridian.' };
+  if (!state.aligned) return { kind: '', text: 'Step 1: the instrument was put down at a random angle (the pointer reads ' + fmt(Math.abs(r.raw), 1) + '°, not zero). With no current, turn the instrument until the mean signed pointer reading is zero. The coil is then in the magnetic meridian.' };
+  if (!state.pending && state.dir !== 1) return { kind: 'warn', text: 'Set the commutator to direct before starting the next pair.' };
   if (!state.key) return { kind: '', text: 'Close the key and set a current with the rheostat.' };
   const th = (r.t1 + r.t2) / 2;
   if (th < 30) return { kind: '', text: 'θ ≈ ' + fmt(th, 1) + '°: increase the current' + (state.n < 50 ? ' or use more turns' : '') + ' to bring θ between 30° and 60°.' };

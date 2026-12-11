@@ -17,7 +17,7 @@ export const coilField = (s, n, I) => (MU0 * n * I) / (2 * s.r);
 // Needle azimuth (deg, from magnetic north towards east) with the coil turned alpha degrees from the meridian.
 // The coil's field is perpendicular to its plane: direction 90 + alpha. dir = +1 or -1 (commutator).
 export function needleAzimuth(s, n, I, alpha, dir) {
-  const Bc = dir * coilField(s, n, I), east = s.BH + 0 * 0, a = alpha * RAD;
+  const Bc = dir * coilField(s, n, I), a = alpha * RAD;
   const E = Bc * Math.cos(a), N = s.BH - Bc * Math.sin(a);
   return Math.atan2(E, N) * DEG;
 }
@@ -26,7 +26,9 @@ export function deflection(s, n, I, alpha, dir) { return needleAzimuth(s, n, I, 
 const q = (v) => Math.round(v / LC_TH) * LC_TH;
 export function pointerReadings(s, n, I, alpha, dir) {
   const d = deflection(s, n, I, alpha, dir);
-  return { t1: q(Math.abs(d) + s.ecc), t2: q(Math.abs(d) - s.ecc), side: d >= 0 ? 'east' : 'west', raw: d };
+  // Round the eccentricity symmetrically so the signed mean is zero when aligned.
+  const center = q(Math.abs(d)), offset = q(s.ecc);
+  return { t1: center + offset, t2: center - offset, side: d >= 0 ? 'east' : 'west', raw: d };
 }
 export const reductionFactor = (I, thetaDeg) => I / Math.tan(thetaDeg * RAD);
 export const BHfrom = (n, K, rMeters) => (MU0 * n * K) / (2 * rMeters);

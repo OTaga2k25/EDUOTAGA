@@ -21,7 +21,15 @@ function reading(a,t,s,rep,yeast=true){return Math.round(volume(a,t,s,rep,MINUTE
 function nextRep(rows,t,s,yeast){for(let i=1;i<=REPEATS;i++)if(!rows.some(r=>r.t===t&&r.s===s&&r.yeast===yeast&&r.rep===i))return i;return null;}
 function parse(v){return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(String(v).trim())?Number(v):NaN;}
 function checkReading(v,target){const n=parse(v);return Number.isFinite(n)&&n>=0&&n<=CAPACITY&&Math.abs(n-target)<.00001;}
+function checkObservation(volumeInput,rateInput,target){
+ const v=parse(volumeInput),r=parse(rateInput);
+ if(!Number.isFinite(v)||v<0||v>CAPACITY)return 'volume-invalid';
+ if(!checkReading(volumeInput,target))return 'volume-mismatch';
+ if(!Number.isFinite(r)||r<0||Math.abs(r-v/MINUTES)>.005001)return 'rate-mismatch';
+ return 'ok';
+}
+function scaleGeometry(v){const center=Math.max(2,Math.min(48,Math.round(v))),lo=center-2;return {lo,hi:center+2};}
 function summary(rows,mode,fixed){const values=mode==='temp'?TEMPS:SUGARS;return values.map(value=>{const a=rows.filter(r=>r.yeast&&(mode==='temp'?r.t===value&&r.s===fixed:r.s===value&&r.t===fixed));const mean=a.length?a.reduce((s,r)=>s+r.volume,0)/a.length:null;return {value,n:a.length,mean,rate:mean===null?null:mean/MINUTES};});}
-const api={TEMPS,SUGARS,MINUTES,REPEATS,CAPACITY,sample,rate,volume,reading,nextRep,parse,checkReading,summary};
+const api={TEMPS,SUGARS,MINUTES,REPEATS,CAPACITY,sample,rate,volume,reading,nextRep,parse,checkReading,checkObservation,scaleGeometry,summary};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Ferment=api;
 })(this);

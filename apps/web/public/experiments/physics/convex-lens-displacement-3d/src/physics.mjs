@@ -59,10 +59,17 @@ export function linearFit(pts) {
   return { a, b };
 }
 
-// The two lens positions (distance from the object) that give a sharp image on a screen D away, or [] if D < 4f
+// Distinct sharp lens positions: none below 4f, one at 4f, two above 4f.
 export function conjugates(f, D) {
-  const disc = D * D - 4 * D * f; if (disc < 0) return [];
+  const disc = D * (D - 4 * f); if (disc < 0) return [];
+  if (disc === 0) return [D / 2];
   const r = Math.sqrt(disc); return [(D - r) / 2, (D + r) / 2];
+}
+// The existing 2 cm reading separation needs margin for focus error and 0.1 cm controls.
+export const MIN_PAIR_SEPARATION = 2.7;
+export function displacementReady(f, D) {
+  const c = conjugates(f, D);
+  return c.length === 2 && c[1] - c[0] >= MIN_PAIR_SEPARATION;
 }
 export const fDisplacement = (D, d) => (D * D - d * d) / (4 * D);
 

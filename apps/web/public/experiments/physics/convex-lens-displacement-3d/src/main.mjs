@@ -65,6 +65,7 @@ function nearestSharp() {
 function record() {
   const c = P.conjugates(state.lens.f, state.D);
   if (!c.length) { say('err', 'With the screen this close, there is no lens position that gives a sharp image: D must be more than 4f. Move the screen further from the object.'); return render(); }
+  if (!P.displacementReady(state.lens.f, state.D)) { say('warn', 'The two sharp positions coincide or are too close to measure separately. Move the screen further from the object (D must be sufficiently greater than 4f).'); return render(); }
   if (sharp() < P.SHARP_OK) {
     const n = nearestSharp();
     say('err', 'The image is not sharp at this lens position. Move the lens ' + (n > state.p ? 'towards the screen' : 'towards the object') + ' in small steps until the arrow’s edges look sharpest.');
@@ -96,8 +97,9 @@ Array.prototype.forEach.call(document.querySelectorAll('.views [data-view]'), (b
 
 function defaultStatus() {
   const c = P.conjugates(state.lens.f, state.D), s = sharp();
+  if (c.length && !P.displacementReady(state.lens.f, state.D)) return { kind: 'warn', text: 'The two sharp positions coincide or are too close to measure separately. Move the screen further from the object (D must be sufficiently greater than 4f).' };
   if (s >= P.SHARP_OK) return { kind: 'good', text: 'The image is sharp. Record this lens position.' };
-  if (!c.length && !state.rows.length && !state.pending) return { kind: '', text: 'Step 1: move the screen far from the object (D more than 4f; try about 80 cm), then slide the lens from near the object towards the screen until the image is sharp.' };
+  if (!c.length && !state.rows.length && !state.pending) return { kind: '', text: 'Step 1: move the screen far from the object (D more than 4f; try about 90 cm), then slide the lens from near the object towards the screen until the image is sharp.' };
   if (!c.length) return { kind: 'warn', text: 'No sharp image anywhere: the screen is too close (D must be more than 4f).' };
   if (s > 0.35) return { kind: 'warn', text: 'The image is nearly in focus. Make small adjustments with the 0.1 cm buttons.' };
   if (state.pending) return { kind: '', text: 'Lens position 1 is recorded. Slide the lens to find the second sharp position (keep the screen where it is).' };

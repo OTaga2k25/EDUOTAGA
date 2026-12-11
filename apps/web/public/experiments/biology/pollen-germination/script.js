@@ -20,20 +20,46 @@
   function tubeLen(g, t) { return Math.max(0, (t - g.ts) * g.rate); }            // in grain diameters
   function isGerminated(g, t) { return !g.burst && tubeLen(g, t) >= 1; }         // rule: tube at least as long as the grain's diameter
   function count(slide, t) { var n = 0; slide.grains.forEach(function (g) { if (isGerminated(g, t)) n++; }); return { total: slide.grains.length, germ: n }; }
-  var exp = { mulberry32: mulberry32, CONC: CONC, TIMES: TIMES, D: D, newSlide: newSlide, tubeLen: tubeLen, isGerminated: isGerminated, count: count };
+  // Each prepared slide is an independent trial; one observation per time point.
+  function hasObservation(rows, slideId, t) { return rows.some(function (r) { return r.slideId === slideId && r.t === t; }); }
+  function addObservation(rows, slide, t) {
+    if (TIMES.indexOf(t) < 0 || hasObservation(rows, slide.id, t)) return false;
+    var c = count(slide, t);
+    rows.push({ slideId: slide.id, conc: slide.conc, boric: slide.boric, t: t, total: c.total, germ: c.germ });
+    return true;
+  }
+  function slideReadings(rows, slideId) { return rows.filter(function (r) { return r.slideId === slideId; }).sort(function (a, b) { return a.t - b.t; }); }
+  // Pool grain counts across independent 30-minute trials of the same medium.
+  function at30(rows, boric) {
+    var totals = {}, m = {};
+    rows.forEach(function (r) {
+      if (r.t !== 30 || r.boric !== boric) return;
+      var a = totals[r.conc] || (totals[r.conc] = { germ: 0, total: 0 });
+      a.germ += r.germ; a.total += r.total;
+    });
+    Object.keys(totals).forEach(function (k) { var a = totals[k]; if (a.total) m[k] = a.germ / a.total * 100; });
+    return m;
+  }
+  function bestConcentrations(rows) {
+    var m = at30(rows, false), ks = Object.keys(m);
+    if (ks.length < 3) return [];
+    var best = Math.max.apply(null, ks.map(function (k) { return m[k]; }));
+    return ks.filter(function (k) { return Math.abs(m[k] - best) < 1e-9; }).map(Number);
+  }
+  var exp = { hasObservation: hasObservation, addObservation: addObservation, slideReadings: slideReadings, at30: at30, bestConcentrations: bestConcentrations, mulberry32: mulberry32, CONC: CONC, TIMES: TIMES, D: D, newSlide: newSlide, tubeLen: tubeLen, isGerminated: isGerminated, count: count };
   if (typeof module !== 'undefined' && module.exports) module.exports = exp; else root.Pol = exp;
 })(this);
 if (typeof document !== 'undefined') (function () {
   'use strict';
   var P = Pol, $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
-  var st = { conc: 10, boric: false, slide: null, t: 0, marks: {}, tries: 0, show: false, rows: [], msg: null, errs: 0, optOk: null };
+  var st = { conc: 10, boric: false, slide: null, nextSlideId: 1, t: 0, marks: {}, tries: 0, show: false, rows: [], msg: null, errs: 0, optOk: null };
   function say(k, t) { st.msg = { kind: k, text: t }; }
   function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
-  $('concChips').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; st.conc = +b.getAttribute('data-c'); if (st.slide) { st.slide = null; say('', 'Medium changed to ' + st.conc + '% sucrose. Prepare a new slide.'); } else st.msg = null; render(); });
+  $('concChips').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; var next = +b.getAttribute('data-c'); if (next === st.conc) return; st.conc = next; if (st.slide) { st.slide = null; say('', 'Medium changed to ' + st.conc + '% sucrose. Prepare a new slide.'); } else st.msg = null; render(); });
   $('boricBtn').addEventListener('click', function () { st.boric = !st.boric; if (st.slide) { st.slide = null; say('', 'Medium changed. Prepare a new slide.'); } else st.msg = null; render(); });
   $('prepBtn').addEventListener('click', function () {
-    st.slide = P.newSlide((Math.random() * 1e9) >>> 0, st.conc, st.boric); st.t = 0; st.marks = {}; st.tries = 0; st.show = false;
-    say('', 'A drop of ' + st.conc + '% sucrose' + (st.boric ? ' + boric acid' : '') + ' on a cavity slide, pollen dusted on from a fresh flower, coverslip placed. Wait, then look under the microscope.'); render();
+    st.slide = P.newSlide((Math.random() * 1e9) >>> 0, st.conc, st.boric); st.slide.id = st.nextSlideId++; st.t = 0; st.marks = {}; st.tries = 0; st.show = false;
+    say('', 'Slide ' + st.slide.id + ': a drop of ' + st.conc + '% sucrose' + (st.boric ? ' + boric acid' : '') + ' on a cavity slide, pollen dusted on from a fresh flower, coverslip placed. Wait, then look under the microscope.'); render();
   });
   $('waitBtn').addEventListener('click', function () {
     if (!st.slide) { say('err', 'Prepare a slide first.'); return render(); }
@@ -48,6 +74,7 @@ if (typeof document !== 'undefined') (function () {
   function tapAt(x, y) { var best = -1, bd = 22; st.slide.grains.forEach(function (g, i) { var d = Math.hypot(g.x - x, g.y - y); if (d < bd) { bd = d; best = i; } }); if (best < 0) return; if (st.marks[best]) delete st.marks[best]; else st.marks[best] = true; st.msg = null; render(); }
   $('recBtn').addEventListener('click', function () {
     if (!st.slide || !st.t) { say('err', 'Prepare a slide and wait at least 10 minutes first.'); return render(); }
+    if (P.hasObservation(st.rows, st.slide.id, st.t)) { say('warn', 'Slide ' + st.slide.id + ' at ' + st.t + ' min is already recorded. Wait for the next time point or prepare a new slide for a repeat trial.'); return render(); }
     var g = st.slide.grains, fp = [], burst = [], miss = [];
     g.forEach(function (gr, i) { var truth = P.isGerminated(gr, st.t); if (st.marks[i] && !truth) (gr.burst ? burst : fp).push(i); if (!st.marks[i] && truth) miss.push(i); });
     if (fp.length || burst.length || miss.length) {
@@ -57,8 +84,9 @@ if (typeof document !== 'undefined') (function () {
       if (miss.length) m.push(miss.length + ' germinated grain' + (miss.length > 1 ? 's are' : ' is') + ' not marked.');
       say('err', m.join(' ') + (st.show ? ' The germinated grains are now outlined in green.' : ' Look again.')); return render();
     }
-    var c = P.count(st.slide, st.t); st.rows.push({ conc: st.conc, boric: st.boric, t: st.t, total: c.total, germ: c.germ }); st.optOk = null;
-    say('good', 'Recorded: ' + c.germ + ' of ' + c.total + ' grains germinated at ' + st.t + ' min. ' + (st.t < 30 ? 'Wait and look again, or' : 'Now') + ' try another sucrose concentration.'); render();
+    var c = P.count(st.slide, st.t); P.addObservation(st.rows, st.slide, st.t); st.optOk = null;
+    $('pcIn').value = ''; $('pcFb').textContent = ''; $('optFb').textContent = '';
+    say('good', 'Recorded slide ' + st.slide.id + ': ' + c.germ + ' of ' + c.total + ' grains germinated at ' + st.t + ' min. ' + (st.t < 30 ? 'Wait and look again, or' : 'Now') + ' try another sucrose concentration.'); render();
   });
   $('pcBtn').addEventListener('click', function () {
     var r = st.rows[st.rows.length - 1], v = parseFloat($('pcIn').value), fb = $('pcFb'); if (!r) { fb.textContent = 'Record a field first.'; return; }
@@ -66,14 +94,13 @@ if (typeof document !== 'undefined') (function () {
     fb.textContent = isFinite(v) && Math.abs(v - pc) <= 0.15 ? 'Correct: ' + r.germ + ' ÷ ' + r.total + ' × 100 = ' + pc.toFixed(1) + '%.' : isFinite(v) && Math.abs(v - r.germ / (r.total - r.germ) * 100) <= 0.15 ? 'Divide by the TOTAL number of grains (' + r.total + '), not by the ungerminated ones.' : '% germination = germinated grains (' + r.germ + ') ÷ total grains in the field (' + r.total + ') × 100.';
   });
   $('optBtn').addEventListener('click', function () {
-    var fb = $('optFb'), v = $('optSel').value, best = bestConc(); if (!v) { fb.textContent = 'Choose a concentration.'; return; }
-    if (best == null) { fb.textContent = 'Record 30-minute fields for at least 3 concentrations (without boric acid) first.'; return; }
-    st.optOk = +v === best; fb.textContent = st.optOk ? 'Correct: in your results germination is highest at ' + best + '% sucrose. Too little sugar and the grains take in water and burst; too much and water is drawn out of them.' : 'Look at your graph: which concentration gives the highest % germination at 30 minutes?';
+    var fb = $('optFb'), v = $('optSel').value, best = P.bestConcentrations(st.rows); if (!v) { fb.textContent = 'Choose a concentration.'; return; }
+    if (!best.length) { fb.textContent = 'Record 30-minute fields for at least 3 concentrations (without boric acid) first.'; return; }
+    st.optOk = best.indexOf(+v) >= 0; fb.textContent = st.optOk ? 'Correct: the highest pooled germination in your 30-minute trials is at ' + best.join('% and ') + '% sucrose. Too little sugar and the grains take in water and burst; too much and water is drawn out of them.' : 'Look at your graph: which concentration gives the highest % germination at 30 minutes?';
     render();
   });
-  function at30(boric) { var m = {}; st.rows.forEach(function (r) { if (r.t === 30 && r.boric === boric) m[r.conc] = r.germ / r.total * 100; }); return m; }
-  function bestConc() { var m = at30(false), ks = Object.keys(m); if (ks.length < 3) return null; return +ks.reduce(function (a, b) { return m[a] >= m[b] ? a : b; }); }
-  $('newSet').addEventListener('click', function () { st.rows = []; st.slide = null; st.t = 0; st.errs = 0; st.optOk = null; $('pcFb').textContent = ''; $('optFb').textContent = ''; say('', 'Table cleared. Choose a medium and prepare a slide.'); render(); });
+  function at30(boric) { return P.at30(st.rows, boric); }
+  $('newSet').addEventListener('click', function () { st.rows = []; st.slide = null; st.nextSlideId = 1; st.t = 0; st.marks = {}; st.tries = 0; st.show = false; st.errs = 0; st.optOk = null; $('pcIn').value = ''; $('optSel').value = ''; $('pcFb').textContent = ''; $('optFb').textContent = ''; say('', 'Table cleared. Choose a medium and prepare a slide.'); render(); });
 
   function readingChecks() {
     var out = []; if (!st.rows.length) return out;
@@ -82,8 +109,9 @@ if (typeof document !== 'undefined') (function () {
     if (st.errs) out.push({ k: 'warn', t: st.errs + ' count' + (st.errs > 1 ? 's' : '') + ' needed correcting. Use one rule every time: a grain has germinated when its tube is at least as long as the grain is wide.' });
     if (st.rows.some(function (r) { return r.conc === 0; })) out.push({ k: 'tip', t: 'In plain water many grains burst: water enters them by osmosis. Sucrose keeps the medium close to the grain’s own concentration and also feeds the growing tube.' });
     if (st.rows.some(function (r) { return r.conc === 20; })) out.push({ k: 'tip', t: 'At 20% sucrose few grains germinate: the strong solution draws water out of the grain.' });
-    var b = at30(true); if (Object.keys(b).length && Object.keys(m).length) out.push({ k: 'tip', t: 'Boric acid improves germination and tube growth: boron helps the pollen tube wall to form.' });
-    var times = st.rows.filter(function (r) { return r.conc === st.conc && r.boric === st.boric; }); if (times.length >= 2) out.push({ k: 'ok', t: 'At ' + st.conc + '%: ' + times.map(function (r) { return r.t + ' min ' + (r.germ / r.total * 100).toFixed(0) + '%'; }).join(', ') + '. More grains germinate, and tubes grow longer, with time.' });
+    var b = at30(true); if (Object.keys(b).some(function (k) { return m[k] != null; })) out.push({ k: 'tip', t: 'Compare the pooled 30-minute results with and without boric acid at the same sucrose concentration. Boron helps pollen tube growth, but individual trials can vary.' });
+    var ids = []; st.rows.forEach(function (r) { if (ids.indexOf(r.slideId) < 0) ids.push(r.slideId); });
+    ids.forEach(function (id) { var times = P.slideReadings(st.rows, id); if (times.length >= 2) out.push({ k: 'ok', t: 'Slide ' + id + ' (' + times[0].conc + '%' + (times[0].boric ? ' + boric acid' : '') + '): ' + times.map(function (r) { return r.t + ' min ' + (r.germ / r.total * 100).toFixed(0) + '%'; }).join(', ') + '. Compare time points only within this slide.' }); });
     return out;
   }
   function draw() {
@@ -107,7 +135,7 @@ if (typeof document !== 'undefined') (function () {
     });
     g = outer;
     g.appendChild(el('circle', { cx: cx, cy: cy, r: R, fill: 'none', stroke: '#2b3e4a', 'stroke-width': 6 }));
-    var px = 430; g.appendChild(el('text', { x: px, y: 40, class: 'lbl' }, 'Medium'));
+    var px = 430; g.appendChild(el('text', { x: px, y: 40, class: 'lbl' }, s ? 'Medium · slide ' + s.id : 'Medium'));
     g.appendChild(el('text', { x: px, y: 64, class: 'big' }, st.conc + '% sucrose'));
     g.appendChild(el('text', { x: px, y: 86, class: 'lblm' }, st.boric ? '+ boric acid' : 'no boric acid'));
     g.appendChild(el('text', { x: px, y: 128, class: 'lbl' }, 'Time since sowing'));
@@ -128,7 +156,7 @@ if (typeof document !== 'undefined') (function () {
     var L = 46, B = H - 40, X = function (k) { return L + 20 + k * (W - L - 50) / 4; }, Y = function (v) { return B - v / 100 * (B - 14); };
     c.strokeStyle = '#8a9aa2'; c.beginPath(); c.moveTo(L, 10); c.lineTo(L, B); c.lineTo(W - 6, B); c.stroke(); c.fillStyle = '#304855'; c.font = '11px "Space Mono", monospace'; c.textAlign = 'right';
     for (var v = 0; v <= 100; v += 25) c.fillText(v + '%', L - 4, Y(v) + 4);
-    c.textAlign = 'center'; P.CONC.forEach(function (cc, k) { c.fillText(cc + '%', X(k), B + 16); }); c.fillText('sucrose concentration (30-minute counts)', (L + W) / 2, B + 32);
+    c.textAlign = 'center'; P.CONC.forEach(function (cc, k) { c.fillText(cc + '%', X(k), B + 16); }); c.fillText('sucrose concentration (pooled 30 min)', (L + W) / 2, B + 32);
     [[false, '#2c8f6a'], [true, '#c06a1f']].forEach(function (pair) { var m = at30(pair[0]), pts = P.CONC.map(function (cc, k) { return m[cc] != null ? [X(k), Y(m[cc])] : null; }).filter(Boolean); c.strokeStyle = c.fillStyle = pair[1]; c.lineWidth = 2; c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); pts.forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], 4, 0, 7); c.fill(); }); });
     c.fillStyle = '#2c8f6a'; c.textAlign = 'left'; c.fillText('● sucrose', L + 8, 20); c.fillStyle = '#c06a1f'; c.fillText('● + boric acid', L + 90, 20);
   }
@@ -136,9 +164,10 @@ if (typeof document !== 'undefined') (function () {
     Array.prototype.forEach.call(document.querySelectorAll('#concChips [data-c]'), function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-c') === st.conc)); });
     $('boricBtn').setAttribute('aria-pressed', String(st.boric)); $('boricBtn').textContent = st.boric ? 'Boric acid: added' : 'Boric acid: none';
     var body = $('obsBody'); body.innerHTML = ''; if (!st.rows.length) body.innerHTML = '<tr class="empty"><td colspan="6">No fields recorded yet</td></tr>';
-    st.rows.forEach(function (r, i) { var tr = document.createElement('tr'); [String(i + 1), r.conc + '%' + (r.boric ? ' + boric' : ''), r.t + ' min', String(r.total), String(r.germ), (r.germ / r.total * 100).toFixed(1)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
+    st.rows.forEach(function (r, i) { var tr = document.createElement('tr'); [String(r.slideId), r.conc + '%' + (r.boric ? ' + boric' : ''), r.t + ' min', String(r.total), String(r.germ), (r.germ / r.total * 100).toFixed(1)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
     var list = $('checks'), items = readingChecks(); list.innerHTML = '';
     items.forEach(function (c) { var li = document.createElement('li'); li.className = c.k; li.textContent = c.t; list.appendChild(li); }); $('checksH').hidden = !items.length;
+    $('recBtn').textContent = st.slide && P.hasObservation(st.rows, st.slide.id, st.t) ? 'Field already recorded' : 'Record this field';
     var stt = $('status'), m = st.msg || { kind: '', text: 'Choose a sucrose concentration, prepare a slide, and wait 10 minutes before looking.' }; stt.textContent = m.text; stt.className = 'status' + (m.kind ? ' ' + m.kind : '');
     draw(); drawGraph();
   }

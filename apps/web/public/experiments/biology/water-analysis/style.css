@@ -245,9 +245,9 @@ body.pinned{height:100%;overflow:hidden;}
 #testPanel{margin-top:10px;}
 #testPanel .btn{margin-top:4px;}
 #testChips .chip.done::after{content:' ✓';}
-#qBox{display:grid;gap:8px;}
-#qBox label{display:flex;flex-direction:column;gap:3px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;}
-#qBox select{font-family:'Space Mono',monospace;font-size:14px;padding:8px;border:1.5px solid #b9c6cc;border-radius:8px;background:#fff;min-width:0;}
+#qBox{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px;}
+#qBox label{display:flex;flex-direction:column;gap:3px;min-width:0;overflow-wrap:anywhere;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;}
+#qBox select{display:block;width:100%;max-width:100%;min-width:0;font-family:'Space Mono',monospace;font-size:14px;padding:8px;border:1.5px solid #b9c6cc;border-radius:8px;background:#fff;text-overflow:ellipsis;min-height:44px;}
 @media(max-width:640px){.readin.three{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 /* ---------- water extras ---------- */
@@ -262,3 +262,11 @@ body.pinned{height:100%;overflow:hidden;}
 #orgBtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;}
 #orgBtns .btn{margin-top:0;font-size:13px;padding:8px 4px;}
 @media(max-width:640px){#orgBtns{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Keep portrait controls readable; tables scroll inside their own card. */
+@media (max-width:999px) and (orientation:portrait){
+  .pin-area{display:flow-root;}
+  .pin-scope>.card{min-width:0;max-width:100%;}
+  .tablewrap{min-width:0;max-width:100%;}
+  #qBox select{font-size:16px;}
+}

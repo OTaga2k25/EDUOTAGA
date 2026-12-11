@@ -7414,7 +7414,7 @@
     "categoryId": "biology",
     "difficulty": "beginner",
     "summary": "Compare tap, pond and drain water: match pH paper, pour water over a black cross until it just disappears to measure clarity, and identify organisms in a drop under the microscope (Paramecium, Euglena, Spirogyra, Volvox, Daphnia, diatoms, bacteria).",
-    "theory": "The quality of water can be judged from simple tests.\n\n**pH:** clean water is close to neutral (pH about 7). Decomposing organic matter in polluted water produces acids, lowering the pH.\n\n**Clarity (transparency):** suspended particles make water **turbid**. Looking down a tube at a black cross on a white card, the depth at which the cross just disappears measures transparency: the smaller this depth, the more turbid the water. Turbidity cuts off light for aquatic plants.\n\n**Living organisms:** a healthy pond holds many kinds of organisms: producers such as **Spirogyra**, **Volvox**, **Euglena** and **diatoms**, and consumers such as **Paramecium** and **Daphnia**. Water polluted with sewage is rich in organic matter that **bacteria** decompose, using up dissolved oxygen (a high **biochemical oxygen demand, BOD**); only a few tolerant kinds survive. Treated tap water contains no visible organisms.",
+    "theory": "Simple tests can compare selected aspects of water quality but cannot establish drinking-water safety.\n\n**pH:** The simulated tap water is near neutral (pH about 7). Organic decomposition can lower pH, but pollution can also occur at neutral or alkaline pH.\n\n**Clarity (transparency):** suspended particles make water **turbid**. Looking down a tube at a black cross on a white card, the depth at which the cross just disappears measures transparency: the smaller this depth, the more turbid the water. Turbidity cuts off light for aquatic plants.\n\n**Living organisms:** a healthy pond holds many kinds of organisms: producers such as **Spirogyra**, **Volvox**, **Euglena** and **diatoms**, and consumers such as **Paramecium** and **Daphnia**. Water polluted with sewage is rich in organic matter that **bacteria** decompose, using up dissolved oxygen (a high **biochemical oxygen demand, BOD**); only a few tolerant kinds survive. In this simulation no organisms are seen in the tap-water drop. Real water may contain harmful microbes or chemicals even when it is clear and near neutral. Appropriate microbiological and chemical testing is needed to establish drinking-water safety.",
     "procedure": [
       {
         "order": 1,
@@ -7439,10 +7439,10 @@
       {
         "order": 5,
         "title": "Compare",
-        "description": "Tabulate the results and decide which sample is clean and which is polluted."
+        "description": "Tabulate results and compare signs of pollution in the simulated samples. Do not infer drinking-water safety from these three tests."
       }
     ],
-    "observation": "Tap water is near neutral, clear and without visible organisms. Pond water is slightly turbid and has many kinds of algae and small animals. Drain water is acidic, very turbid, and has few kinds, mainly bacteria and Paramecium.",
+    "observation": "Tap water is near neutral, clear and without visible organisms. Pond water is slightly turbid and has many kinds of algae and small animals. Drain water is acidic, very turbid, and has few kinds, mainly bacteria and Paramecium. These are simulated observations, not evidence that any real water sample is safe to drink.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],
@@ -7638,13 +7638,54 @@
         ],
         "correctOptionId": "c",
         "explanation": "Volvox is a green alga that photosynthesises."
+      },
+      {
+        "id": "q9",
+        "question": "Can pH, clarity and the absence of visible organisms alone prove that water is safe to drink?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if the water is clear"
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the pH is neutral"
+          },
+          {
+            "id": "c",
+            "text": "No, appropriate microbiological and chemical testing is also needed"
+          },
+          {
+            "id": "d",
+            "text": "Yes, if no organisms are visible"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Harmful microbes and dissolved chemicals may be present even when water looks clear, has near-neutral pH and shows no visible organisms."
       }
     ],
-    "tags": ["water analysis", "ph", "turbidity", "transparency", "plankton", "paramecium", "euglena", "spirogyra", "pollution", "bod", "ecology", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "water analysis",
+      "ph",
+      "turbidity",
+      "transparency",
+      "plankton",
+      "paramecium",
+      "euglena",
+      "spirogyra",
+      "pollution",
+      "bod",
+      "ecology",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-11T00:00:00.000Z"
   },
   {
     "id": "dna-isolation",

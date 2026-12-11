@@ -133,7 +133,7 @@ if (typeof document !== 'undefined') (function () {
     [['♂ gametes (pollen)', 24], ['♀ gametes (egg cells)', 222]].forEach(function (b, k) {
       var y0 = b[1]; g.appendChild(el('text', { x: 24, y: y0 + 4, class: 'lbl' }, b[0]));
       g.appendChild(el('path', { d: 'M24 ' + (y0 + 14) + ' h150 v140 q0 18 -18 18 h-114 q-18 0 -18 -18 z', fill: 'rgba(255,255,255,.08)', stroke: '#cfe0e8', 'stroke-width': 2 }));
-      for (var i = 0; i < 20; i++) { var gam = G[(i + Math.floor(i / 5)) % G.length]; bead(g, 42 + (i % 5) * 28 + (Math.floor(i / 5) % 2) * 8, y0 + 34 + Math.floor(i / 5) * 30, gam, 11); }
+      for (var i = 0; i < 20; i++) { var gam = G[i % G.length]; bead(g, 42 + (i % 5) * 28 + (Math.floor(i / 5) % 2) * 8, y0 + 34 + Math.floor(i / 5) * 30, gam, 11); }
     });
     var d = st.pending || st.last, mx = 290;
     g.appendChild(el('text', { x: mx, y: 28, 'text-anchor': 'middle', class: 'lbl' }, 'Fertilisation'));
@@ -159,12 +159,44 @@ if (typeof document !== 'undefined') (function () {
     }); });
     g.appendChild(el('text', { x: px + 30, y: 412, class: 'lblm' }, 'Zygotes: ' + st.draws.length));
   }
+  function renderLearning(t, expected, sum) {
+    var G = M.GAMETES[st.mode], grid = $('punnettGrid'), pairCounts = {}, expectedGenotypes = {};
+    st.draws.forEach(function (d) { var key = d.m + '|' + d.f; pairCounts[key] = (pairCounts[key] || 0) + 1; });
+    grid.innerHTML = ''; grid.style.gridTemplateColumns = 'repeat(' + (G.length + 1) + ', minmax(0,1fr))';
+    function cell(label, sub, header, latest) {
+      var e = document.createElement('div'); e.className = 'punnett-cell' + (header ? ' header' : '') + (latest ? ' latest' : '');
+      var b = document.createElement('b'); b.textContent = label; e.appendChild(b);
+      if (sub != null) { var sm = document.createElement('small'); sm.textContent = sub; e.appendChild(sm); } grid.appendChild(e);
+    }
+    cell('♀ / ♂', null, true); G.forEach(function (m) { cell(m, null, true); });
+    G.forEach(function (f) { cell(f, null, true); G.forEach(function (m) {
+      var gt = M.genotype(m, f); expectedGenotypes[gt] = (expectedGenotypes[gt] || 0) + 1;
+      cell(gt, String(pairCounts[m + '|' + f] || 0) + ' seen', false, st.last && !st.pending && st.last.m === m && st.last.f === f);
+    }); });
+    var gen = $('genotypeBody'); gen.innerHTML = '';
+    Object.keys(expectedGenotypes).forEach(function (g) {
+      var tr = document.createElement('tr'); [g, String(t.gt[g] || 0), expectedGenotypes[g] + '/' + (G.length * G.length)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); gen.appendChild(tr);
+    });
+    var bars = $('ratioBars'); bars.innerHTML = '';
+    M.PHENO[st.mode].forEach(function (p, i) {
+      var row = document.createElement('div'); row.className = 'ratio-row'; var label = document.createElement('b'); label.textContent = p; row.appendChild(label);
+      [[t.n ? t.ph[p] / t.n * 100 : null, 'observed'], [expected[i] / sum * 100, 'expected']].forEach(function (entry) {
+        var line = document.createElement('div'); line.className = 'ratio-line'; var track = document.createElement('div'); track.className = 'ratio-track';
+        var fill = document.createElement('span'); fill.className = 'ratio-fill ' + entry[1]; fill.style.width = (entry[0] == null ? 0 : entry[0]) + '%'; track.appendChild(fill); line.appendChild(track);
+        var value = document.createElement('span'); value.className = 'ratio-value'; value.textContent = entry[0] == null ? '—' : entry[0].toFixed(1) + '%'; value.setAttribute('aria-label', entry[1] + ' ' + value.textContent); line.appendChild(value); row.appendChild(line);
+      }); bars.appendChild(row);
+    });
+    $('drawProgress').textContent = t.n < MANUAL ? 'Manual identification: ' + t.n + ' of ' + MANUAL + ' completed. Bulk draws unlock after all eight.' : t.n + ' offspring recorded. Suggested sample: at least ' + (st.mode === 'mono' ? 50 : 100) + '.';
+    $('calcExample').textContent = st.mode === 'mono' ? 'Example: 36 round and 12 wrinkled gives 36 ÷ 12 = 3, or 3 : 1. Enter the ratio from your own observations, rounded to two decimal places.' : 'Example: for 80 offspring, expected round yellow = 9/16 × 80 = 45. Use your own total and round to one decimal place.';
+    $('labConclusion').textContent = !t.n ? 'Draw offspring to compare observed and expected proportions.' : 'Observed ' + M.PHENO[st.mode].map(function (p) { return p.toLowerCase() + ': ' + t.ph[p]; }).join(', ') + ' (n = ' + t.n + '). ' + M.describeAgreement(M.PHENO[st.mode].map(function (p) { return t.ph[p]; }), expected) + (t.n < (st.mode === 'mono' ? 50 : 100) ? ' Collect more observations before drawing a conclusion.' : '');
+  }
   function render() {
     Array.prototype.forEach.call(document.querySelectorAll('#modeChips [data-m]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === st.mode)); });
     $('given').innerHTML = st.mode === 'mono' ? 'Cross: Rr (round) × Rr (round), pea seed shape.<br>Each bag holds equal numbers of R and r beads: the gametes of a heterozygous parent.' : 'Cross: RrYy × RrYy (round yellow × round yellow).<br>Each bag holds equal numbers of RY, Ry, rY and ry beads: the four kinds of gametes.';
     $('phenoBtns').innerHTML = M.PHENO[st.mode].map(function (p) { return '<button type="button" class="btn" data-p="' + p + '"' + (st.pending ? '' : ' disabled') + '>' + p + '</button>'; }).join('');
     $('draw10').disabled = $('draw50').disabled = st.draws.length < MANUAL || !!st.pending;
     var t = M.tally(st.mode, st.draws), exp = M.EXPECT[st.mode], sum = exp.reduce(function (a, b) { return a + b; });
+    renderLearning(t, exp, sum);
     var body = $('obsBody'); body.innerHTML = '';
     M.PHENO[st.mode].forEach(function (p, i) { var tr = document.createElement('tr'); [p, String(t.ph[p]), exp[i] + '/' + sum, (exp[i] / sum * t.n).toFixed(1)].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); body.appendChild(tr); });
     var list = $('checks'), items = readingChecks(); list.innerHTML = '';

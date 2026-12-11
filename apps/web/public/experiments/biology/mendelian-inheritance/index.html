@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="pinned" style="height:100%"><div class="scroller" id="scroller">
 
@@ -21,18 +21,36 @@
 
 <main class="wrap">
 
-  <div class="pin-scope"><div class="pin-area">
-  <section class="bench" aria-label="Gamete bags, zygote and Punnett square">
+  <section class="card lab-guide">
+    <div class="lab-kicker">Virtual practical · Simulated observations</div>
+    <h2 class="disp">Aim &amp; procedure</h2>
+    <p>Study the law of segregation and independent assortment by simulating monohybrid and dihybrid crosses in pea plants.</p>
+    <details><summary>Materials and laboratory method</summary>
+      <p><b>Materials:</b> two bags, equally sized labelled beads representing gametes, and an observation sheet.</p>
+      <ol><li>Select a cross. Each bag represents one heterozygous parent, with equal numbers of each gamete type.</li><li>Draw one bead from each bag without looking. Combine the alleles to obtain a genotype and identify its phenotype.</li><li>Record the offspring and return both beads to their respective bags. Mix again before every draw.</li><li>Repeat, then compare the observed phenotype counts with expected ratios. Aim for at least 50 monohybrid or 100 dihybrid offspring.</li></ol>
+      <p>In this simulation, identify the first eight offspring manually, then use the bulk-draw controls. Changing the cross starts a new trial and clears the previous observations.</p>
+    </details>
+    <details><summary>Genetics terms and model limitations</summary>
+      <p><b>Genotype:</b> allele combination, such as Rr. <b>Phenotype:</b> observable trait, such as round seeds. <b>Gamete:</b> reproductive cell containing one allele for each gene. Uppercase R and Y represent dominant alleles; lowercase r and y represent recessive alleles.</p>
+      <p>The model assumes equal gamete probabilities, random fertilisation, complete dominance, independent assortment for the two genes, and equal offspring survival. It does not model linkage, mutation, environmental effects or actual plant growth. The counts are simulated, not measured pea-plant data. Expected ratios describe probabilities, not guaranteed counts.</p>
+    </details>
+  </section>
+  <div class="genetics-workbench">
+  <section class="bench genetics-bench" aria-label="Gamete bags, zygote and Punnett square">
+    <h2 class="disp genetics-heading">2. Fertilisation &amp; Punnett square</h2>
     <svg id="apparatus" viewBox="0 0 640 420" role="img" aria-label="Two bags of gamete beads, the zygote formed, and a Punnett square with counts"><g id="app"></g></svg>
+    <p class="bench-hint">The numbers in the square are observed draws, not theoretical probabilities.</p>
   </section>
 
-  <section class="panel">
+  <section class="panel genetics-controls">
+    <h2 class="disp genetics-heading">1. Select cross &amp; draw</h2>
     <div class="status" id="status" role="status" aria-live="polite"></div>
     <div class="chips" id="modeChips" role="group" aria-label="Cross">
-      <button type="button" class="chip" data-m="mono">Monohybrid cross (seed shape)</button>
-      <button type="button" class="chip" data-m="di">Dihybrid cross (shape and colour)</button>
+      <button type="button" class="chip" data-m="mono">Monohybrid<br><small>Seed shape</small></button>
+      <button type="button" class="chip" data-m="di">Dihybrid<br><small>Shape &amp; colour</small></button>
     </div>
     <div class="given mono" id="given"></div>
+    <p class="lab-note" id="drawProgress" role="status" aria-live="polite"></p>
     <div class="actrow"><button type="button" class="btn primary" id="drawBtn">Draw one bead from each bag</button></div>
     <div class="ctl-h" style="margin-top:12px">What seed does the zygote give?</div>
     <div id="phenoBtns"></div>
@@ -40,6 +58,13 @@
       <button type="button" class="btn sm" id="draw10">Draw 10 more pairs</button>
       <button type="button" class="btn sm" id="draw50">Draw 50 more pairs</button>
     </div>
+  </section>
+  </div>
+
+  <section class="card">
+    <h2 class="disp">Punnett square — readable view</h2>
+    <p class="lab-note">Rows represent egg-cell gametes and columns represent pollen gametes. Each cell shows its theoretical genotype and the number of times that pairing was observed.</p>
+    <div id="punnettGrid" class="punnett-grid" aria-label="Punnett square"></div>
   </section>
 
   <section class="card formula">
@@ -56,10 +81,16 @@
   <section class="card">
     <h2 class="disp">Observations</h2>
     <div class="tablewrap"><table><thead><tr><th>Phenotype</th><th>Observed</th><th>Expected fraction</th><th>Expected number</th></tr></thead><tbody id="obsBody"></tbody></table></div>
+    <h3 class="disp lab-subhead">Observed vs expected percentages</h3>
+    <div class="genetics-key"><span><i class="observed-key"></i>Observed</span><span><i class="expected-key"></i>Expected</span></div>
+    <div id="ratioBars" class="ratio-bars" aria-label="Observed and expected phenotype proportions"></div>
+    <h3 class="disp lab-subhead">Genotype counts</h3>
+    <div class="tablewrap"><table><thead><tr><th>Genotype</th><th>Observed</th><th>Expected fraction</th></tr></thead><tbody id="genotypeBody"></tbody></table></div>
     <h3 class="checks-h" id="checksH" hidden>Check your results</h3>
     <ul class="checks" id="checks"></ul>
     <div class="ctl" style="margin-top:12px">
       <div class="ctl-h">Your calculation</div>
+      <p class="lab-note" id="calcExample"></p>
       <div id="calcBox"></div>
       <button type="button" class="btn" id="checkCalc">Check my calculation</button>
       <div class="mini" id="calcFb" role="status" aria-live="polite"></div>
@@ -68,8 +99,11 @@
       <button type="button" class="btn sm" id="newSet">Start again</button>
     </div>
   </section>
-  </div>
-
+  <section class="card lab-conclusion">
+    <h2 class="disp">Result &amp; conclusion</h2>
+    <p id="labConclusion" class="lab-result" role="status" aria-live="polite">Draw offspring to compare observed and expected proportions.</p>
+    <p class="lab-note">The six-percentage-point comparison threshold is a descriptive learning aid, not a statistical significance test. Larger samples generally approach the expected probabilities, but exact agreement is not required.</p>
+  </section>
   <section class="card">
     <h2 class="disp">Precautions</h2>
     <ul class="plain">
@@ -85,7 +119,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span></footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </div>
 </body>
 </html>

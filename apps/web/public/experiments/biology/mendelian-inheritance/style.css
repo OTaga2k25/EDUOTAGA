@@ -250,3 +250,46 @@ body.pinned{height:100%;overflow:hidden;}
 #phenoBtns .btn{margin-top:0;}
 #calcBox label{display:flex;flex-direction:column;gap:3px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;margin-bottom:8px;}
 #calcBox input{font-family:'Space Mono',monospace;font-size:16px;padding:7px 9px;border:1.5px solid #b9c6cc;border-radius:8px;width:100%;}
+
+/* Educational genetics workbench, in normal flow to avoid sticky overlap. */
+.lab-guide{margin-top:12px;}
+.lab-guide p,.lab-conclusion p{margin:6px 0;font-size:14px;line-height:1.5;}
+.lab-kicker{font:700 11px/1.4 'Space Grotesk',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#11674f;margin-bottom:6px;}
+.lab-guide details{border-top:1px solid #e3ddcc;margin-top:10px;padding-top:8px;}
+.lab-guide summary{cursor:pointer;font:700 14px/1.5 'Space Grotesk',system-ui,sans-serif;padding:5px 0;}
+.lab-guide ol{font-size:14px;padding-left:20px;margin:6px 0;}
+.lab-note{color:var(--muted);font:13px/1.45 'Space Grotesk',system-ui,sans-serif;overflow-wrap:anywhere;margin:8px 0;}
+.lab-result{background:#eaf6ee;padding:10px;border-radius:8px;color:#173b26;overflow-wrap:anywhere;}
+.lab-subhead{font-size:16px;margin:16px 0 8px;}
+.genetics-workbench{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 18px;align-items:start;}
+.genetics-workbench>*{min-width:0;max-width:100%;margin:0;}
+.genetics-controls{grid-row:1;padding:14px;}
+.genetics-bench{position:static;box-shadow:none;padding:12px;}
+.genetics-heading{font-size:16px;line-height:1.3;margin:0 0 10px;}
+.genetics-bench .genetics-heading{color:#edf5f7;}
+.genetics-bench #apparatus{width:100%;height:auto;max-height:55vh;}
+#modeChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+#modeChips .chip{border-radius:10px;font:700 14px/1.4 'Space Grotesk',system-ui,sans-serif;padding:8px 4px;min-width:0;min-height:44px;}
+#modeChips small{font-weight:400;font-size:11px;}
+.genetics-controls .actrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);}
+.genetics-controls .btn{width:100%;min-width:0;min-height:44px;padding:8px 5px;font-size:13px;white-space:normal;}
+#calcBox label{min-width:0;overflow-wrap:anywhere;}
+#calcBox input{max-width:100%;min-height:44px;}
+.tablewrap{min-width:0;max-width:100%;}
+.punnett-grid{display:grid;gap:3px;min-width:0;font:12px/1.35 'Space Grotesk',system-ui,sans-serif;}
+.punnett-cell{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px solid #d3d8d8;border-radius:6px;padding:6px 1px;background:#fbf0c4;overflow-wrap:anywhere;}
+.punnett-cell.header{background:#e5edf1;font-weight:700;}
+.punnett-cell small{color:#5c6b73;font-size:11px;}
+.punnett-cell.latest{outline:2px solid #b64a16;outline-offset:-2px;}
+.genetics-key{display:flex;gap:14px;flex-wrap:wrap;font:12px 'Space Grotesk',system-ui,sans-serif;}
+.genetics-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;}
+.observed-key,.ratio-fill.observed{background:#187e72;}
+.expected-key,.ratio-fill.expected{background:#9a6b24;}
+.ratio-bars{display:grid;gap:10px;margin-top:10px;}
+.ratio-row{min-width:0;font:13px/1.4 'Space Grotesk',system-ui,sans-serif;}
+.ratio-line{display:grid;grid-template-columns:minmax(0,1fr) 50px;align-items:center;gap:5px;margin-top:3px;}
+.ratio-track{height:9px;background:#ece9df;border-radius:4px;overflow:hidden;}
+.ratio-fill{display:block;height:100%;border-radius:4px;}
+.ratio-value{text-align:right;font-variant-numeric:tabular-nums;}
+@media(max-width:640px){.wrap{padding-left:12px;padding-right:12px;}.card{padding:14px;}.genetics-bench #apparatus{max-height:none;}.genetics-controls .status{font-size:13px;}}
+@media(min-width:1000px),(orientation:landscape) and (min-width:600px){body.pinned .wrap{max-width:1480px;}.genetics-workbench{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);}.genetics-controls{grid-row:auto;}.genetics-bench{grid-row:1;grid-column:1;}}

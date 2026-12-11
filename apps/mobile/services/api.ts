@@ -15,7 +15,7 @@ import type {
  * of its own, it consumes the same Next.js Route Handlers as the browser.
  * Set EXPO_PUBLIC_API_URL in `.env` (see apps/mobile/.env.example).
  */
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
+export const API_BASE_URL = (process.env.EXPO_PUBLIC_API_URL?.trim() || 'https://edu.otaga.in').replace(/\/+$/, '');
 
 const client = createApiClient(API_BASE_URL);
 
@@ -30,7 +30,7 @@ export const api = {
   getExperiments: (filters: { subjectId?: string; categoryId?: string; difficulty?: ExperimentDifficulty } = {}) =>
     unwrap<ExperimentSummary[]>(client.get(API_ROUTES.experiments, { params: filters })),
 
-  getExperiment: (slug: string) => unwrap<ExperimentDetail>(client.get(API_ROUTES.experiment(slug))),
+  getExperiment: (slug: string, signal?: AbortSignal) => unwrap<ExperimentDetail>(client.get(API_ROUTES.experiment(slug), { signal })),
 
   search: (query: string) => unwrap<SearchResultItem[]>(client.get(API_ROUTES.search(query))),
 

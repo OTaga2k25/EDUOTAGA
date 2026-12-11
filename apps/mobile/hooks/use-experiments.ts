@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ExperimentDifficulty } from '@eduotaga/types';
 import { api } from '@/services/api';
+import { isNotFound } from '@/services/experiment-loading';
 
 export interface UseExperimentsFilters {
   subjectId?: string;
@@ -18,7 +19,8 @@ export function useExperiments(filters: UseExperimentsFilters = {}) {
 export function useExperiment(slug: string) {
   return useQuery({
     queryKey: ['experiment', slug],
-    queryFn: () => api.getExperiment(slug),
+    queryFn: ({ signal }) => api.getExperiment(slug, signal),
     enabled: Boolean(slug),
+    retry: (failureCount, error) => failureCount < 1 && !isNotFound(error),
   });
 }

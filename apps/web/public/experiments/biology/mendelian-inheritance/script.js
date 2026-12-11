@@ -21,7 +21,42 @@
     draws.forEach(function (d) { var g = genotype(d.m, d.f); gt[g] = (gt[g] || 0) + 1; ph[phenotype(g)]++; });
     return { ph: ph, gt: gt, n: draws.length };
   }
-  var exp = { GAMETES: GAMETES, PHENO: PHENO, EXPECT: EXPECT, genotype: genotype, phenotype: phenotype, draw: draw, tally: tally };
+  // Largest absolute difference between observed and expected proportions.
+  // Six percentage points is a descriptive classroom threshold, not a significance test.
+  var CLOSE = 0.06;
+  function maxDeviation(counts, expected) {
+    var n = counts.reduce(function (a, b) { return a + b; }, 0), sum = expected.reduce(function (a, b) { return a + b; }, 0);
+    if (!n) return null;
+    return Math.max.apply(null, counts.map(function (c, i) { return Math.abs(c / n - expected[i] / sum); }));
+  }
+  function describeAgreement(counts, expected) {
+    var d = maxDeviation(counts, expected);
+    if (d == null) return 'No observations yet.';
+    return 'Observed proportions ' + (d < CLOSE ? 'are close to' : 'differ from') + ' the expected ' + expected.join(' : ') + ' ratio (largest difference: ' + (d * 100).toFixed(1) + ' percentage points). Random variation is normal; larger samples generally approach the expected proportions.';
+  }
+  function parseAnswer(value) {
+    var s = String(value).trim();
+    if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return NaN;
+    return Number(s);
+  }
+  function checkCalculation(mode, t, raw) {
+    if (t.n < 16) return { ok: false, text: 'Draw more pairs first (at least 50 is good).' };
+    var v = parseAnswer(raw);
+    if (mode === 'mono') {
+      var R = t.ph.Round, W = t.ph.Wrinkled;
+      if (!W) return { ok: false, text: 'No wrinkled seeds yet: the observed ratio cannot be written as x : 1. Draw more.' };
+      var r = R / W;
+      if (!Number.isFinite(v)) return { ok: false, text: 'Enter a non-negative decimal number for x.' };
+      if (Math.abs(v - r) <= 0.02) return { ok: true, text: 'Correct calculation: ' + R + ' : ' + W + ' = ' + r.toFixed(2) + ' : 1. ' + describeAgreement([R, W], EXPECT.mono) };
+      if (R && Math.abs(v - W / R) <= 0.02) return { ok: false, text: 'Divide the round count by the wrinkled count (dominant : recessive), not the other way round.' };
+      return { ok: false, text: 'Ratio = number of round seeds (' + R + ') ÷ number of wrinkled seeds (' + W + '), written as x : 1.' };
+    }
+    var e = 9 / 16 * t.n;
+    if (!Number.isFinite(v)) return { ok: false, text: 'Enter a non-negative decimal number for the expected count.' };
+    if (Math.abs(v - e) <= 0.06) return { ok: true, text: 'Correct: expected round yellow = 9/16 × ' + t.n + ' = ' + e.toFixed(1) + '. You observed ' + t.ph['Round yellow'] + '.' };
+    return { ok: false, text: 'Of every 16 zygotes, 9 are expected to be round yellow. Expected number = 9 ÷ 16 × total (' + t.n + ').' };
+  }
+  var exp = { maxDeviation: maxDeviation, describeAgreement: describeAgreement, checkCalculation: checkCalculation, GAMETES: GAMETES, PHENO: PHENO, EXPECT: EXPECT, genotype: genotype, phenotype: phenotype, draw: draw, tally: tally };
   if (typeof module !== 'undefined' && module.exports) module.exports = exp; else root.Mend = exp;
 })(this);
 if (typeof document !== 'undefined') (function () {
@@ -29,21 +64,27 @@ if (typeof document !== 'undefined') (function () {
   var M = Mend, $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg', MANUAL = 8;
   var st = { mode: 'mono', draws: [], pending: null, tries: 0, idErr: 0, msg: null, calcOk: false, last: null };
   function fresh(mode) { st.mode = mode || st.mode; $('calcBox').innerHTML = st.mode === 'mono' ? '<label>Observed ratio round : wrinkled = x : 1. Enter x<input id="cR" inputmode="decimal"></label>' : '<label>Expected number of round yellow seeds<input id="cE" inputmode="decimal"></label>'; st.draws = []; st.pending = null; st.tries = 0; st.idErr = 0; st.calcOk = false; st.last = null; $('calcFb').textContent = ''; Array.prototype.forEach.call(document.querySelectorAll('#calcBox input'), function (i) { i.value = ''; }); }
+  function invalidateCalculation(clearInput) {
+    st.calcOk = false;
+    $('calcFb').textContent = '';
+    if (clearInput) { var input = $(st.mode === 'mono' ? 'cR' : 'cE'); if (input) input.value = ''; }
+  }
+  $('calcBox').addEventListener('input', function () { invalidateCalculation(false); });
   function say(k, t) { st.msg = { kind: k, text: t }; }
   var rnd = Math.random;
-  $('modeChips').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b) return; fresh(b.getAttribute('data-m')); st.msg = null; render(); });
+  $('modeChips').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (!b || b.getAttribute('data-m') === st.mode) return; fresh(b.getAttribute('data-m')); st.msg = null; render(); });
   $('drawBtn').addEventListener('click', function () {
     if (st.pending) { say('err', 'First decide the seed type for the pair you just drew.'); return render(); }
     var d = M.draw(st.mode, rnd); st.last = d;
     if (st.draws.length < MANUAL) { st.pending = d; st.tries = 0; say('', 'You drew ' + d.m + ' (male gamete) and ' + d.f + ' (female gamete): genotype ' + M.genotype(d.m, d.f) + '. What kind of seed does this zygote give?'); }
-    else { st.draws.push(d); say('', 'Drew ' + d.m + ' × ' + d.f + ' → ' + M.genotype(d.m, d.f) + ' (' + M.phenotype(M.genotype(d.m, d.f)).toLowerCase() + '). Beads returned to the bags.'); }
+    else { st.draws.push(d); invalidateCalculation(true); say('', 'Drew ' + d.m + ' × ' + d.f + ' → ' + M.genotype(d.m, d.f) + ' (' + M.phenotype(M.genotype(d.m, d.f)).toLowerCase() + '). Beads returned to the bags.'); }
     render();
   });
   function bulk(n) {
     if (st.draws.length < MANUAL) { say('err', 'Draw and identify the first ' + MANUAL + ' pairs one at a time, so that you see how the genotype decides the seed.'); return render(); }
     if (st.pending) { say('err', 'First decide the seed type for the pair you just drew.'); return render(); }
     for (var i = 0; i < n; i++) { st.last = M.draw(st.mode, rnd); st.draws.push(st.last); }
-    st.calcOk = false; say('', n + ' more pairs drawn (each bead returned after drawing). Total: ' + st.draws.length + '.'); render();
+    invalidateCalculation(true); say('', n + ' more pairs drawn (each bead returned after drawing). Total: ' + st.draws.length + '.'); render();
   }
   $('draw10').addEventListener('click', function () { bulk(10); });
   $('draw50').addEventListener('click', function () { bulk(50); });
@@ -52,28 +93,16 @@ if (typeof document !== 'undefined') (function () {
     if (p === right || st.tries >= 1) {
       if (p !== right) { st.idErr++; say('warn', g + ' gives ' + right.toLowerCase() + ' seeds. ' + rule(g)); }
       else say('good', 'Right: ' + g + ' → ' + right.toLowerCase() + '. ' + (st.draws.length + 1 < MANUAL ? 'Return both beads to their bags and draw again.' : 'Now you can draw many pairs at once.'));
-      st.draws.push(st.pending); st.pending = null; st.calcOk = false;
+      st.draws.push(st.pending); st.pending = null; invalidateCalculation(true);
     } else { st.tries++; st.idErr++; say('err', 'Not quite. ' + rule(g) + ' Try again.'); }
     render();
   });
   function rule(g) { return 'R (round) is dominant over r (wrinkled)' + (g.length > 2 ? ', and Y (yellow) over y (green)' : '') + ': one dominant allele is enough to show the dominant character.'; }
   $('newSet').addEventListener('click', function () { fresh(); say('', 'Start again: empty table, beads back in the bags.'); render(); });
-  var near = function (a, b, tol) { return isFinite(a) && Math.abs(a - b) <= tol; };
   $('checkCalc').addEventListener('click', function () {
-    var t = M.tally(st.mode, st.draws), fb = $('calcFb');
-    if (t.n < 16) { fb.textContent = 'Draw more pairs first (at least 50 is good).'; return; }
-    if (st.mode === 'mono') {
-      var R = t.ph.Round, W = t.ph.Wrinkled, v = parseFloat($('cR').value);
-      if (!W) { fb.textContent = 'No wrinkled seeds yet: draw more.'; return; }
-      var r = R / W;
-      if (near(v, r, 0.02)) { st.calcOk = true; fb.textContent = 'Correct: ' + R + ' : ' + W + ' = ' + r.toFixed(2) + ' : 1, close to the expected 3 : 1.'; }
-      else if (near(v, W / R, 0.02)) fb.textContent = 'Divide the round count by the wrinkled count (dominant : recessive), not the other way round.';
-      else fb.textContent = 'Ratio = number of round seeds (' + R + ') ÷ number of wrinkled seeds (' + W + '), written as x : 1.';
-    } else {
-      var v2 = parseFloat($('cE').value), e = 9 / 16 * t.n;
-      if (near(v2, e, 0.06)) { st.calcOk = true; fb.textContent = 'Correct: expected round yellow = 9/16 × ' + t.n + ' = ' + e.toFixed(1) + '. You observed ' + t.ph['Round yellow'] + '.'; }
-      else fb.textContent = 'Of every 16 zygotes, 9 are expected to be round yellow. Expected number = 9 ÷ 16 × total (' + t.n + ').';
-    }
+    var t = M.tally(st.mode, st.draws), result = M.checkCalculation(st.mode, t, $(st.mode === 'mono' ? 'cR' : 'cE').value);
+    st.calcOk = result.ok;
+    $('calcFb').textContent = result.text;
     render();
   });
 
@@ -81,11 +110,10 @@ if (typeof document !== 'undefined') (function () {
     var out = [], t = M.tally(st.mode, st.draws); if (!t.n) return out;
     out.push(t.n >= (st.mode === 'mono' ? 50 : 100) ? { k: 'ok', t: t.n + ' zygotes recorded.' } : { k: 'warn', t: 'Only ' + t.n + ' zygotes. Chance plays a big part in small samples: draw at least ' + (st.mode === 'mono' ? 50 : 100) + ' to see the ratio clearly.' });
     if (st.idErr) out.push({ k: 'warn', t: st.idErr + ' seed type' + (st.idErr > 1 ? 's' : '') + ' needed a second try. Remember: a heterozygote (Rr) looks like the dominant homozygote (RR).' });
-    var exp = M.EXPECT[st.mode], sum = exp.reduce(function (a, b) { return a + b; }), dev = 0;
-    M.PHENO[st.mode].forEach(function (p, i) { dev = Math.max(dev, Math.abs(t.ph[p] - exp[i] / sum * t.n) / (t.n || 1)); });
-    if (t.n >= 30) out.push(dev < 0.06 ? { k: 'ok', t: 'Your observed numbers are close to the expected ' + exp.join(' : ') + ' ratio.' } : { k: 'tip', t: 'Your numbers differ from ' + exp.join(' : ') + ' by chance. The more zygotes you count, the closer the ratio comes to the expected one.' });
-    if (st.mode === 'mono' && t.n >= 30) { var g = t.gt; out.push({ k: 'tip', t: 'Genotypes: RR ' + (g.RR || 0) + ', Rr ' + (g.Rr || 0) + ', rr ' + (g.rr || 0) + ', close to 1 : 2 : 1. The phenotype ratio is 3 : 1 because RR and Rr both give round seeds.' }); }
-    if (st.mode === 'di' && t.n >= 30) out.push({ k: 'tip', t: 'Shape alone: round ' + (t.ph['Round yellow'] + t.ph['Round green']) + ' : wrinkled ' + (t.ph['Wrinkled yellow'] + t.ph['Wrinkled green']) + ', again about 3 : 1. The two characters are inherited independently (law of independent assortment).' });
+    var exp = M.EXPECT[st.mode], counts = M.PHENO[st.mode].map(function (p) { return t.ph[p]; }), dev = M.maxDeviation(counts, exp);
+    if (t.n >= 30) out.push({ k: dev < 0.06 ? 'ok' : 'tip', t: M.describeAgreement(counts, exp) });
+    if (st.mode === 'mono' && t.n >= 30) { var g = t.gt, gen = [g.RR || 0, g.Rr || 0, g.rr || 0]; out.push({ k: 'tip', t: 'Genotypes RR : Rr : rr observed = ' + gen.join(' : ') + '. ' + M.describeAgreement(gen, [1, 2, 1]) + ' RR and Rr both give round seeds.' }); }
+    if (st.mode === 'di' && t.n >= 30) { var shape = [t.ph['Round yellow'] + t.ph['Round green'], t.ph['Wrinkled yellow'] + t.ph['Wrinkled green']]; out.push({ k: 'tip', t: 'Shape alone, round : wrinkled observed = ' + shape.join(' : ') + '. ' + M.describeAgreement(shape, [3, 1]) + ' The model assumes independent assortment.' }); }
     return out;
   }
 

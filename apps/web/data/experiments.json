@@ -9388,5 +9388,258 @@
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "stomatal-distribution",
+    "slug": "stomatal-distribution",
+    "title": "Distribution of Stomata on Upper and Lower Leaf Surfaces",
+    "subjectId": "plant-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Prepare upper and lower epidermal peels of illustrative dicot and grass leaves. Focus the microscope, identify guard cells, count stomata and compare density.",
+    "theory": "Stomata are epidermal pores surrounded by guard cells that regulate exchange of gases and water vapour. Many terrestrial dicots have more stomata below; grasses commonly have stomata on both surfaces. Kidney-shaped guard cells are common in dicots, while grasses typically have dumbbell-shaped guard cells. Distribution varies with species and conditions. Compare equal-area fields and calculate density as mean count divided by field area. Generated fields and the fixed 0.50 mm field diameter are illustrative, not measured species data.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose leaf and surface",
+        "description": "Select dicot or grass and upper or lower epidermis."
+      },
+      {
+        "order": 2,
+        "title": "Prepare mount",
+        "description": "Remove a thin peel, mount in water and lower coverslip."
+      },
+      {
+        "order": 3,
+        "title": "Focus microscope",
+        "description": "Place slide on stage and focus."
+      },
+      {
+        "order": 4,
+        "title": "Count and identify",
+        "description": "Count each guard-cell pair as one stoma and identify its shape."
+      },
+      {
+        "order": 5,
+        "title": "Repeat",
+        "description": "Record three separate equal-area fields per surface and leaf type."
+      },
+      {
+        "order": 6,
+        "title": "Compare density",
+        "description": "Divide mean count by field area to compare surfaces."
+      }
+    ],
+    "observation": "Compare counts and guard-cell shapes. The modeled dicot has higher lower-surface density; grass has stomata on both surfaces. Actual distributions vary.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is a stoma?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A leaf vein"
+          },
+          {
+            "id": "b",
+            "text": "A pore surrounded by two guard cells"
+          },
+          {
+            "id": "c",
+            "text": "A chloroplast"
+          },
+          {
+            "id": "d",
+            "text": "A root hair"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A stoma is a pore with its associated pair of guard cells."
+      },
+      {
+        "id": "q2",
+        "question": "What do guard cells regulate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gas exchange and water loss"
+          },
+          {
+            "id": "b",
+            "text": "Root elongation only"
+          },
+          {
+            "id": "c",
+            "text": "Seed coat formation"
+          },
+          {
+            "id": "d",
+            "text": "Mineral colour"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Guard cells regulate aperture, affecting gas exchange and transpiration."
+      },
+      {
+        "id": "q3",
+        "question": "Typical guard-cell shape in many dicots?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Dumbbell"
+          },
+          {
+            "id": "b",
+            "text": "Triangular"
+          },
+          {
+            "id": "c",
+            "text": "Kidney-shaped"
+          },
+          {
+            "id": "d",
+            "text": "Spiral"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Many dicot stomata have kidney-shaped guard cells."
+      },
+      {
+        "id": "q4",
+        "question": "Typical grass guard-cell shape?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Square"
+          },
+          {
+            "id": "b",
+            "text": "Star-shaped"
+          },
+          {
+            "id": "c",
+            "text": "Kidney-shaped only"
+          },
+          {
+            "id": "d",
+            "text": "Dumbbell-shaped"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Grass guard cells typically have a dumbbell shape."
+      },
+      {
+        "id": "q5",
+        "question": "Why keep field area constant?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To compare counts fairly"
+          },
+          {
+            "id": "b",
+            "text": "To increase leaf age"
+          },
+          {
+            "id": "c",
+            "text": "To stop photosynthesis"
+          },
+          {
+            "id": "d",
+            "text": "To change guard-cell shape"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Equal areas allow direct comparison of counts."
+      },
+      {
+        "id": "q6",
+        "question": "20 stomata in 0.2 mm² gives what density?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4/mm²"
+          },
+          {
+            "id": "b",
+            "text": "100/mm²"
+          },
+          {
+            "id": "c",
+            "text": "20/mm²"
+          },
+          {
+            "id": "d",
+            "text": "0.01/mm²"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Density = 20/0.2 = 100 stomata/mm²."
+      },
+      {
+        "id": "q7",
+        "question": "Why count three separate fields per surface?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Count the same pore repeatedly"
+          },
+          {
+            "id": "b",
+            "text": "Change magnification"
+          },
+          {
+            "id": "c",
+            "text": "Reduce sampling variation"
+          },
+          {
+            "id": "d",
+            "text": "Remove chloroplasts"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Multiple separate fields give a more representative average."
+      },
+      {
+        "id": "q8",
+        "question": "Does every dicot have more stomata below?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, always"
+          },
+          {
+            "id": "b",
+            "text": "No, none have lower stomata"
+          },
+          {
+            "id": "c",
+            "text": "Yes, regardless of conditions"
+          },
+          {
+            "id": "d",
+            "text": "No, distribution varies with species and conditions"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Many terrestrial dicots have more below, but this is not universal."
+      }
+    ],
+    "tags": [
+      "biology",
+      "stomata",
+      "epidermis",
+      "guard cells",
+      "microscopy",
+      "plant physiology",
+      "plus one"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 30,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

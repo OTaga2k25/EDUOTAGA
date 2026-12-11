@@ -9136,5 +9136,257 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "hydrilla-photosynthesis",
+    "slug": "hydrilla-photosynthesis",
+    "title": "Hydrilla: Effect of Light Intensity on Photosynthesis",
+    "subjectId": "plant-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Prepare a Hydrilla shoot under an inverted funnel, vary lamp distance, count simulated bubbles per minute and compare repeated readings.",
+    "theory": "Oxygenic photosynthesis uses light to convert carbon dioxide and water into organic matter and oxygen. Bubble evolution from a submerged shoot is an approximate indicator of apparent photosynthesis. Light intensity decreases with distance from an ideal point source, but biological rates can saturate when other factors limit photosynthesis. The simulation uses a fixed temperature and carbon supply, illustrative saturating bubble rates and deterministic repeat variation. Counts are not direct measurements of oxygen volume.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare apparatus",
+        "description": "Place a healthy Hydrilla shoot cut end upward in water with fixed bicarbonate supply; cover with an inverted funnel and water-filled inverted tube."
+      },
+      {
+        "order": 2,
+        "title": "Set distance",
+        "description": "Set lamp at 10 cm, keeping plant, carbon supply and temperature constant."
+      },
+      {
+        "order": 3,
+        "title": "Acclimatize",
+        "description": "Allow five simulated minutes for the rate to stabilize."
+      },
+      {
+        "order": 4,
+        "title": "Count bubbles",
+        "description": "Observe the cut end for 60 simulated seconds and record the bubble count."
+      },
+      {
+        "order": 5,
+        "title": "Repeat",
+        "description": "Repeat three times at 10, 20, 30 and 40 cm; optionally test a dark control separately."
+      },
+      {
+        "order": 6,
+        "title": "Compare means",
+        "description": "Calculate mean bubbles per minute at each distance and compare the graph."
+      }
+    ],
+    "observation": "Compare mean simulated bubble counts per minute. In the chosen model higher light increases apparent photosynthesis up to a saturation limit. A dark control has no modeled visible bubbles, but respiration is not assumed to stop.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "Which variable is deliberately changed in this experiment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Water temperature"
+          },
+          {
+            "id": "b",
+            "text": "Lamp distance"
+          },
+          {
+            "id": "c",
+            "text": "Plant mass"
+          },
+          {
+            "id": "d",
+            "text": "Bicarbonate concentration"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Lamp distance changes the incident light intensity while other factors are kept fixed."
+      },
+      {
+        "id": "q2",
+        "question": "Which gas is released by oxygenic photosynthesis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nitrogen"
+          },
+          {
+            "id": "b",
+            "text": "Carbon dioxide"
+          },
+          {
+            "id": "c",
+            "text": "Oxygen"
+          },
+          {
+            "id": "d",
+            "text": "Hydrogen"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Water is oxidized during the light-dependent reactions, releasing oxygen."
+      },
+      {
+        "id": "q3",
+        "question": "Why is bicarbonate supplied?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To provide dissolved inorganic carbon"
+          },
+          {
+            "id": "b",
+            "text": "To heat the beaker"
+          },
+          {
+            "id": "c",
+            "text": "To absorb oxygen"
+          },
+          {
+            "id": "d",
+            "text": "To block light"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Bicarbonate helps maintain an available carbon source in the water."
+      },
+      {
+        "id": "q4",
+        "question": "Why allow the plant to acclimatize after changing distance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To change its mass"
+          },
+          {
+            "id": "b",
+            "text": "To evaporate the water"
+          },
+          {
+            "id": "c",
+            "text": "To stop respiration"
+          },
+          {
+            "id": "d",
+            "text": "To allow the bubble rate to stabilize"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The rate may take time to adjust to a changed light condition."
+      },
+      {
+        "id": "q5",
+        "question": "At 20 cm the ideal point-source light intensity relative to 10 cm is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "One quarter"
+          },
+          {
+            "id": "b",
+            "text": "One half"
+          },
+          {
+            "id": "c",
+            "text": "Twice"
+          },
+          {
+            "id": "d",
+            "text": "Four times"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "I is proportional to 1/d² in the idealized point-source model."
+      },
+      {
+        "id": "q6",
+        "question": "A plant releases 18 bubbles in 60 seconds. What is the bubble rate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.3 per minute"
+          },
+          {
+            "id": "b",
+            "text": "60 per minute"
+          },
+          {
+            "id": "c",
+            "text": "18 per minute"
+          },
+          {
+            "id": "d",
+            "text": "1080 per minute"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The observation interval is one minute, so the count is the rate per minute."
+      },
+      {
+        "id": "q7",
+        "question": "Why might increasing light not keep raising the photosynthesis rate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Light destroys all oxygen"
+          },
+          {
+            "id": "b",
+            "text": "Other factors can become limiting"
+          },
+          {
+            "id": "c",
+            "text": "All light is reflected"
+          },
+          {
+            "id": "d",
+            "text": "Photosynthesis is independent of conditions"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Carbon availability, temperature and other biological factors can limit the response."
+      },
+      {
+        "id": "q8",
+        "question": "Why is counting bubbles only an approximate measure of photosynthesis?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bubble counts are always zero"
+          },
+          {
+            "id": "b",
+            "text": "Bubbles have identical fixed volume in real plants"
+          },
+          {
+            "id": "c",
+            "text": "Respiration stops in light"
+          },
+          {
+            "id": "d",
+            "text": "Bubble size and dissolved oxygen can vary"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Bubble number does not directly measure total oxygen production or its volume."
+      }
+    ],
+    "tags": [
+      "biology",
+      "hydrilla",
+      "photosynthesis",
+      "light intensity",
+      "oxygen evolution",
+      "plant physiology"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 30,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

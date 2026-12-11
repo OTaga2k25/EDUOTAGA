@@ -10147,5 +10147,259 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
+  },
+  {
+    "id": "screw-gauge",
+    "slug": "screw-gauge",
+    "title": "Screw Gauge: Wire Diameter and Sheet Thickness",
+    "subjectId": "units-measurements",
+    "categoryId": "physics",
+    "difficulty": "beginner",
+    "summary": "Calibrate a virtual micrometer, determine pitch and least count, correct signed zero error and measure wire diameter and sheet thickness.",
+    "theory": "A screw gauge converts thimble rotation into axial spindle motion. Pitch is travel per full rotation. In this instrument pitch is 0.50 mm and 50 circular divisions give a least count of 0.01 mm. Observed reading = sleeve reading + circular division × least count; corrected reading = observed reading − signed zero error. The model uses illustrative dimensions and a constant zero offset.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Determine pitch",
+        "description": "Rotate one or more full turns and divide axial travel by number of turns."
+      },
+      {
+        "order": 2,
+        "title": "Find least count",
+        "description": "Divide pitch by 50 circular divisions."
+      },
+      {
+        "order": 3,
+        "title": "Check zero",
+        "description": "Close empty measuring faces gently and record signed zero error."
+      },
+      {
+        "order": 4,
+        "title": "Measure specimen",
+        "description": "Place wire or sheet between faces and use ratchet to establish contact."
+      },
+      {
+        "order": 5,
+        "title": "Read and correct",
+        "description": "Read sleeve and circular scale, calculate observed and corrected dimensions."
+      },
+      {
+        "order": 6,
+        "title": "Repeat",
+        "description": "Measure three positions per specimen and calculate mean corrected values."
+      }
+    ],
+    "observation": "Compare six corrected dimensions. Positive zero error is subtracted and negative zero error increases the corrected reading. Generated variation illustrates separate positions; results are simulated.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is pitch?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Travel in one full turn"
+          },
+          {
+            "id": "b",
+            "text": "Number of scale marks"
+          },
+          {
+            "id": "c",
+            "text": "Instrument mass"
+          },
+          {
+            "id": "d",
+            "text": "Wire length"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Pitch is the axial travel per complete rotation."
+      },
+      {
+        "id": "q2",
+        "question": "Pitch 0.50 mm and 50 circular divisions give least count:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.1 mm"
+          },
+          {
+            "id": "b",
+            "text": "0.01 mm"
+          },
+          {
+            "id": "c",
+            "text": "0.5 mm"
+          },
+          {
+            "id": "d",
+            "text": "1 mm"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "0.50 / 50 = 0.01 mm."
+      },
+      {
+        "id": "q3",
+        "question": "Sleeve 1.5 mm and circular division 23 gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1.523 mm"
+          },
+          {
+            "id": "b",
+            "text": "1.50 mm"
+          },
+          {
+            "id": "c",
+            "text": "1.73 mm"
+          },
+          {
+            "id": "d",
+            "text": "2.3 mm"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "1.5 + 23 × 0.01 = 1.73 mm."
+      },
+      {
+        "id": "q4",
+        "question": "Observed 1.73 mm and zero error +0.02 mm give:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1.75 mm"
+          },
+          {
+            "id": "b",
+            "text": "1.73 mm"
+          },
+          {
+            "id": "c",
+            "text": "0.02 mm"
+          },
+          {
+            "id": "d",
+            "text": "1.71 mm"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Subtract the positive zero error."
+      },
+      {
+        "id": "q5",
+        "question": "Observed 1.73 mm and zero error −0.02 mm give:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1.75 mm"
+          },
+          {
+            "id": "b",
+            "text": "1.71 mm"
+          },
+          {
+            "id": "c",
+            "text": "1.73 mm"
+          },
+          {
+            "id": "d",
+            "text": "0.02 mm"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Subtracting a negative error adds its magnitude."
+      },
+      {
+        "id": "q6",
+        "question": "Why use the ratchet?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Increase least count"
+          },
+          {
+            "id": "b",
+            "text": "Apply gentle repeatable force"
+          },
+          {
+            "id": "c",
+            "text": "Change pitch"
+          },
+          {
+            "id": "d",
+            "text": "Remove the sleeve"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The ratchet limits excessive measuring force."
+      },
+      {
+        "id": "q7",
+        "question": "Why approach contact from the same direction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To increase zero error"
+          },
+          {
+            "id": "b",
+            "text": "To change specimen size"
+          },
+          {
+            "id": "c",
+            "text": "To reduce backlash effects"
+          },
+          {
+            "id": "d",
+            "text": "To remove circular marks"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Approaching consistently reduces effects of screw backlash."
+      },
+      {
+        "id": "q8",
+        "question": "Why repeat readings at different positions?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To change the pitch"
+          },
+          {
+            "id": "b",
+            "text": "To create zero error"
+          },
+          {
+            "id": "c",
+            "text": "To avoid calibration"
+          },
+          {
+            "id": "d",
+            "text": "To assess variation in the specimen"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Repeated positions reveal variation and support a representative mean."
+      }
+    ],
+    "tags": [
+      "physics",
+      "screw gauge",
+      "micrometer",
+      "pitch",
+      "least count",
+      "zero error",
+      "measurement",
+      "plus one"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
   }
 ]

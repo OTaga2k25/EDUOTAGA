@@ -1,7 +1,7 @@
 # Adding a new experiment
 
 Adding an experiment never requires touching frontend code on either app.
-It takes exactly two steps:
+Create the simulation and its metadata, then run the checks below.
 
 ## 1. Add the simulation folder
 
@@ -45,7 +45,15 @@ Add a matching object to `apps/web/data/experiments.json`:
   "simulationEntry": "index.html",
   "videoIds": [],
   "downloads": [],
-  "quiz": [],
+  "quiz": [
+    {
+      "id": "q1",
+      "question": "What affects the period of a small-angle simple pendulum?",
+      "options": [{ "id": "a", "text": "Length and gravity" }, { "id": "b", "text": "Bob mass alone" }],
+      "correctOptionId": "a",
+      "explanation": "For small angles T = 2π√(L/g)."
+    }
+  ],
   "tags": ["pendulum", "oscillation"],
   "estimatedDurationMinutes": 20,
   "createdAt": "2026-01-01T00:00:00.000Z",
@@ -69,6 +77,11 @@ through the same service layer — see
 [`docs/architecture.md`](./architecture.md).
 
 ## Checking your work
+
+- Run `npm test` from the repository root (Node.js 22.13+). Each experiment
+  needs at least one explained quiz question with a valid answer ID and an
+  OTAGA company link (`https://otaga.in/`) in its entry page. Add focused
+  regression tests as `*.test.cjs` or `*.test.mjs` next to its model.
 
 - `npm run dev:web` and visit `/experiments/<slug>` — the Simulation tab
   should load your `index.html`. If it shows "Simulation coming soon"

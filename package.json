@@ -16,6 +16,7 @@
     "build:web": "npm run build --workspace=web",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test": "node scripts/test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\" --ignore-path .gitignore",
     "clean": "turbo run clean && rimraf node_modules"

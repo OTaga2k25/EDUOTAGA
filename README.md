@@ -63,6 +63,21 @@ npm run lint             # lints every workspace
 npm run typecheck        # typechecks every workspace
 ```
 
+## Automated tests
+
+Run from the repository root with Node.js 22.13 or newer:
+
+```bash
+npm test
+```
+
+The dependency-free runner discovers the catalog, experiment-model and mobile
+loading regression tests. It validates all registered simulations, direct local
+HTML assets, quiz answer references, subject/category relationships and OTAGA
+attribution. Model tests cover selected previously corrected labs, not every
+interactive experiment. This suite does not replace the workspace typecheck,
+browser interaction, responsive layout, native-device or deployed API testing.
+
 ## Adding content
 
 No database — content lives in `apps/web/data/*.json`, and experiment

@@ -1,0 +1,47 @@
+/* Shared mobile workbench: a bounded, live visual plus independent control panels.
+   Desktop keeps the original document flow. Never pin the entire long lab. */
+.live-lab{display:none}
+@media(max-width:760px){
+ .live-lab{display:flex;flex-direction:column;gap:0;box-sizing:border-box;height:var(--lab-height,570px);min-height:340px;max-height:760px;border:1px solid #8ba0a7;border-radius:13px;overflow:hidden;background:#fff;color:#243441;margin:14px 0;scroll-margin-top:8px}
+ .live-lab .live-visual{flex:0 0 auto;min-height:0;background:#172c3c;color:#f4f7fb;padding:7px 9px 3px;display:flex;flex-direction:column;gap:3px}
+ .live-visual.live-biology{background:#19372c}
+ .live-visual.live-chemistry{background:#142136}
+ .live-visual .live-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:750;line-height:1.2}
+ .live-visual .live-views{display:flex;gap:4px;flex-wrap:nowrap}
+ .live-views button{min-height:32px!important;padding:4px 9px!important;font-size:11px!important;border:1px solid #8fa6b3!important;background:#294453!important;color:#f1f6fa!important}
+ .live-views button[aria-pressed=true]{background:#e4eff5!important;color:#173043!important}
+ .live-visual .hud,.live-visual .bench-head,.live-visual .clock{margin:0!important;padding:4px 6px!important;font-size:11px!important;line-height:1.25!important;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;background:transparent}
+ .live-visual .bench-head h2,.live-visual .bench-head .section-label{display:none}
+ .live-visual .clock strong{font-size:16px!important}
+ .live-visual .clock small{font-size:9px!important}
+ .live-visual .meter{margin:0;font-size:10px}
+ .live-visual svg.live-art{display:block;width:100%;height:var(--lab-art-height,210px);max-height:none!important;min-height:0;margin:0!important;flex:none}
+ .live-visual svg[hidden]{display:none!important}
+ .live-visual .live-foot{font-size:10px;color:#d5e4e8;line-height:1.2;margin:0}
+ .live-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#e8eef1;padding:5px;flex:none}
+ .live-tabs button{min-height:44px!important;padding:5px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:#324754!important;font-size:13px!important}
+ .live-tabs button[aria-selected=true]{background:#fff!important;border-color:#a8b9c3!important;color:#172c3c!important;font-weight:800}
+ .live-panels{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;touch-action:pan-y;padding:9px;background:#fff}
+ .live-panel[hidden]{display:none!important}
+ .live-panel>.card,.live-panel>.bench{margin:0!important;border:0!important;border-radius:0!important;padding:0!important;position:static!important;min-width:0!important}
+ .live-panel .bench{background:#fff!important;color:#243441!important}
+ .live-panel .bench .kicker,.live-panel .bench .section-label,.live-panel .bench-note{color:#405b69!important}
+ .live-panel .bench .primary{background:#315b80!important;color:white!important}
+ .live-panel .bench .finish,.live-panel .bench .finished-panel,.live-panel .bench .tally,.live-panel .bench .hud{background:#e8eff2!important;color:#243441!important}
+ .live-panel .bench .finish span,.live-panel .bench .finished-panel span{color:#405b69!important}
+ .live-panel .bench h2,.live-panel .bench>.kicker{display:none}
+ .live-panel .scale-box,.live-panel .read-scale{background:#eef2f4!important;color:#243441!important;padding:6px!important}
+ .live-panel .read-scale p,.live-panel .scale-head span{color:#405b69!important}
+ .live-panel .inputrow,.live-panel .input-row{gap:6px!important}
+ .live-panel .card h2{font-size:17px!important;margin:3px 0 8px!important}
+ .live-panel .card label{margin:5px 0!important}
+ .live-panel button{min-height:44px}
+ .live-panel .mini-scale svg{max-height:130px!important}
+ .live-panel .live-next{width:100%;margin:10px 0 2px;background:#e8eef1;color:#243441}
+ .live-lab .live-tip{font-size:11px;line-height:1.3;padding:5px 9px;background:#f1f4f6;color:#405b69;flex:none;margin:0}
+ .live-launch{display:block;width:100%;min-height:44px;margin:10px 0;background:#315b80;color:white;border:0;border-radius:9px;font-weight:700}
+ .live-source[hidden]{display:none!important}
+}
+@media(min-width:761px){.live-launch{display:none!important}}
+
+@media(max-width:760px){.live-panel>.live-measurement{padding-bottom:10px!important}.live-panel .live-measurement + .bench{border-top:1px solid #dce4e8!important;padding-top:8px!important}.live-visual svg.live-art[hidden]{display:none!important}}

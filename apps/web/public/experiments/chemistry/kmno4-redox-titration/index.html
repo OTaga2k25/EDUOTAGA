@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMnO₄ Redox Titration · EDUOTAGA</title>
 <link rel="stylesheet" href="style.css?v=1">
-</head>
+<link rel="stylesheet" href="/experiments/shared/live-workbench.css?v=1"></head>
 <body>
 <header class="hero"><div class="wrap"><div class="eyebrow">E40 / Chemistry / Volumetric analysis</div><h1>Permanganate<br><span>redox titration</span></h1><p>Determine the concentration of an unknown potassium permanganate solution using standard oxalic acid.</p><div class="tags"><span>Class XII practical</span><span>Virtual simulation</span><span>25–35 min</span></div></div></header>
 <main class="wrap">
@@ -35,10 +35,10 @@
 <label for="final">Final burette reading (mL)</label><div class="input-row"><input id="final" inputmode="decimal" placeholder="Read the scale"><button id="record" class="primary">Record</button></div><button id="nextTrial" class="wide secondary">Prepare next trial</button>
 </section>
 </div>
-<section class="card"><div class="section-label">04 / Record</div><h2>Observations</h2><div class="table-scroll"><table><thead><tr><th>Trial</th><th>Initial mL</th><th>Final mL</th><th>Titre mL</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div><p id="concordance" role="status" class="result">Record the rough trial first.</p><button id="deleteRow" class="secondary">Delete last recorded trial</button></section>
+<section data-live-record class="card"><div class="section-label">04 / Record</div><h2>Observations</h2><div class="table-scroll"><table><thead><tr><th>Trial</th><th>Initial mL</th><th>Final mL</th><th>Titre mL</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div><p id="concordance" role="status" class="result">Record the rough trial first.</p><button id="deleteRow" class="secondary">Delete last recorded trial</button></section>
 <section class="card"><div class="section-label">05 / Calculate</div><h2>Reaction &amp; calculation</h2><p class="equation">2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O</p><p>Permanganate is reduced to Mn²⁺; oxalate is oxidized to carbon dioxide. The first slight excess of permanganate gives persistent faint pink.</p><div class="formula">5 M(KMnO₄) V(KMnO₄) = 2 M(oxalic acid) V(oxalic acid)<br>M(KMnO₄) = 2 × 0.0500 × 20.00 / (5 × mean titre)<br>N = 5M · Strength = 158.034M g/L</div><p class="note">Example: 20.00 mL mean titre gives 0.0200 M, 0.1000 N and 3.16 g/L. Use your own concordant titre below.</p><div class="calc-grid"><label>Molarity (mol/L)<input id="molarity" inputmode="decimal" placeholder="0.0000"></label><label>Normality (eq/L)<input id="normality" inputmode="decimal" placeholder="0.0000"></label><label>Strength (g/L)<input id="strength" inputmode="decimal" placeholder="0.00"></label></div><button id="check" class="primary">Check my calculation</button><p id="calcFeedback" role="status"></p><button id="reveal" class="secondary">Show calculated result</button><p id="answer" class="result" hidden></p></section>
 <section class="card"><h2>Result &amp; precautions</h2><p id="conclusion">Complete the rough and two concordant accurate trials to determine the unknown concentration.</p><ul><li>Read the upper meniscus at eye level for dark permanganate.</li><li>Do not add a separate indicator; use dilute sulfuric acid under laboratory supervision.</li><li>Warm the oxalic acid mixture as directed, not to boiling; use a white tile.</li><li>Swirl after addition. Avoid an intense pink overshoot; repeat a fresh aliquot.</li><li>Use concordant accurate trials rather than the rough titre.</li></ul><button id="newSample" class="secondary">Start new unknown sample</button></section>
 </main>
 <footer class="wrap">EDUOTAGA · Virtual Lab · Developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer">OTAGA (otaga.in)</a></footer>
 <script src="model.js?v=1"></script><script src="script.js?v=1"></script>
-</body></html>
+<script data-live-lab="chemistry" src="/experiments/shared/live-workbench.js?v=1"></script></body></html>

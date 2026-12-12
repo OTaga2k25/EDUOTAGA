@@ -47,7 +47,7 @@
     <ul class="eqs mono">
       <li>Density = <b>total number of individuals of the species ÷ total number of quadrats studied</b> (per m²)</li>
       <li>Frequency (%) = <b>number of quadrats in which the species occurs ÷ total quadrats studied × 100</b></li>
-      <li>Abundance = <b>total number of individuals ÷ number of quadrats in which it occurs</b></li>
+      <li>Abundance = <b>total number of individuals ÷ number of quadrats in which it occurs</b>. If the species occurs in none of the sampled quadrats, abundance is undefined (N/A), not zero.</li>
       <li>Quadrats are placed <b>at random</b> so that the sample represents the whole area</li>
     </ul>
   </section>
@@ -67,7 +67,7 @@
       <div class="readin">
         <label>Density (per m²)<input id="cD" inputmode="decimal"></label>
         <label>Frequency (%)<input id="cF" inputmode="decimal"></label>
-        <label>Abundance<input id="cA" inputmode="decimal"></label>
+        <label>Abundance<input id="cA" inputmode="decimal" placeholder="Enter value"></label>
       </div>
       <button type="button" class="btn" id="checkCalc">Check my calculation</button>
       <div class="mini" id="calcFb"></div>
@@ -96,7 +96,7 @@
 
 <footer class="foot wrap"><span class="mono">EDUOTAGA · Virtual Lab</span> <span class="otaga-credit" style="display:inline-block;white-space:normal;">· Developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;">OTAGA (otaga.in)</a></span></footer>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2"></script>
 </div>
 <script src="/experiments/shared/legacy-workbench.js?v=1"></script></body>
 </html>

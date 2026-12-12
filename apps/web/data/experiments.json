@@ -1945,7 +1945,7 @@
           },
           {
             "id": "b",
-            "text": "Remove the error due to the end resistances of the bridge"
+            "text": "Reduce the effect of unequal end resistances of the bridge"
           },
           {
             "id": "c",
@@ -1957,7 +1957,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "The copper strips and connections add small resistances at the ends. Interchanging R and X and taking the mean cancels this error."
+        "explanation": "Interchanging the gaps and averaging the two estimates helps reduce systematic end corrections; cancellation is approximate and depends on the circuit."
       },
       {
         "id": "q6",
@@ -2270,7 +2270,7 @@
       },
       {
         "id": "q8",
-        "question": "A real voltmeter has a very large but finite resistance. The measured value of V / I for a resistor is therefore:",
+        "question": "In a circuit where the ammeter measures the total current through a resistor and its parallel finite-resistance voltmeter, measured V/I is:",
         "options": [
           {
             "id": "a",
@@ -2926,7 +2926,7 @@
           }
         ],
         "correctOptionId": "d",
-        "explanation": "Silicon has a barrier potential of about 0.7 V; germanium about 0.3 V."
+        "explanation": "A typical silicon diode's practical knee is near 0.7 V and germanium near 0.3 V; the value depends on current, temperature and device, and is not a hard threshold."
       },
       {
         "id": "q3",
@@ -3468,7 +3468,7 @@
           }
         ],
         "correctOptionId": "a",
-        "explanation": "Heavy doping makes the depletion layer thin, so even a few volts give a field strong enough to pull electrons out of covalent bonds."
+        "explanation": "Heavy doping creates a narrow depletion layer and a strong electric field that enables quantum tunnelling. Avalanche multiplication is a distinct mechanism that may also contribute to reverse breakdown."
       },
       {
         "id": "q4",
@@ -5291,7 +5291,7 @@
       },
       {
         "id": "q6",
-        "question": "In a 7400-series IC, the supply is connected to:",
+        "question": "In the illustrated standard 14-pin 7400-series TTL logic gate ICs, the supply is connected to:",
         "options": [
           {
             "id": "a",
@@ -5643,7 +5643,7 @@
     "categoryId": "physics",
     "difficulty": "intermediate",
     "summary": "Set the coil in the magnetic meridian, pass currents through 2, 5 or 50 turns, read both pointer ends for direct and reversed current, and find the reduction factor K and the Earth's horizontal field B_H.",
-    "theory": "A current **I** in a circular coil of **n** turns and radius **r** produces a field **B = μ₀nI/2r** at its centre, along the axis of the coil.\n\nIf the plane of the coil is in the **magnetic meridian**, this field is perpendicular to the Earth's horizontal field **B_H**. A compass needle at the centre sets along the resultant, at an angle **θ** to the meridian, where **tan θ = B/B_H** (tangent law).\n\nSo **I = K tan θ**, where the **reduction factor** is **K = 2rB_H/(μ₀n)**. From the readings, **K = I/tan θ** and **B_H = μ₀nK/2r**. The radius is found from the circumference: **r = C/2π**.\n\nThe instrument is most sensitive near **θ = 45°**, so currents are chosen to give deflections between 30° and 60°. Reading both ends of the pointer removes the error from an off-centre pivot, and reversing the current removes the error from imperfect setting in the meridian.",
+    "theory": "A current **I** in a circular coil of **n** turns and radius **r** produces a field **B = μ₀nI/2r** at its centre, along the axis of the coil.\n\nIf the plane of the coil is in the **magnetic meridian**, this field is perpendicular to the Earth's horizontal field **B_H**. A compass needle at the centre sets along the resultant, at an angle **θ** to the meridian, where **tan θ = B/B_H** (tangent law).\n\nSo **I = K tan θ**, where the **reduction factor** is **K = 2rB_H/(μ₀n)**. From the readings, **K = I/tan θ** and **B_H = μ₀nK/2r**. The radius is found from the circumference: **r = C/2π**.\n\nThe fractional uncertainty in tan θ due to a fixed angular reading error is smallest near **θ = 45°**, so currents are chosen to give deflections between 30° and 60°. Reading both ends of the pointer removes the error from an off-centre pivot, and reversing the current removes the error from imperfect setting in the meridian.",
     "procedure": [
       {
         "order": 1,
@@ -5767,7 +5767,7 @@
           },
           {
             "id": "c",
-            "text": "The instrument is most sensitive near 45°"
+            "text": "The fractional error in tan θ is smallest near 45°"
           },
           {
             "id": "d",
@@ -6734,7 +6734,7 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "Population density is calculated as:",
+        "question": "For the 1 m² quadrats used in this experiment, population density (individuals per m²) is calculated as:",
         "options": [
           {
             "id": "a",
@@ -7001,7 +7001,7 @@
           },
           {
             "id": "b",
-            "text": "Maltose"
+            "text": "Maltose, maltotriose and shorter dextrins"
           },
           {
             "id": "c",
@@ -7013,7 +7013,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Amylase hydrolyses starch to the disaccharide maltose."
+        "explanation": "Amylase hydrolyses internal starch bonds, producing maltose, maltotriose and dextrins rather than converting all starch directly to glucose."
       },
       {
         "id": "q2",
@@ -7145,7 +7145,7 @@
           },
           {
             "id": "b",
-            "text": "Only inactivates the enzyme temporarily"
+            "text": "Reversibly slows enzyme activity under these conditions"
           },
           {
             "id": "c",
@@ -7157,7 +7157,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "At low temperature molecules move slowly; the enzyme is not destroyed."
+        "explanation": "Cooling reduces activity; the recovery on warming indicates the enzyme has not been irreversibly denatured."
       },
       {
         "id": "q8",
@@ -7825,7 +7825,7 @@
       },
       {
         "id": "q3",
-        "question": "Few grains germinate in 20% sucrose because:",
+        "question": "In the illustrative pollen model, why do few grains germinate in 20% sucrose?",
         "options": [
           {
             "id": "a",
@@ -8060,7 +8060,7 @@
       },
       {
         "id": "q2",
-        "question": "Which soil has the highest water holding capacity?",
+        "question": "Among the three illustrative soil samples, which has the highest water holding capacity?",
         "options": [
           {
             "id": "a",
@@ -8188,7 +8188,7 @@
           },
           {
             "id": "b",
-            "text": "To remove all the water without burning organic matter"
+            "text": "To remove moisture under a standardized drying procedure without intentionally burning organic matter"
           },
           {
             "id": "c",
@@ -8200,7 +8200,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Just above boiling point removes the water; higher temperatures would burn organic matter."
+        "explanation": "Oven drying to constant mass near 105 °C estimates moisture by mass loss; it does not necessarily remove every form of bound water and may affect some soils."
       },
       {
         "id": "q8",
@@ -8607,7 +8607,7 @@
         "options": [
           {
             "id": "a",
-            "text": "DNA is insoluble in alcohol"
+            "text": "DNA is less soluble in the cold ethanol mixture under the extraction conditions"
           },
           {
             "id": "b",
@@ -8623,7 +8623,7 @@
           }
         ],
         "correctOptionId": "a",
-        "explanation": "DNA comes out of solution where ethanol meets the filtrate."
+        "explanation": "Cold alcohol and dissolved salt reduce nucleic acid solubility, allowing precipitation. The crude precipitate may contain other material."
       },
       {
         "id": "q3",
@@ -8699,7 +8699,7 @@
       },
       {
         "id": "q6",
-        "question": "DNA collected on the glass rod looks like:",
+        "question": "The crude nucleic-acid-rich precipitate collected on the glass rod in this lab looks like:",
         "options": [
           {
             "id": "a",
@@ -8996,7 +8996,7 @@
             "text": "The bridges touch"
           }
         ],
-        "correctOptionId": "a",
+        "correctOptionId": "b",
         "explanation": "At resonance the amplitude is large enough to throw off the rider."
       },
       {

@@ -1,5 +1,6 @@
 import { Tabs, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { ChristmasHat, ChristmasLights, useChristmasTheme } from '@/components/christmas-theme';
 import { Pressable, Appearance, useColorScheme, Image, Modal, View, Text, TextInput, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useThemeColors } from '@/hooks/use-theme-colors';
@@ -28,6 +29,8 @@ function ThemeToggle() {
 export default function TabsLayout() {
   const theme = useThemeColors();
   const insets = useSafeAreaInsets();
+  const christmas = useChristmasTheme();
+  const useColorSchemeValue = useColorScheme();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -45,12 +48,12 @@ export default function TabsLayout() {
         headerTintColor: theme.colors.foreground,
         tabBarStyle: { 
           backgroundColor: theme.colors.surface, 
-          borderTopColor: theme.colors.border,
+          borderTopColor: christmas ? '#be263a' : theme.colors.border,
           height: 60 + insets.bottom,
           paddingBottom: insets.bottom > 0 ? insets.bottom : 8,
           paddingTop: 8
         },
-        tabBarActiveTintColor: theme.colors.primary,
+        tabBarActiveTintColor: christmas ? (useColorSchemeValue === 'dark' ? '#fda4af' : '#b91c2c') : theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.muted,
         tabBarIcon: ({ color }) => {
           let name = 'home';
@@ -68,12 +71,16 @@ export default function TabsLayout() {
         options={{ 
           title: 'Home',
           headerTitle: () => (
+            <View style={{ position: 'relative' }}>
             <Image
               source={require('../../assets/images/EduOtagalogo.png')}
               style={{ width: 40, height: 40, resizeMode: 'contain' }}
             />
+            {christmas && <ChristmasHat />}
+            </View>
           ),
           headerTitleAlign: 'center',
+          headerBackground: christmas ? () => <View style={{ flex: 1, backgroundColor: theme.colors.background }}><ChristmasLights /></View> : undefined,
           headerLeft: () => (
             <Pressable accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' }}>
               <Ionicons name="menu" size={28} color={theme.colors.foreground} />
@@ -89,11 +96,13 @@ export default function TabsLayout() {
     <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
       <View style={{ flex: 1, flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.45)' }}>
         <View accessibilityViewIsModal style={{ width: '82%', maxWidth: 340, backgroundColor: theme.colors.background, paddingTop: insets.top + 12, paddingBottom: insets.bottom }}>
+          {christmas && <ChristmasLights />}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 12 }}>
             <Text style={{ fontSize: 22, fontWeight: '900', color: theme.colors.foreground }}>EDUOTAGA</Text>
             <Pressable accessibilityLabel="Close menu" accessibilityRole="button" onPress={() => setMenuOpen(false)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close" size={26} color={theme.colors.foreground} /></Pressable>
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
+            {christmas && <Pressable accessibilityRole="button" onPress={() => { setMenuOpen(false); router.push('/christmas-revision'); }} style={{ minHeight: 48, justifyContent: 'center', borderRadius: 12, backgroundColor: '#b91c2c', paddingHorizontal: 12 }}><Text style={{ color: '#fff', fontWeight: '900' }}>🎄 Christmas Exam Revision →</Text></Pressable>}
             <Text style={{ fontSize: 12, fontWeight: '800', color: theme.colors.muted }}>QUICK SEARCH</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: theme.colors.border, borderRadius: 12, paddingHorizontal: 10 }}>
               <Ionicons name="search" size={20} color={theme.colors.muted} />

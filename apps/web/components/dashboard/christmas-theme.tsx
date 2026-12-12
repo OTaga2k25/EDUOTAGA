@@ -33,15 +33,15 @@ export function ChristmasHat() {
 
 export function ChristmasRevisionBanner() {
   const active = useChristmasTheme();
-  if (!active) return <Link href="/christmas-exam-revision" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-black bg-neo-yellow p-4 text-black dark:border-white sm:p-5"><div><p className="text-xs font-black uppercase tracking-wide">Science exam preparation</p><h2 className="mt-1 text-lg font-black">Plus One &amp; Plus Two science revision</h2><p className="mt-1 text-sm font-medium">Practise physics, chemistry and biology virtual labs.</p></div><span className="rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-black">Start revision →</span></Link>;
-  return <Link href="/christmas-exam-revision" className="relative isolate flex min-h-48 overflow-hidden rounded-2xl border-2 border-[#173a56] bg-[#092540] p-5 text-white sm:min-h-56 sm:p-7">
+  if (!active) return null;
+  return <Link href="/experiments" className="relative isolate flex min-h-48 overflow-hidden rounded-2xl border-2 border-[#173a56] bg-[#092540] p-5 text-white sm:min-h-56 sm:p-7">
     <ChristmasLights />
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1.6px), radial-gradient(circle, #bddffb 1px, transparent 2px)', backgroundSize: '31px 37px, 57px 49px', backgroundPosition: '0 0, 15px 24px' }} />
     <div className="relative z-10 flex w-[68%] flex-col items-start justify-center sm:w-3/5">
-      <p className="text-[10px] font-black uppercase tracking-widest text-amber-200 sm:text-xs">Merry Christmas · Exam preparation</p>
-      <h2 className="mt-2 text-xl font-black leading-tight sm:text-3xl">Christmas Exam Revision</h2>
-      <p className="mt-2 text-xs leading-relaxed text-slate-100 sm:text-base">Plus One &amp; Plus Two science. Practise physics, chemistry and biology virtual labs.</p>
-      <span className="mt-4 rounded-lg bg-[#b91c2c] px-3 py-2 text-xs font-black text-white sm:px-4 sm:text-sm">Explore revision labs →</span>
+      <p className="text-[10px] font-black uppercase tracking-widest text-amber-200 sm:text-xs">Season’s greetings</p>
+      <h2 className="mt-2 text-xl font-black leading-tight sm:text-3xl">Merry Christmas!</h2>
+      <p className="mt-2 text-xs leading-relaxed text-slate-100 sm:text-base">Celebrate the season and discover something new in our virtual labs.</p>
+      <span className="mt-4 rounded-lg bg-[#b91c2c] px-3 py-2 text-xs font-black text-white sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 flex w-[34%] items-end justify-center sm:w-2/5">
       <img src="/images/christmas-labs.svg" alt="" className="h-full w-full object-contain object-bottom" />

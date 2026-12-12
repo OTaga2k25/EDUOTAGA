@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View, Image, useColorScheme, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Link, useRouter } from 'expo-router';
-import { ChristmasHolly, ChristmasRevisionCard, ChristmasSnow, ChristmasSnowCap, useChristmasTheme } from '@/components/christmas-theme';
+import { ChristmasHolly, ChristmasRevisionCard, ChristmasSnow, ChristmasSnowCap, ChristmasSubjectAccent, useChristmasTheme } from '@/components/christmas-theme';
 import { Ionicons } from '@expo/vector-icons';
 import {
   CATEGORY_LIST,
@@ -101,6 +101,7 @@ export default function HomeScreen() {
               <Pressable accessibilityLabel={experiments ? `${sub.name}, ${labCount(sub.categoryId)}` : sub.name} style={{ width: '23%', alignItems: 'center', gap: 8 }}>
                 <View style={{ backgroundColor: sub.bg, width: '100%', aspectRatio: 1, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
                   <Ionicons name={sub.icon as any} size={32} color={theme.colors.foreground} />
+                  {christmas && <><ChristmasSnowCap inset={10} /><ChristmasSubjectAccent kind={sub.categoryId} /></>}
                 </View>
                 <View style={{ alignItems: 'center' }}>
                   <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: theme.colors.foreground }}>{sub.name}</Text>

@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View, Image, useColorScheme, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Link, useRouter } from 'expo-router';
-import { ChristmasRevisionCard, useChristmasTheme } from '@/components/christmas-theme';
+import { ChristmasRevisionCard, ChristmasSnow, useChristmasTheme } from '@/components/christmas-theme';
 import { Ionicons } from '@expo/vector-icons';
 import {
   CATEGORY_LIST,
@@ -129,6 +129,7 @@ export default function HomeScreen() {
         </Link>
       </View>
       </ScrollView>
+      {christmas && <ChristmasSnow />}
     </View>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { ChristmasHat, ChristmasLights } from '@/components/dashboard/christmas-theme';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SearchResultItem } from '@eduotaga/types';
@@ -95,9 +96,12 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="flex h-16 items-center gap-3 border-b-2 border-black dark:border-white px-5">
+        <div className="relative flex h-16 items-center gap-3 border-b-2 border-black dark:border-white px-5">
+          <ChristmasLights />
+          <div className="relative shrink-0"><ChristmasHat />
           <img src="/logo-light.png" alt="edUOtaga Logo" width="150" height="48" className="block dark:hidden h-12 w-auto object-contain" />
           <img src="/logo-dark.png" alt="edUOtaga Logo" width="150" height="48" className="hidden dark:block h-12 w-auto object-contain" />
+          </div>
           <div className="flex flex-col">
             <span className="text-xl font-black uppercase leading-tight tracking-tight text-foreground">edUOtaga</span>
             <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Virtual Labs</span>

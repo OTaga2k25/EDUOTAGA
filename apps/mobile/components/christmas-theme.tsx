@@ -16,25 +16,35 @@ export function useChristmasTheme() {
   return active;
 }
 
+/** Warm fairy lights with a curved cord, visible sockets and soft halos. */
 export function ChristmasLights() {
-  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 10, borderTopWidth: 1, borderTopColor: '#3a7958', flexDirection: 'row', justifyContent: 'space-around' }}>
-    {Array.from({ length: 14 }, (_, i) => <View key={i} style={{ marginTop: 1, width: 5, height: 7, borderRadius: 4, backgroundColor: '#ffda84', shadowColor: '#ffd36b', shadowOpacity: .8, shadowRadius: 4, elevation: 2 }} />)}
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ height: 20, flexDirection: 'row', overflow: 'hidden' }}>
+    {Array.from({ length: 12 }, (_, i) => <View key={i} style={{ flex: 1, height: 20, alignItems: 'center' }}>
+      <View style={{ position: 'absolute', left: '-3%', width: '56%', top: 4, height: 1, backgroundColor: '#53604c', transform: [{ rotate: '12deg' }] }} />
+      <View style={{ position: 'absolute', right: '-3%', width: '56%', top: 4, height: 1, backgroundColor: '#53604c', transform: [{ rotate: '-12deg' }] }} />
+      <View style={{ position: 'absolute', top: 6, width: 3, height: 4, borderRadius: 1, backgroundColor: '#75603f' }} />
+      <View style={{ position: 'absolute', top: 7, width: 14, height: 13, borderRadius: 8, backgroundColor: 'rgba(255,191,66,0.15)' }} />
+      <View style={{ position: 'absolute', top: 9, width: 6, height: 8, borderRadius: 4, backgroundColor: '#ffc55e', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 2, height: 4, borderRadius: 2, backgroundColor: '#fff6dc' }} />
+      </View>
+    </View>)}
   </View>;
 }
 
+/** Drawn within a reserved logo box; the brim overlaps the top of the EDU mark. */
 export function ChristmasHat() {
-  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: -4, left: -8, width: 31, height: 23, transform: [{ rotate: '-17deg' }], zIndex: 2 }}>
-    <View style={{ position: 'absolute', left: 3, top: 1, width: 21, height: 17, backgroundColor: '#dc2626', borderTopLeftRadius: 18, borderTopRightRadius: 18 }} />
-    <View style={{ position: 'absolute', left: 1, bottom: 2, width: 25, height: 6, backgroundColor: '#fff', borderColor: '#dbe4eb', borderWidth: 1, borderRadius: 4 }} />
-    <View style={{ position: 'absolute', right: 0, top: 7, width: 8, height: 8, borderRadius: 5, backgroundColor: '#fff', borderColor: '#dbe4eb', borderWidth: 1 }} />
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, left: 2, width: 31, height: 25, transform: [{ rotate: '-12deg' }], zIndex: 5 }}>
+    <View style={{ position: 'absolute', left: 5, top: 1, width: 22, height: 19, backgroundColor: '#b91c33', borderTopLeftRadius: 18, borderTopRightRadius: 18, borderColor: '#95152a', borderWidth: .7 }} />
+    <View style={{ position: 'absolute', left: 8, top: 3, width: 12, height: 12, borderTopLeftRadius: 11, borderTopRightRadius: 9, backgroundColor: '#ed4353', transform: [{ rotate: '-11deg' }] }} />
+    <View style={{ position: 'absolute', left: 2, bottom: 2, width: 26, height: 7, backgroundColor: '#fff', borderColor: '#d0dae4', borderWidth: .7, borderRadius: 5 }} />
+    <View style={{ position: 'absolute', right: 0, top: 8, width: 9, height: 9, borderRadius: 5, backgroundColor: '#fff', borderColor: '#c9d4df', borderWidth: .7 }} />
   </View>;
 }
 
 export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
   return <Pressable accessibilityRole="button" accessibilityLabel="Merry Christmas, explore virtual labs" onPress={onPress} style={({ pressed }) => ({ backgroundColor: '#681326', borderColor: '#a65c55', borderWidth: 1, borderRadius: 18, minHeight: 185, overflow: 'hidden', padding: 16, paddingTop: 20, opacity: pressed ? .88 : 1 })}>
     <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-      <Image source={{ uri: christmasTreeImage }} resizeMode="cover" style={{ position: 'absolute', right: 0, top: 0, width: '48%', height: '100%' }} />
-      {Array.from({ length: 8 }, (_, i) => <View key={i} style={{ position: 'absolute', top: 0, bottom: 0, left: `${52 + i * 1.5}%`, width: '1.6%', backgroundColor: '#681326', opacity: 1 - i / 8 }} />)}
+      <Image source={{ uri: christmasTreeImage }} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', right: 0, top: 0, width: '48%', height: '100%' }} />
     </View>
     <View style={{ width: '58%', gap: 7 }}>
       <Text style={{ color: '#fde68a', fontSize: 10, fontWeight: '900', letterSpacing: .7 }}>SEASON’S GREETINGS</Text>

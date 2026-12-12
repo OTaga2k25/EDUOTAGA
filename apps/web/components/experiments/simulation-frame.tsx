@@ -47,6 +47,22 @@ export function SimulationFrame({
         const doc = iframeRef.current.contentWindow.document;
         if (!doc.body) return;
 
+        // Company links must never replace the embedded lab (the external site
+        // may refuse iframe rendering). Preserve the lab and its observations.
+        const protectCompanyLinks = () => {
+          for (const link of doc.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+            try {
+              const url = new URL(link.href, doc.baseURI);
+              if (url.protocol === 'https:' && ['otaga.in', 'www.otaga.in'].includes(url.hostname)) {
+                link.target = '_blank';
+                link.relList.add('noopener', 'noreferrer');
+              }
+            } catch { /* Ignore malformed links. */ }
+          }
+        };
+        protectCompanyLinks();
+        doc.addEventListener('click', protectCompanyLinks, true);
+
         const win = doc.defaultView;
         const bodyStyle = win ? win.getComputedStyle(doc.body) : null;
         const htmlStyle = win ? win.getComputedStyle(doc.documentElement) : null;
@@ -219,7 +235,7 @@ export function SimulationFrame({
     >
       <iframe
         ref={iframeRef}
-        src={`${simulationUrl}?v=2`}
+        src={`${simulationUrl}?v=3`}
         title={`${title} simulation`}
         loading="lazy"
         onLoad={handleLoad}

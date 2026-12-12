@@ -39,6 +39,14 @@ export default async function HomePage() {
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-4 sm:gap-8 sm:px-6 sm:py-8">
       <JsonLd schema={breadcrumbSchema([{ name: 'Home', path: '/' }])} />
       <WelcomeBanner />
+      <Link href="/christmas-exam-revision" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-black bg-neo-yellow p-4 text-black dark:border-white sm:p-5">
+        <div>
+          <p className="text-xs font-black uppercase tracking-wide">Christmas exam preparation</p>
+          <h2 className="mt-1 text-lg font-black sm:text-xl">Plus One &amp; Plus Two science revision</h2>
+          <p className="mt-1 text-sm font-medium">Practise physics, chemistry and biology virtual labs.</p>
+        </div>
+        <span className="rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-black">Start revision →</span>
+      </Link>
 
       <div className="sm:hidden -mt-2">
         <Suspense fallback={null}>

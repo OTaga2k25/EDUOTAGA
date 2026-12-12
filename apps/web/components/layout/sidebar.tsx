@@ -24,7 +24,6 @@ const MAIN_NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/experiments', label: 'Experiments', icon: FlaskConical },
   { href: '/search', label: 'Search', icon: Search },
-  { href: '/christmas-exam-revision', label: 'Exam revision', icon: BookOpen },
   // { href: '/simulations', label: 'Simulations', icon: MonitorPlay },
   { href: '/videos', label: 'Videos', icon: Video },
   { href: '/my-lab', label: 'My Lab', icon: LayoutDashboard },

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, BackHandler, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, Linking, Pressable, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,7 +11,7 @@ import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useTrackLastOpened } from '@/hooks/use-last-opened';
 
 import { API_BASE_URL } from '@/services/api';
-import { experimentLoadState, isNotFound, resolveSimulationUrl, SIMULATION_LOAD_TIMEOUT_MS } from '@/services/experiment-loading';
+import { experimentLoadState, isNotFound, resolveSimulationUrl, SIMULATION_LOAD_TIMEOUT_MS, isCompanyLink, isBrowserLink } from '@/services/experiment-loading';
 
 function LoadNotice({ title, description, retry, leave, busy = false }: {
   title: string;
@@ -51,6 +51,13 @@ function SimulationView({ uri, title, leave }: { uri: string; title: string; lea
     return () => clearTimeout(timer);
   }, [attempt, load]);
 
+  function openExternal(url: string) {
+    if (!isBrowserLink(url)) return;
+    void Linking.openURL(url).catch(() => {
+      Alert.alert('Unable to open link', 'Please open the link in your browser. Your experiment is still available.');
+    });
+  }
+
   if (load === 'error') return <LoadNotice title="Simulation could not load" description="Check your connection and try again. Your experiment page is still available." retry={() => { setLoad('loading'); setAttempt((n) => n + 1); }} leave={leave} />;
 
   return (
@@ -64,6 +71,15 @@ function SimulationView({ uri, title, leave }: { uri: string; title: string; lea
         showsVerticalScrollIndicator
         domStorageEnabled
         javaScriptEnabled
+        setSupportMultipleWindows
+        onOpenWindow={({ nativeEvent }) => openExternal(nativeEvent.targetUrl)}
+        onShouldStartLoadWithRequest={(request) => {
+          if (request.isTopFrame !== false && isCompanyLink(request.url)) {
+            openExternal(request.url);
+            return false;
+          }
+          return true;
+        }}
         onLoadStart={() => setLoad((current) => current === 'error' ? current : 'loading')}
         onLoad={() => setLoad((current) => current === 'error' ? current : 'ready')}
         onError={() => setLoad('error')}

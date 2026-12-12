@@ -29,7 +29,7 @@ export function ChristmasHat() {
 }
 
 export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel="Christmas exam revision, explore virtual labs" onPress={onPress} style={({ pressed }) => ({ backgroundColor: '#092540', borderColor: '#173a56', borderWidth: 2, borderRadius: 18, minHeight: 205, overflow: 'hidden', padding: 16, paddingTop: 20, opacity: pressed ? .88 : 1 })}>
+  return <Pressable accessibilityRole="button" accessibilityLabel="Merry Christmas, explore virtual labs" onPress={onPress} style={({ pressed }) => ({ backgroundColor: '#092540', borderColor: '#173a56', borderWidth: 2, borderRadius: 18, minHeight: 205, overflow: 'hidden', padding: 16, paddingTop: 20, opacity: pressed ? .88 : 1 })}>
     <ChristmasLights />
     <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 12, left: 0, right: 0, bottom: 0 }}>
       {Array.from({ length: 30 }, (_, i) => <View key={i} style={{ position: 'absolute', left: `${(i * 29 + 7) % 100}%`, top: `${(i * 37 + 3) % 92}%`, width: i % 3 === 0 ? 3 : 2, height: i % 3 === 0 ? 3 : 2, borderRadius: 3, backgroundColor: '#fff', opacity: .35 }} />)}
@@ -42,11 +42,11 @@ export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
       <View style={{ position: 'absolute', left: -4, right: -4, bottom: -9, height: 16, borderRadius: 18, backgroundColor: '#e0f2fe' }} />
     </View>
     <View style={{ width: '68%', gap: 8 }}>
-      <Text style={{ color: '#fde68a', fontSize: 10, fontWeight: '900', letterSpacing: .7 }}>MERRY CHRISTMAS · EXAM PREP</Text>
-      <Text style={{ color: '#fff', fontSize: 24, lineHeight: 29, fontWeight: '900' }}>Christmas Exam Revision</Text>
-      <Text style={{ color: '#e2e8f0', fontSize: 13, lineHeight: 18 }}>Plus One &amp; Plus Two science. Practise physics, chemistry and biology virtual labs.</Text>
+      <Text style={{ color: '#fde68a', fontSize: 10, fontWeight: '900', letterSpacing: .7 }}>SEASON’S GREETINGS</Text>
+      <Text style={{ color: '#fff', fontSize: 24, lineHeight: 29, fontWeight: '900' }}>Merry Christmas!</Text>
+      <Text style={{ color: '#e2e8f0', fontSize: 13, lineHeight: 18 }}>Celebrate the season and discover something new in our virtual labs.</Text>
       <View style={{ alignSelf: 'flex-start', backgroundColor: '#b91c2c', borderRadius: 9, minHeight: 44, justifyContent: 'center', paddingHorizontal: 10, marginBottom: 5 }}>
-        <Text style={{ color: '#fff', fontSize: 12, fontWeight: '900' }}>Explore revision labs →</Text>
+        <Text style={{ color: '#fff', fontSize: 12, fontWeight: '900' }}>Explore experiments →</Text>
       </View>
     </View>
   </Pressable>;

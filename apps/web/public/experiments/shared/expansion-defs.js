@@ -25,14 +25,19 @@ const defs={
  title:'Plasmolysis and deplasmolysis',section:'Biology · Cell biology',number:49,
  fields:[field('salt','Sodium chloride solution (% w/v)',opts([0,0.5,1,2,3],'%'),2),field('wash','Treatment',[['no','Observe salt exposure'],['yes','Expose then wash with water']],'no')],
  steps:['Peel a thin red-onion epidermis','Mount in a drop of water with coverslip','Apply selected solution at the coverslip edge'],
- duration:()=>60,action:'Observe cells',formula:'Percentage plasmolysed = number of plasmolysed cells ÷ total cells × 100.',
- hint:'A cell is counted as plasmolysed when its protoplast visibly separates from the cell wall. Cell walls remain fixed.',
+ duration:()=>M.OBSERVATION_SECONDS,action:'Start salt exposure',checkpoint:{time:M.EXPOSURE_SECONDS,count:p=>M.cellCount(M.plasmolysisTrial(+p.salt,M.EXPOSURE_SECONDS,false)),action:p=>p.wash==='yes'?'Record count & wash with water':'Record count & continue salt exposure'},formula:'Percentage plasmolysed = whole-cell count ÷ 12 × 100. Compare the count at 30 s with the final count at 60 s; round percentages to one decimal place.',
+ hint:'Count each cell once when its purple protoplast separates from the green cell wall. At 30 s record the salt-exposure count; then wash with water or continue the matched salt-only control.',
  conclusion:'Hypertonic surroundings can draw water out of living cells. Dilution can reverse plasmolysis if the cells remain viable.',
- limits:'Schematic cells and thresholds, not microscope images or measured tissue data. Wash recovery is idealized and complete.',
- values:(p,t)=>{if(p.wash==='yes'){const a=M.plasmolysis(+p.salt,Math.min(t,30));return t<=30?a:a.map(v=>v*Math.max(0,1-(t-30)/30));}return M.plasmolysis(+p.salt,t);},
- result(p){const n=this.values(p,60).filter(v=>v>1e-6).length;return [measure('Plasmolysed cells out of 12','cells',0,n),measure('Plasmolysed cells','%',1,round(n/12*100,1))];},
+ limits:'Schematic cells and thresholds, not microscope images or measured tissue data. Both treatments have a 30 s salt-exposure checkpoint and a 60 s endpoint in accelerated simulated time. Washing is idealized as gradual recovery, with less shrunken cells recovering sooner and all cells recovered by the endpoint; actual recovery depends on cell viability and conditions.',
+ values:(p,t)=>M.plasmolysisTrial(+p.salt,t,p.wash==='yes'),
+ result(p){const before=this.checkpoint.count(p),after=M.cellCount(this.values(p,M.OBSERVATION_SECONDS));return [
+ {...measure('Plasmolysed at 30 s','cells',0,before),whole:true,checkpoint:true},
+ measure('Plasmolysed at 30 s','%',1,round(before/M.CELL_COUNT*100,1)),
+ {...measure('Plasmolysed at 60 s','cells',0,after),whole:true},
+ measure('Plasmolysed at 60 s','%',1,round(after/M.CELL_COUNT*100,1))
+ ];},
  display(p,t,stage){const a=this.values(p,stage<3?0:t);let s=rect(17,18,286,213,'#e9e7c4','rx="12" stroke="#c4d6b9"');for(let i=0;i<12;i++){const x=29+(i%4)*67,y=34+Math.floor(i/4)*62,v=a[i],inset=v>1e-6?4+v*12:1;s+=rect(x,y,62,57,'#e6ead0','rx="3" stroke="#73936d" stroke-width="2"')+rect(x+inset,y+inset,62-2*inset,57-2*inset,'#a65078','rx="5" opacity=".88"')+'<circle cx="'+(x+31)+'" cy="'+(y+28)+'" r="4" fill="#6a3253"/>'; }return s+text(20,248,'12 schematic cells · '+(p.wash==='yes'&&t>30?'Fresh water wash':'Salt exposure'),'#d8e9e9',11);},
- live(p,t,stage){const n=this.values(p,stage<3?0:t).filter(v=>v>1e-6).length;return n+' / 12 cells plasmolysed';}
+ live(p,t,stage){const n=M.cellCount(this.values(p,stage<3?0:t));return n+' / 12 cells plasmolysed';}
 },
 'chemical-kinetics':{
  title:'Chemical kinetics',section:'Chemistry · Reaction rates',number:50,

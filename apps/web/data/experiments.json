@@ -10933,20 +10933,20 @@
       {
         "order": 4,
         "title": "Observe",
-        "description": "Watch the protoplast separate from the cell wall."
+        "description": "Observe salt exposure until the 30-second simulated checkpoint."
       },
       {
         "order": 5,
-        "title": "Record",
-        "description": "Count plasmolysed cells and calculate their percentage."
+        "title": "Record initial count",
+        "description": "Count separated protoplasts out of 12 and save the whole-cell count before washing or continuing the salt-only control."
       },
       {
         "order": 6,
         "title": "Compare recovery",
-        "description": "Select exposure followed by washing and compare with salt exposure alone."
+        "description": "At 60 simulated seconds record the final count and calculate both percentages. Compare washed and salt-only trials at the same salt concentration."
       }
     ],
-    "observation": "Higher salt exposure produces more plasmolysed cells in the illustrative model. Cell walls remain fixed. Washing is modeled as reversing separation in viable cells.",
+    "observation": "Record the plasmolysed cell count and percentage at 30 and 60 simulated seconds. The matched salt-only control continues exposure; washed cells recover gradually in the idealized model. Cell walls remain fixed. Real tissue recovery varies.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],

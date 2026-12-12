@@ -254,6 +254,8 @@ function starfield(ctx,W,H,seed){
 }
 /* Velocity-Verlet integration with symmetric half-kicks. */
 const step=GravityModel.step;
+function fixedPhysicsFrames(){let previous=null,carry=0;return function(now=performance.now()){if(previous===null){previous=now;return 0;}carry+=Math.min(100,Math.max(0,now-previous));previous=now;const count=Math.floor(carry/(1000/60));carry-=count*(1000/60);return count;};}
+
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ HERO · orbiting system ============ */
@@ -263,7 +265,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let t=0;
   const orbs=[{a:76,b:30,s:1.5,c:'#4fc3f7',r:5},{a:128,b:52,s:0.92,c:'#6ee7a8',r:6.5},
               {a:186,b:76,s:0.56,c:'#e453a0',r:5},{a:250,b:104,s:0.34,c:'#c9b6ff',r:4}];
-  function frame(){
+  const physicsClock=fixedPhysicsFrames();
+  function frame(now){
+    const physicsFrames=physicsClock(now);
     ctx.clearRect(0,0,W,H);
     starfield(ctx,W,H,3);
     orbs.forEach(o=>{
@@ -352,7 +356,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   document.getElementById('cannonClear').onclick=()=>{traces.length=0;ball=null;status='';};
 
-  function frame(){
+  const physicsClock=fixedPhysicsFrames();
+  function frame(now){
+    const physicsFrames=physicsClock(now);
     ctx.clearRect(0,0,W,H);
     starfield(ctx,W,H,11);
 
@@ -388,7 +394,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* active ball physics */
     if(ball&&ball.alive){
-      for(let s=0;s<3;s++){
+      for(let s=0;s<3*physicsFrames;s++){
         const r=step(ball,cx,cy,GM,0.10,R);
         ball.pts.push({x:ball.x,y:ball.y});
         if(ball.pts.length>4000)ball.pts.shift();
@@ -496,11 +502,13 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   cv.addEventListener('pointerleave',()=>hot=false);
 
   const WC=['#ffd54f','#6ee7a8','#4fc3f7','#e453a0','#c9b6ff','#ff9d6e'];
-  function frame(){
+  const physicsClock=fixedPhysicsFrames();
+  function frame(now){
+    const physicsFrames=physicsClock(now);
     ctx.clearRect(0,0,W,H);
     starfield(ctx,W,H,7);
     if(p){
-      for(let s=0;s<4;s++){
+      for(let s=0;s<4*physicsFrames;s++){
         const r=step(p,cx,cy,GM,0.09,0);
         pts.push({x:p.x,y:p.y});
         if(pts.length>5200)pts.shift();
@@ -603,14 +611,16 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     status='fell';
   }
 
-  function frame(){
+  const physicsClock=fixedPhysicsFrames();
+  function frame(now){
+    const physicsFrames=physicsClock(now);
     ctx.clearRect(0,0,W,H);
     starfield(ctx,W,H,19);
     const w=WORLDS[wk];
     const vesc=Math.sqrt(2*w.GM/w.R);
     /* integrate only while in flight — stop hard on planet/moon collision */
     if(craft&&!craft.done){
-      for(let s=0;s<3;s++){
+      for(let s=0;s<3*physicsFrames;s++){
         const prevX=craft.x, prevY=craft.y;
         const r=step(craft,cx,cy,w.GM,0.10,w.R);
         apo=Math.max(apo,r-w.R);
@@ -737,7 +747,9 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
   cv.addEventListener('pointerleave',()=>{if(!drag)hot=false;});
 
-  function frame(){
+  const physicsClock=fixedPhysicsFrames();
+  function frame(now){
+    const physicsFrames=physicsClock(now);
     ctx.clearRect(0,0,W,H);
     starfield(ctx,W,H,29);
 
@@ -745,7 +757,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Earth and spacecraft advance by exactly the same simulated time.
 
     if(p){
-      for(let s=0;s<4;s++){
+      for(let s=0;s<4*physicsFrames;s++){
         const r=step(p,cx,cy,GM,0.09,R);elapsed+=.09;earthAng=(earthAng+OMEGA_EARTH*.09)%(2*Math.PI);
         pts.push({x:p.x,y:p.y});
         if(pts.length>5000)pts.shift();

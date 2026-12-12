@@ -41,17 +41,29 @@ export function ChristmasHat() {
   </View>;
 }
 
+// Smooth transparent PNG overlay, matching the burgundy banner color.
+const bannerFade = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAACCAYAAACQRtQYAAAEDUlEQVR4AQECBP37AFAQH/9QEB//UBAf/1AQH/9QEB/+UBAf/lAQH/1QEB/9UBAf/FAQH/tQEB/7UBAf+lAQH/lQEB/4UBAf9lAQH/VQEB/0UBAf81AQH/FQEB/wUBAf7lAQH+xQEB/rUBAf6VAQH+dQEB/lUBAf41AQH+FQEB/fUBAf3VAQH9tQEB/ZUBAf11AQH9RQEB/SUBAf0FAQH81QEB/LUBAfyFAQH8ZQEB/DUBAfwFAQH75QEB+7UBAfuFAQH7ZQEB+zUBAfsFAQH61QEB+qUBAfqFAQH6VQEB+iUBAfn1AQH5xQEB+ZUBAfllAQH5NQEB+QUBAfjVAQH4pQEB+HUBAfhFAQH4FQEB9+UBAfe1AQH3hQEB91UBAfclAQH29QEB9sUBAfaVAQH2ZQEB9jUBAfYFAQH11QEB9aUBAfV1AQH1VQEB9SUBAfT1AQH0xQEB9JUBAfR1AQH0RQEB9BUBAfP1AQHzxQEB85UBAfN1AQHzRQEB8yUBAfL1AQHy1QEB8rUBAfKFAQHyZQEB8kUBAfIlAQHyBQEB8eUBAfHFAQHxpQEB8YUBAfFlAQHxRQEB8TUBAfEVAQHw9QEB8OUBAfDFAQHwtQEB8KUBAfCVAQHwdQEB8GUBAfBVAQHwRQEB8EUBAfA1AQHwJQEB8CUBAfAVAQHwFQEB8AUBAfAFAQHwBQEB8AAFAQH/9QEB//UBAf/1AQH/9QEB/+UBAf/lAQH/1QEB/9UBAf/FAQH/tQEB/7UBAf+lAQH/lQEB/4UBAf9lAQH/VQEB/0UBAf81AQH/FQEB/wUBAf7lAQH+xQEB/rUBAf6VAQH+dQEB/lUBAf41AQH+FQEB/fUBAf3VAQH9tQEB/ZUBAf11AQH9RQEB/SUBAf0FAQH81QEB/LUBAfyFAQH8ZQEB/DUBAfwFAQH75QEB+7UBAfuFAQH7ZQEB+zUBAfsFAQH61QEB+qUBAfqFAQH6VQEB+iUBAfn1AQH5xQEB+ZUBAfllAQH5NQEB+QUBAfjVAQH4pQEB+HUBAfhFAQH4FQEB9+UBAfe1AQH3hQEB91UBAfclAQH29QEB9sUBAfaVAQH2ZQEB9jUBAfYFAQH11QEB9aUBAfV1AQH1VQEB9SUBAfT1AQH0xQEB9JUBAfR1AQH0RQEB9BUBAfP1AQHzxQEB85UBAfN1AQHzRQEB8yUBAfL1AQHy1QEB8rUBAfKFAQHyZQEB8kUBAfIlAQHyBQEB8eUBAfHFAQHxpQEB8YUBAfFlAQHxRQEB8TUBAfEVAQHw9QEB8OUBAfDFAQHwtQEB8KUBAfCVAQHwdQEB8GUBAfBVAQHwRQEB8EUBAfA1AQHwJQEB8CUBAfAVAQHwFQEB8AUBAfAFAQHwBQEB8ADFH+gfrC2d8AAAAASUVORK5CYII=';
+
 export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
-  return <Pressable accessibilityRole="button" accessibilityLabel="Merry Christmas, explore virtual labs" onPress={onPress} style={({ pressed }) => ({ backgroundColor: '#681326', borderColor: '#a65c55', borderWidth: 1, borderRadius: 18, minHeight: 185, overflow: 'hidden', padding: 16, paddingTop: 20, opacity: pressed ? .88 : 1 })}>
-    <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-      <Image source={{ uri: christmasTreeImage }} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', right: 0, top: 0, width: '48%', height: '100%' }} />
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const artWidth = size.height > 0 ? Math.min(size.height * .75, size.width * .43) : 120;
+  return <Pressable
+    accessibilityRole="button"
+    accessibilityLabel="Merry Christmas, explore virtual labs"
+    onPress={onPress}
+    onLayout={({ nativeEvent: { layout } }) => setSize(previous => previous.width === layout.width && previous.height === layout.height ? previous : { width: layout.width, height: layout.height })}
+    style={({ pressed }) => ({ backgroundColor: '#50101f', borderRadius: 16, minHeight: 160, overflow: 'hidden', paddingHorizontal: 16, paddingVertical: 16, justifyContent: 'center', opacity: pressed ? .9 : 1 })}
+  >
+    <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: artWidth, overflow: 'hidden' }}>
+      <Image source={{ uri: christmasTreeImage }} resizeMode="cover" fadeDuration={0} style={{ width: '100%', height: '100%' }} />
+      <Image source={{ uri: bannerFade }} resizeMode="stretch" fadeDuration={0} style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '56%', height: '100%' }} />
     </View>
-    <View style={{ width: '58%', gap: 7 }}>
-      <Text style={{ color: '#fde68a', fontSize: 10, fontWeight: '900', letterSpacing: .7 }}>SEASON’S GREETINGS</Text>
-      <Text style={{ color: '#fff', fontSize: 27, lineHeight: 31, fontWeight: '900', fontFamily: 'serif' }}>Merry Christmas!</Text>
-      <Text style={{ color: '#fff0db', fontSize: 13, lineHeight: 18 }}>Wishing you a joyful holiday season.</Text>
-      <View style={{ alignSelf: 'flex-start', backgroundColor: '#f7ce80', borderRadius: 20, minHeight: 44, justifyContent: 'center', paddingHorizontal: 10, marginBottom: 5 }}>
-        <Text style={{ color: '#3b1a15', fontSize: 12, fontWeight: '900' }}>Explore experiments →</Text>
+    <View style={{ width: '66%', gap: 5 }}>
+      <Text style={{ color: '#f6d48d', fontSize: 10, fontWeight: '700', letterSpacing: .7 }}>SEASON’S GREETINGS</Text>
+      <Text style={{ color: '#fff3d9', fontSize: 25, lineHeight: 29, fontWeight: '700', fontFamily: 'serif' }}>Merry Christmas!</Text>
+      <Text style={{ color: '#fff0e6', fontSize: 12, lineHeight: 17 }}>Wishing you a joyful holiday season.</Text>
+      <View style={{ alignSelf: 'flex-start', backgroundColor: '#f8d58d', borderRadius: 20, minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, marginTop: 4 }}>
+        <Text style={{ color: '#481b15', fontSize: 12, fontWeight: '700' }}>Explore experiments →</Text>
       </View>
     </View>
   </Pressable>;

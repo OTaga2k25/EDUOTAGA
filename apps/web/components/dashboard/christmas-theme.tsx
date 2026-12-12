@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { christmasTreeImage } from './christmas-tree-image';
 import { isChristmasThemeActive } from '@eduotaga/utils';
 
 export function useChristmasTheme() {
@@ -34,20 +35,18 @@ export function ChristmasHat() {
 export function ChristmasRevisionBanner() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <Link href="/experiments" className="relative isolate flex min-h-48 overflow-hidden rounded-2xl border-2 border-[#ca9c59] bg-[#8f142b] p-5 text-white shadow-lg sm:min-h-56 sm:p-7">
-    <ChristmasLights />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse at 75% 40%, #cc3045 0%, #9b1d34 43%, #550c22 100%)' }} />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1.6px), radial-gradient(circle, #bddffb 1px, transparent 2px)', backgroundSize: '31px 37px, 57px 49px', backgroundPosition: '0 0, 15px 24px' }} />
-    <div className="relative z-10 flex w-[65%] flex-col items-start justify-center sm:w-3/5">
+  return <Link href="/experiments" className="relative isolate flex min-h-44 overflow-hidden rounded-2xl border border-[#a65c55] bg-[#681326] p-5 text-white shadow-lg sm:min-h-52 sm:p-7">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'linear-gradient(110deg,#430c1c,#7e1829 65%,#951e30)' }} />
+
+    <div className="relative z-10 flex w-[60%] flex-col items-start justify-center sm:w-3/5">
       <p className="text-[10px] font-black uppercase tracking-widest text-amber-200 sm:text-xs">Season’s greetings</p>
-      <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-amber-100 sm:text-5xl">Merry Christmas!</h2>
-      <p className="mt-2 text-xs leading-relaxed text-amber-50 sm:text-base">Celebrate the season and discover something new in our virtual labs.</p>
-      <span className="mt-4 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-black text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
+      <h2 className="mt-2 font-serif text-[28px] font-bold leading-tight text-amber-100 sm:text-5xl">Merry Christmas!</h2>
+      <p className="mt-2 text-xs leading-relaxed text-amber-50 sm:text-base">Wishing you a joyful holiday season.</p>
+      <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-black text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 flex w-[42%] items-end justify-center sm:w-[42%]">
-      <img src="/images/christmas-labs.svg" alt="" className="h-full w-full object-contain object-bottom" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[48%] sm:w-[45%]">
+      <img src={christmasTreeImage} alt="" className="h-full w-full object-cover object-center" style={{ maskImage: 'linear-gradient(to right, transparent, black 23%)' }} />
     </div>
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-3 left-0 right-0 h-6 rounded-[50%] bg-[#e0f2fe]" />
   </Link>;
 }
 
@@ -63,13 +62,13 @@ export function ChristmasSnow() {
   }, []);
   if (!active || !visible) return null;
   return <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15] overflow-hidden motion-reduce:hidden">
-    <style>{'@keyframes edu-christmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}8%{opacity:.8}90%{opacity:.65}100%{transform:translate3d(26px,105vh,0);opacity:0}}'}</style>
-    {Array.from({ length: 32 }, (_, i) => <span key={i} className="absolute top-0 rounded-full bg-white" style={{ left: ((i * 73 + 17) % 100) + '%', width: i % 4 === 0 ? 5 : 3, height: i % 4 === 0 ? 5 : 3, boxShadow: '0 0 2px #83a8c8', animation: 'edu-christmas-fall ' + (9 + i % 7) + 's linear infinite', animationDelay: '-' + (i * .73) + 's' }} />)}
+    <style>{'@keyframes edu-christmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}8%{opacity:.55}90%{opacity:.38}100%{transform:translate3d(26px,105vh,0);opacity:0}}'}</style>
+    {Array.from({ length: 20 }, (_, i) => <span key={i} className="absolute top-0 rounded-full bg-white" style={{ left: ((i * 73 + 17) % 100) + '%', width: i % 4 === 0 ? 5 : 3, height: i % 4 === 0 ? 5 : 3, boxShadow: '0 0 2px #83a8c8', animation: 'edu-christmas-fall ' + (9 + i % 7) + 's linear infinite', animationDelay: '-' + (i * .73) + 's' }} />)}
   </div>;
 }
 
 export function ChristmasSidebarArt() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <img aria-hidden="true" alt="" src="/images/christmas-labs.svg" className="pointer-events-none mx-auto hidden h-24 w-full object-contain lg:block" />;
+  return <img aria-hidden="true" alt="" src={christmasTreeImage} className="pointer-events-none mx-auto mb-3 hidden h-24 w-full rounded-xl object-cover lg:block" />;
 }

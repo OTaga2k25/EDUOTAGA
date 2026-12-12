@@ -1,3 +1,4 @@
+function fixedFrameSteps(){let previous=null,carry=0;return function(now=performance.now()){if(previous===null){previous=now;return 0;}carry+=Math.min(100,Math.max(0,now-previous));previous=now;const count=Math.floor(carry/(1000/60));carry-=count*(1000/60);return count;};}
 /* ============ shared helpers ============ */
 function pos(cv,e){const r=cv.getBoundingClientRect();
   return {x:(e.clientX-r.left)*(cv.width/r.width), y:(e.clientY-r.top)*(cv.height/r.height)};}
@@ -74,9 +75,10 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   cv.addEventListener('pointerup',()=>dragging=false);
   cv.addEventListener('pointerleave',()=>hot=false);
 
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    if(running){ride=EnergyModel.advanceTrack(ride,height,9,0,24,W-24,0.025);carX=ride.x;}
+  const trackSteps=fixedFrameSteps();
+  function frame(now){
+    const count=trackSteps(now);ctx.clearRect(0,0,W,H);
+    if(running){for(let i=0;i<count;i++)ride=EnergyModel.advanceTrack(ride,height,9,0,24,W-24,0.025);carX=ride.x;}
     const h=height(carX);
     /* ground + track */
     ctx.fillStyle='#1c150e';ctx.fillRect(0,ground,W,H-ground);
@@ -500,9 +502,10 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   cv.addEventListener('pointerleave',()=>hot=false);
 
   const g=0.5;
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    if(run){ride=EnergyModel.advanceTrack(ride,height,1.4,mu*1.4,cx-262,cx+262,0.3);sx=ride.x;thermal=ride.heat;}
+  const trackSteps=fixedFrameSteps();
+  function frame(now){
+    const count=trackSteps(now);ctx.clearRect(0,0,W,H);
+    if(run){for(let i=0;i<count;i++)ride=EnergyModel.advanceTrack(ride,height,1.4,mu*1.4,cx-262,cx+262,0.3);sx=ride.x;thermal=ride.heat;}
     const h=height(sx);
     /* pipe */
     ctx.strokeStyle='#8a7c66';ctx.lineWidth=5;ctx.beginPath();

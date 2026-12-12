@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { christmasTreeImage } from './christmas-tree-image';
 import { christmasBannerImage } from './christmas-banner-image';
+import { SnowPile } from './snow-pile';
 import { isChristmasThemeActive } from '@eduotaga/utils';
 
 export function useChristmasTheme() {
@@ -45,7 +46,9 @@ export function ChristmasRevisionBanner() {
   const active = useChristmasTheme();
   if (!active) return null;
   // The artwork's left edge is already faded to the banner colour (#3a020a), so it sits flush with no CSS mask or seam.
-  return <Link href="/experiments" className="relative isolate flex min-h-[168px] items-center overflow-hidden rounded-2xl border-2 border-black bg-[#3a020a] px-5 py-5 text-white shadow-neo dark:border-white sm:min-h-[200px] sm:px-8">
+  // On wide screens the drift stops before the boy's desk, which sits on the banner's top edge.
+  return <SnowPile inset={14} insetRight="var(--banner-snow-right)" className="[--banner-snow-right:14px] sm:[--banner-snow-right:380px]">
+  <Link href="/experiments" className="relative isolate flex min-h-[168px] items-center overflow-hidden rounded-2xl border-2 border-black bg-[#3a020a] px-5 py-5 text-white shadow-neo dark:border-white sm:min-h-[200px] sm:px-8">
     <img aria-hidden="true" alt="" src={christmasBannerImage} className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none select-none" />
     <div className="relative flex max-w-[58%] flex-col items-start sm:max-w-[55%]">
       <p className="text-[10px] font-bold uppercase tracking-widest text-[#f6d48d] sm:text-xs">Season’s greetings</p>
@@ -53,7 +56,8 @@ export function ChristmasRevisionBanner() {
       <p className="mt-1.5 text-xs leading-relaxed text-[#fff0e6] sm:text-sm">Wishing you a joyful holiday season.</p>
       <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-bold text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
-  </Link>;
+  </Link>
+  </SnowPile>;
 }
 
 const snowTile = '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="12" viewBox="0 0 60 12"><path d="M0 4Q8 .5 16 3Q24 0 32 2.5Q42 0 50 3Q56 1 60 4V6Q55 7.5 50 6.5Q46 6 44 7Q42 9.5 40 7.2Q35 6 30 7Q22 8 17 7Q15 11.6 13 7.5Q7 6.5 0 6Z" fill="#fff" stroke="#c3d2e0" stroke-width=".8"/></svg>';
@@ -91,8 +95,8 @@ export function ChristmasSnow() {
       const size = flake ? 11 + (i % 3) * 3 : i % 5 === 0 ? 6 : i % 3 === 0 ? 5 : 4;
       const motion = { animation: 'edu-christmas-fall ' + (8 + i % 9) + 's linear infinite', animationDelay: '-' + (i * .53) + 's', left: ((i * 37 + 11) % 100) + '%' };
       return flake
-        ? <svg key={i} viewBox="0 0 24 24" width={size} height={size} className="absolute top-0" style={{ ...motion, filter: 'drop-shadow(0 0 1px rgba(60,90,130,.55))' }}><g stroke="#fff" strokeWidth="2.4" strokeLinecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" /><path d="M9 4l3 3 3-3M9 20l3-3 3 3M3.8 10.5l4.1-1.1-1.1-4.1M20.2 13.5l-4.1 1.1 1.1 4.1M3.8 13.5l4.1 1.1-1.1 4.1M20.2 10.5l-4.1-1.1 1.1-4.1" /></g></svg>
-        : <span key={i} className="absolute top-0 rounded-full bg-white" style={{ ...motion, width: size, height: size, boxShadow: '0 0 0 1px rgba(127,152,179,.55), 0 1px 3px rgba(40,70,110,.25)' }} />;
+        ? <svg key={i} viewBox="0 0 24 24" width={size} height={size} className="absolute top-0" style={{ ...motion, filter: 'drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 0 .5px rgba(90,120,160,.5))' }}><g stroke="#fff" strokeWidth="2.4" strokeLinecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" /><path d="M9 4l3 3 3-3M9 20l3-3 3 3M3.8 10.5l4.1-1.1-1.1-4.1M20.2 13.5l-4.1 1.1 1.1 4.1M3.8 13.5l4.1 1.1-1.1 4.1M20.2 10.5l-4.1-1.1 1.1-4.1" /></g></svg>
+        : <span key={i} className="absolute top-0 rounded-full" style={{ ...motion, width: size, height: size, background: 'radial-gradient(circle at 40% 35%, #fff 0 45%, rgba(255,255,255,.85) 70%, rgba(255,255,255,0) 100%)', boxShadow: '0 0 4px 1px rgba(255,255,255,.9), 0 0 0 .5px rgba(110,140,175,.35)', filter: size <= 4 ? 'blur(.4px)' : undefined }} />;
     })}
   </div>;
 }

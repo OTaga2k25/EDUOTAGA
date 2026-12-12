@@ -17,16 +17,17 @@ type Flake = { x: number; y: number; vx: number; vy: number; r: number; life: nu
  * During the Christmas window, snow slowly piles up on the top edge of the wrapped card;
  * dragging across the drift brushes it off. Outside the window it renders the children unchanged.
  */
-export function SnowPile({ children, className, inset = 8, sink = 3 }: { children: ReactNode; className?: string; inset?: number; /** px the drift sits down into the box's top edge */ sink?: number }) {
+export function SnowPile({ children, className, inset = 8, insetRight, sink = 3 }: { children: ReactNode; className?: string; inset?: number; /** right gap when it differs from `inset`: px, or any CSS length such as a custom property */ insetRight?: number | string; /** px the drift sits down into the box's top edge */ sink?: number }) {
   const festive = useChristmasTheme();
   if (!festive) return <>{children}</>;
   return <div className={cn('relative', className)}>
     {children}
-    <SnowPileLayer inset={inset} sink={sink} />
+    <SnowPileLayer left={inset} right={insetRight ?? inset} sink={sink} />
   </div>;
 }
 
-function SnowPileLayer({ inset, sink }: { inset: number; sink: number }) {
+function SnowPileLayer({ left, right, sink }: { left: number; right: number | string; sink: number }) {
+  const rightCss = typeof right === 'number' ? `${right}px` : right;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitRef = useRef<HTMLDivElement>(null);
 
@@ -175,7 +176,7 @@ function SnowPileLayer({ inset, sink }: { inset: number; sink: number }) {
   }, []);
 
   return <>
-    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute bottom-full z-20" style={{ left: inset, right: inset, width: `calc(100% - ${inset * 2}px)`, height: CANVAS_H, transform: `translateY(${sink}px)` }} />
-    <div ref={hitRef} aria-hidden="true" title="Drag to brush off the snow" className="absolute bottom-full z-20 touch-none" style={{ left: inset, right: inset, height: HIT_H, cursor: 'grab', pointerEvents: 'none', transform: `translateY(${sink}px)` }} />
+    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute bottom-full z-20" style={{ left, right: rightCss, width: `calc(100% - ${left}px - ${rightCss})`, height: CANVAS_H, transform: `translateY(${sink}px)` }} />
+    <div ref={hitRef} aria-hidden="true" title="Drag to brush off the snow" className="absolute bottom-full z-20 touch-none" style={{ left, right: rightCss, height: HIT_H, cursor: 'grab', pointerEvents: 'none', transform: `translateY(${sink}px)` }} />
   </>;
 }

@@ -163,9 +163,9 @@ export function ChristmasSnow() {
       const y = progress.interpolate({ inputRange: [0, 1 - phase - .00001, 1 - phase, 1], outputRange: [phase * height, height + 8, -8, phase * height] });
       const left = ((i * 37 + 11) % 100) / 100 * Math.max(0, width - 14);
       if (i % 4 === 1) return <Animated.View key={i} style={{ position: 'absolute', left, top: 0, opacity: .9, transform: [{ translateY: y }] }}>
-        <Ionicons name="snow" size={11 + (i % 3) * 3} color="#fff" style={{ textShadowColor: 'rgba(60,90,130,.7)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 0 } }} />
+        <Ionicons name="snow" size={11 + (i % 3) * 3} color="#fff" style={{ textShadowColor: 'rgba(90,120,160,.45)', textShadowRadius: 1.5, textShadowOffset: { width: 0, height: 0 } }} />
       </Animated.View>;
-      return <Animated.View key={i} style={{ position: 'absolute', left, top: 0, width: size + 1, height: size + 1, borderRadius: (size + 1) / 2, backgroundColor: '#ffffff', borderWidth: .8, borderColor: '#8fa7c0', opacity: .9, transform: [{ translateY: y }] }} />;
+      return <Animated.View key={i} style={{ position: 'absolute', left, top: 0, width: size + 1, height: size + 1, borderRadius: (size + 1) / 2, backgroundColor: '#ffffff', borderWidth: .6, borderColor: 'rgba(150,175,205,.45)', opacity: .95, shadowColor: '#fff', shadowOpacity: .9, shadowRadius: 2, shadowOffset: { width: 0, height: 0 }, transform: [{ translateY: y }] }} />;
     })}
   </View>;
 }

@@ -6,7 +6,7 @@ import {
 } from '@eduotaga/constants';
 import { JsonLd } from '@/components/seo/json-ld';
 import { breadcrumbSchema, canonical } from '@/lib/seo';
-import { ChristmasRevisionBanner } from '@/components/dashboard/christmas-theme';
+import { ChristmasRevisionBanner, ChristmasSnow } from '@/components/dashboard/christmas-theme';
 import { WelcomeBanner } from '@/components/dashboard/welcome-banner';
 import { LearningPath } from '@/components/dashboard/learning-path';
 import { ContinueLearningClient } from '@/components/dashboard/continue-learning-client';
@@ -41,6 +41,7 @@ export default async function HomePage() {
       <JsonLd schema={breadcrumbSchema([{ name: 'Home', path: '/' }])} />
       <WelcomeBanner />
       <ChristmasRevisionBanner />
+      <ChristmasSnow />
 
       <div className="sm:hidden -mt-2">
         <Suspense fallback={null}>

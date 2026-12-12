@@ -206,4 +206,14 @@
     "icon": "atom",
     "color": "sky"
   }
+,
+  {
+    "id": "thermal-properties",
+    "slug": "thermal-properties",
+    "name": "Thermal Properties of Matter",
+    "description": "Explore temperature, heat transfer and cooling curves through virtual experiments.",
+    "categoryId": "physics",
+    "icon": "atom",
+    "color": "orange"
+  }
 ]

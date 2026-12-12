@@ -106,6 +106,7 @@ if (typeof document !== 'undefined') {
     var SPAN = X1 - X0;
     var HINGE = { x: 185, y: 40 };
 
+    var recordSequence = 0;
     var state = {
       rh: 2,
       x: 450,
@@ -191,6 +192,7 @@ if (typeof document !== 'undefined') {
 
     function record() {
       var c = current();
+      if (c.vc > c.vw || c.vc < 0) { say('err', 'No balance point exists on this wire at the selected gradient.'); render(); return; }
       if (Math.abs(c.defl) >= Pot.NULL_TOL) {
         say('err', 'The galvanometer is not at zero (' + fmt(c.defl, 1) + ' div). Fine-tune the jockey and try again.');
         render(); return;
@@ -210,6 +212,7 @@ if (typeof document !== 'undefined') {
         var existing = -1;
         state.rows.forEach(function (r, i) { if (r.R === state.R) existing = i; });
         if (existing >= 0) state.rows[existing].l2 = state.x; else state.rows.push({ R: state.R, l2: state.x });
+        state.rows.find(function (r) { return r.R === state.R; }).recordedAt = ++recordSequence;
         state.rows.sort(function (a, b) { return a.R - b.R; });
         state.revealed = false;
         say('good', 'Recorded l₂ = ' + fmt(state.x, 1) + ' cm for R = ' + state.R + ' Ω. Try another R.');
@@ -234,7 +237,7 @@ if (typeof document !== 'undefined') {
     $('k2Btn').addEventListener('click', function () { state.k2 = !state.k2; state.msg = null; render(); });
     $('recordBtn').addEventListener('click', record);
 
-    $('delLast').addEventListener('click', function () { state.rows.pop(); state.revealed = false; state.msg = null; render(); });
+    $('delLast').addEventListener('click', function () { if (state.rows.length) { var newest = state.rows.reduce(function (a, b) { return a.recordedAt > b.recordedAt ? a : b; }); state.rows.splice(state.rows.indexOf(newest), 1); } state.revealed = false; state.msg = null; render(); });
     $('resetAll').addEventListener('click', function () { clearReadings(); say('warn', 'Readings cleared.'); render(); });
     $('newCell').addEventListener('click', function () {
       state.cell = Pot.newCell(); clearReadings(); state.k2 = false;
@@ -284,7 +287,7 @@ if (typeof document !== 'undefined') {
       tag.setAttribute('x', Pot.clamp(px, 90, 810));
       tag.textContent = fmt(state.x, 1) + ' cm';
       $('needle').setAttribute('transform', 'rotate(' + (c.defl * 1.5) + ' 290 95)');
-      var atNull = Math.abs(c.defl) < Pot.NULL_TOL;
+      var atNull = c.vc <= c.vw && c.vc >= 0 && Math.abs(c.defl) < Pot.NULL_TOL;
       var galHint = $('galHint');
       $('galCircle').setAttribute('class', 'gal' + (atNull ? ' null' : ''));
       galHint.setAttribute('class', 'lbl galhint' + (atNull ? ' null' : ''));

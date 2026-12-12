@@ -245,7 +245,7 @@ function refractedRay(ctx,lp,tip,color,W){
   function frame(){
     ctx.clearRect(0,0,W,H);
     const d=lensX-objX;
-    const atF=Math.abs(d-f)<3;
+    const atF=Math.abs(d-f)<1e-8;
     const v=atF?Infinity:(f*d)/(d-f);
     const m=atF?Infinity:-v/d;
     const tipObj={x:objX,y:axisY-objH};
@@ -408,9 +408,9 @@ function refractedRay(ctx,lp,tip,color,W){
     ctx.beginPath();ctx.arc(hitX,surfaceY,52,Math.PI/2,Math.PI/2+critical);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle='#5be08a';ctx.fillText('critical '+critDeg.toFixed(0)+'°',hitX-Math.sin(critical)*70-30,surfaceY+Math.cos(critical)*70+12);
 
-    const TIR=th1>=critical;
+    const TIR=th1>critical+1e-9;
     if(!TIR){
-      const th2=Math.asin(n2*Math.sin(th1)); // dense→air
+      const th2=Math.asin(Math.min(1,n2*Math.sin(th1))); // dense→air
       const Lr=240,rx=hitX+Math.sin(th2)*Lr,ry=surfaceY-Math.cos(th2)*Lr;
       ctx.strokeStyle='#5cd6e6';ctx.lineWidth=2.6;
       ctx.beginPath();ctx.moveTo(hitX,surfaceY);ctx.lineTo(rx,ry);ctx.stroke();
@@ -419,7 +419,7 @@ function refractedRay(ctx,lp,tip,color,W){
       ctx.strokeStyle='rgba(244,164,23,.32)';ctx.lineWidth=1.4;
       ctx.beginPath();ctx.moveTo(hitX,surfaceY);
       ctx.lineTo(hitX+Math.sin(th1)*170,surfaceY+Math.cos(th1)*170);ctx.stroke();
-      read.innerHTML='θᵢ = <b>'+th1deg.toFixed(0)+'°</b> &lt; critical <b>'+critDeg.toFixed(1)+'°</b><br>Light <b>escapes</b>, bending away from the normal (refraction ≈ '+(th2*180/Math.PI).toFixed(1)+'°). A little reflects back too.';
+      read.innerHTML=Math.abs(th1-critical)<=1e-9?'At the critical angle, the limiting refracted ray runs along the boundary (90°).':'θᵢ = <b>'+th1deg.toFixed(1)+'°</b> &lt; critical <b>'+critDeg.toFixed(1)+'°</b><br>Light <b>escapes</b>, bending away from the normal (refraction ≈ '+(th2*180/Math.PI).toFixed(1)+'°). A little reflects back too.';
     }else{
       const Lr=260,rx=hitX+Math.sin(th1)*Lr,ry=surfaceY+Math.cos(th1)*Lr;
       ctx.strokeStyle='#e8511d';ctx.lineWidth=3;
@@ -427,7 +427,7 @@ function refractedRay(ctx,lp,tip,color,W){
       arrow(ctx,(hitX+rx)/2,(surfaceY+ry)/2,Math.atan2(ry-surfaceY,rx-hitX),'#e8511d',8);
       ctx.fillStyle='#e8511d';ctx.font="700 18px 'Space Grotesk'";
       ctx.fillText('TOTAL INTERNAL REFLECTION',Math.min(hitX+14,W-330),Math.max(46,surfaceY-46));
-      read.innerHTML='θᵢ = <b>'+th1deg.toFixed(0)+'°</b> ≥ critical <b>'+critDeg.toFixed(1)+'°</b><br>🚫 Nothing escapes — the surface is now a <b>perfect mirror</b>. This is the light trapped inside an optical fibre.';
+      read.innerHTML='θᵢ = <b>'+th1deg.toFixed(0)+'°</b> &gt; critical <b>'+critDeg.toFixed(1)+'°</b><br>🚫 Nothing escapes — the surface is now a <b>perfect mirror</b>. This is the light trapped inside an optical fibre.';
     }
     requestAnimationFrame(frame);
   }

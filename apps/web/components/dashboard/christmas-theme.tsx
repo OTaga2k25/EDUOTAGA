@@ -43,17 +43,16 @@ export function ChristmasHat() {
 export function ChristmasRevisionBanner() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <Link href="/experiments" className="relative isolate flex min-h-44 overflow-hidden rounded-2xl border border-[#a65c55] bg-[#681326] p-5 text-white shadow-lg sm:min-h-52 sm:p-7">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'linear-gradient(110deg,#430c1c,#7e1829 65%,#951e30)' }} />
-
-    <div className="relative z-10 flex w-[60%] flex-col items-start justify-center sm:w-3/5">
-      <p className="text-[10px] font-black uppercase tracking-widest text-amber-200 sm:text-xs">Season’s greetings</p>
-      <h2 className="mt-2 font-serif text-[28px] font-bold leading-tight text-amber-100 sm:text-5xl">Merry Christmas!</h2>
-      <p className="mt-2 text-xs leading-relaxed text-amber-50 sm:text-base">Wishing you a joyful holiday season.</p>
-      <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-black text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
+  return <Link href="/experiments" className="relative isolate flex min-h-[156px] items-center overflow-hidden rounded-2xl bg-[#50101f] px-5 py-5 text-white shadow-sm sm:min-h-[184px] sm:px-8 sm:py-6">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse at 84% 70%, #851e30 0%, #641526 38%, #50101f 82%)' }} />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[45%] sm:w-[34%]">
+      <img src={christmasTreeImage} alt="" className="absolute bottom-0 right-0 h-full w-auto max-w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 10%, rgba(0,0,0,.8) 32%, black 54%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 10%, rgba(0,0,0,.8) 32%, black 54%)' }} />
     </div>
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[48%] sm:w-[45%]">
-      <img src={christmasTreeImage} alt="" className="ml-auto block h-full w-auto max-w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent, black 13%)' }} />
+    <div className="relative z-10 flex w-[65%] flex-col items-start sm:w-3/5">
+      <p className="text-[10px] font-bold uppercase tracking-widest text-[#f6d48d] sm:text-xs">Season’s greetings</p>
+      <h2 className="mt-1 font-serif text-[25px] font-bold leading-tight text-[#fff3d9] sm:text-[40px]">Merry Christmas!</h2>
+      <p className="mt-1.5 text-xs leading-relaxed text-[#fff0e6] sm:text-sm">Wishing you a joyful holiday season.</p>
+      <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-bold text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
   </Link>;
 }

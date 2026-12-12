@@ -102,7 +102,7 @@ export default function TabsLayout() {
             <Pressable accessibilityLabel="Close menu" accessibilityRole="button" onPress={() => setMenuOpen(false)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close" size={26} color={theme.colors.foreground} /></Pressable>
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
-            {christmas && <Pressable accessibilityRole="button" onPress={() => { setMenuOpen(false); router.push('/christmas-revision'); }} style={{ minHeight: 48, justifyContent: 'center', borderRadius: 12, backgroundColor: '#b91c2c', paddingHorizontal: 12 }}><Text style={{ color: '#fff', fontWeight: '900' }}>🎄 Christmas Exam Revision →</Text></Pressable>}
+            {christmas && <Pressable accessibilityRole="button" onPress={() => { setMenuOpen(false); router.push('/experiments'); }} style={{ minHeight: 48, justifyContent: 'center', borderRadius: 12, backgroundColor: '#b91c2c', paddingHorizontal: 12 }}><Text style={{ color: '#fff', fontWeight: '900' }}>🎄 Explore virtual labs →</Text></Pressable>}
             <Text style={{ fontSize: 12, fontWeight: '800', color: theme.colors.muted }}>QUICK SEARCH</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: theme.colors.border, borderRadius: 12, paddingHorizontal: 10 }}>
               <Ionicons name="search" size={20} color={theme.colors.muted} />

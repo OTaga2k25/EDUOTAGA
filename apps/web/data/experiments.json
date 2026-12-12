@@ -7,7 +7,7 @@
     "categoryId": "physics",
     "difficulty": "intermediate",
     "summary": "Bend mirrors and lenses by hand to discover how reflection, refraction, and total internal reflection actually work.",
-    "theory": "Light travels in straight lines until it meets a new surface, where it obeys one of two rules. **Reflection**: the angle of incidence equals the angle of reflection; curving the mirror (concave) gathers parallel rays to a single **principal focus (F)**, related to the radius of curvature by f = R/2. **Refraction**: light changes speed crossing between media, bending its path according to Snell's Law, n = sin i / sin r. A convex lens uses this to focus light to a point whose position depends on the object distance u relative to f (1/v − 1/u = 1/f). When light inside a denser medium hits a boundary steeper than the **critical angle** (sin θc = 1/n), it undergoes **total internal reflection** and cannot escape at all — the principle behind optical fibres.",
+    "theory": "Light travels in straight lines until it meets a new surface, where it obeys one of two rules. **Reflection**: the angle of incidence equals the angle of reflection; curving the mirror (concave) gathers parallel rays to a single **principal focus (F)**, related to the radius of curvature by f = R/2. **Refraction**: light changes speed crossing between media, bending its path according to Snell's Law, n₁ sin i = n₂ sin r. A convex lens uses this to focus light to a point whose position depends on the object distance u relative to f (1/v − 1/u = 1/f). When light inside a denser medium hits a boundary steeper than the **critical angle** (sin θc = n₂/n₁ for n₁ > n₂), it undergoes **total internal reflection** and cannot escape at all — the principle behind optical fibres. The mirror and thin-lens ray diagrams use the paraxial approximation; at the critical angle the refracted ray is tangent to the boundary.",
     "procedure": [
       {
         "order": 1,
@@ -35,7 +35,7 @@
         "description": "On the optician's bench, arrange the two lenses and the object to complete each mission: a telescope, a microscope, and a projector."
       }
     ],
-    "observation": "The mirror's focal length shortens as its curvature deepens, matching f = R/2. The lens image flips from real/inverted to virtual/magnified exactly when the object crosses the focal point. Total internal reflection begins abruptly once the incidence angle passes the critical angle predicted by sin θc = 1/n, with denser media (diamond) showing a much smaller critical angle than water or glass.",
+    "observation": "The mirror's focal length shortens as its curvature deepens, matching f = R/2. The lens image flips from real/inverted to virtual/magnified exactly when the object crosses the focal point. Total internal reflection begins abruptly once the incidence angle passes the critical angle predicted by sin θc = n₂/n₁ (for refraction into air, n₂ ≈ 1), with denser media (diamond) showing a much smaller critical angle than water or glass.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],
@@ -224,7 +224,7 @@
     "categoryId": "computer",
     "difficulty": "beginner",
     "summary": "Master the Two-Pointer technique to reverse an array in-place with O(1) auxiliary space.",
-    "theory": "Reversing an array or string in-place is a fundamental computer science concept. By using a Left and Right pointer and swapping elements directly, we achieve **O(1) auxiliary space** (no extra memory allocated) and **O(N) time complexity** (linear time).",
+    "theory": "Reversing a mutable array in-place is a fundamental computer science concept. By using a Left and Right pointer and swapping elements directly, we achieve **O(1) auxiliary space** (a fixed number of temporary variables) and **O(N) time complexity** (linear time).",
     "procedure": [
       {
         "order": 1,
@@ -249,7 +249,7 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "What is the auxiliary space complexity of reversing a string in-place using two pointers?",
+        "question": "What is the auxiliary space complexity of reversing a mutable array in-place using two pointers?",
         "options": [
           {
             "id": "a",
@@ -269,7 +269,7 @@
           }
         ],
         "correctOptionId": "a",
-        "explanation": "We only need memory for two variables (L and R) regardless of the string's length, meaning it requires O(1) constant auxiliary space."
+        "explanation": "Two indices and a temporary swap use a fixed amount of auxiliary storage, independent of the array length."
       }
     ],
     "tags": [
@@ -292,7 +292,7 @@
     "categoryId": "computer",
     "difficulty": "beginner",
     "summary": "Understand why reversing immutable strings requires O(N) extra memory space.",
-    "theory": "In many programming languages, strings are **immutable**, meaning their characters cannot be modified in-place. To reverse a string without converting it to an array, we must create a completely new string in memory and build it character by character from the end of the original string. This approach results in **O(N) auxiliary space** because we allocate new memory proportional to the string's length.",
+    "theory": "In many programming languages, strings are **immutable**, meaning their characters cannot be modified in-place. To reverse a string without converting it to an array, we must create a completely new string in memory and build it character by character from the end of the original string. This approach results in **O(N) auxiliary space** because we allocate new memory proportional to the string's length. The separate result has O(N) storage. Repeated immutable concatenation may copy the accumulated string and need O(N²) time; a builder or join can avoid that overhead.",
     "procedure": [
       {
         "order": 1,
@@ -360,7 +360,7 @@
     "categoryId": "computer",
     "difficulty": "beginner",
     "summary": "Use two converging pointers to verify if a string is a palindrome in O(N) time and O(1) space.",
-    "theory": "A palindrome is a word that reads the same forwards and backwards (e.g., 'racecar'). The most efficient way to check for a palindrome is using the Two-Pointer technique. We place a pointer at the start (L) and end (R) of the string. We compare the characters at these pointers. If they match, we move the pointers inward. If they don't match, it is not a palindrome. We repeat this until the pointers meet in the middle.",
+    "theory": "A palindrome is a word that reads the same forwards and backwards (e.g., 'racecar'). The most efficient way to check for a palindrome is using the Two-Pointer technique. We place a pointer at the start (L) and end (R) of the string. We compare the characters at these pointers. If they match, we move the pointers inward. If they don't match, it is not a palindrome. We repeat this until the pointers meet in the middle. The comparison in this lab is case-sensitive; internal spaces count as characters, and outer spaces are ignored. The input is restricted to printable ASCII.",
     "procedure": [
       {
         "order": 1,
@@ -910,7 +910,7 @@
     "difficulty": "intermediate",
     "isNew": true,
     "summary": "Wire an ESP32 DevKit on an interactive 3D breadboard, check pin constraints, monitor serial output, and generate Arduino sketches.",
-    "theory": "The **ESP32** is a versatile micro-controller with integrated Wi-Fi and Bluetooth. When prototyping with microcontrollers, understanding GPIO pin constraints is essential: some pins are **input-only** (GPIO 34-39), some are **strapping pins** that affect bootloader mode (GPIO 0, 2, 12, 15), and others conflict with the Wi-Fi ADC2 subsystem. The prototype bench lets you wire circuits with jumpers, check pin assignments against hardware rules, and inspect the generated Arduino firmware in real time.",
+    "theory": "The **ESP32** is a versatile micro-controller with integrated Wi-Fi and Bluetooth. When prototyping with microcontrollers, understanding GPIO pin constraints is essential: some pins are **input-only** (GPIO 34, 35, 36 and 39 on the illustrated board), some are **strapping pins** that affect bootloader mode (GPIO 0, 2, 5, 12, 15), and others conflict with the Wi-Fi ADC2 subsystem. The prototype bench lets you wire circuits with jumpers, check pin assignments against hardware rules, and inspect the generated Arduino firmware in real time. This is the classic ESP32 DevKit V1 30-pin layout, not a universal ESP32-family pinout. Verify the exact board and power limits before physical wiring.",
     "procedure": [
       {
         "order": 1,
@@ -1098,11 +1098,11 @@
           },
           {
             "id": "d",
-            "text": "No current flows through the test cell, so the potentiometer reads its emf"
+            "text": "No current flows through the galvanometer; the balance reads the test cell’s terminal voltage (its emf only with K₂ open)."
           }
         ],
         "correctOptionId": "d",
-        "explanation": "At balance the voltage along the wire exactly equals the cell's voltage, so no current is drawn. That is why a potentiometer measures emf accurately where a voltmeter cannot."
+        "explanation": "At null, the potentiometer draws no current through the galvanometer branch. With K₂ open, the test cell is unloaded and its voltage equals its emf; with K₂ closed, current still flows through the external resistance and the reading is terminal voltage."
       },
       {
         "id": "q3",
@@ -12851,8 +12851,7 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
-  }
-,
+  },
   {
     "id": "stokes-viscosity",
     "slug": "stokes-viscosity",
@@ -13105,8 +13104,7 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
-  }
-,
+  },
   {
     "id": "resonance-column",
     "slug": "resonance-column",
@@ -13360,8 +13358,7 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
-  }
-,
+  },
   {
     "id": "newton-cooling",
     "slug": "newton-cooling",
@@ -13614,8 +13611,7 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
-  }
-,
+  },
   {
     "id": "food-nutrients",
     "slug": "food-nutrients",
@@ -13870,8 +13866,7 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
-  }
-,
+  },
   {
     "id": "enthalpy-neutralization",
     "slug": "enthalpy-neutralization",

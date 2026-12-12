@@ -3,6 +3,7 @@
    built on the Panama Canal simulator UI template
 ========================================================= */
 const el = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const vpEl = el('viewport'), canvas = el('scene');
 
 /* ---------- algorithm model ---------- */
@@ -49,7 +50,7 @@ function getCodeLines() {
     {n:6, html:`<span class="pl">&nbsp;&nbsp;&nbsp;&nbsp;r </span><span class="op">-=</span><span class="pl"> </span><span class="num">1</span>`},
     {n:7, html:`<span class="pl">&nbsp;&nbsp;</span><span class="kw">return</span><span class="pl"> arr</span>`},
     {n:'&nbsp;', html:``},
-    {n:'&nbsp;', html:`<span class="pl">my_word = </span><span class="str">${arrStr}</span>`},
+    {n:'&nbsp;', html:`<span class="pl">my_word = </span><span class="str">${escapeHTML(arrStr)}</span>`},
     {n:'&nbsp;', html:`<span class="fn">reverse_array</span><span class="pl">(my_word)</span>`}
   ];
 }
@@ -126,7 +127,7 @@ function renderStrip(s){
   for(let i=0;i<n;i++){
     const st = blockState(i,s);
     const ch = s.arr[i]===' ' ? '␣' : s.arr[i];
-    html += `<div class="tile ${st}"><span class="ch">${ch}</span><span class="idx">${i}</span></div>`;
+    html += `<div class="tile ${st}"><span class="ch">${escapeHTML(ch)}</span><span class="idx">${i}</span></div>`;
   }
   html += '</div>';
   wrap.innerHTML = html;
@@ -697,7 +698,9 @@ const btnLoadCustom = el('btnLoadCustom');
 const customWordInput = el('customWordInput');
 if(btnLoadCustom && customWordInput) {
   btnLoadCustom.addEventListener('click', () => {
-    let newWord = customWordInput.value.toLowerCase();
+    let newWord = customWordInput.value.trim();
+    if(!/^[\x20-\x7E]{1,11}$/.test(newWord)) { customWordInput.setCustomValidity('Enter 1–11 printable ASCII characters (outer spaces are ignored).'); customWordInput.reportValidity(); return; }
+    customWordInput.setCustomValidity('');
     if(newWord.length === 0) newWord = "hello world";
     
     // Center it on the 11-block track
@@ -717,7 +720,7 @@ if(btnLoadCustom && customWordInput) {
     const reversed = rawWord.split('').reverse().join('');
     const subtitle = el('subtitleText');
     if (subtitle) {
-      subtitle.innerHTML = `"${rawWord}" &rarr; "${reversed}" &middot; two markers trade places until they meet`;
+      subtitle.textContent = `"${rawWord}" → "${reversed}" · two markers trade places until they meet`;
     }
     
     // Re-paint all blocks immediately for the new word

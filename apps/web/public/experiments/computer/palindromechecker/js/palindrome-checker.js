@@ -3,6 +3,7 @@
    built on the Panama Canal simulator UI template
 ========================================================= */
 const el = id => document.getElementById(id);
+const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const vpEl = el('viewport'), canvas = el('scene');
 
 /* ---------- algorithm model ---------- */
@@ -59,7 +60,7 @@ function getCodeLines() {
     {n:7, html:`<span class="pl">&nbsp;&nbsp;&nbsp;&nbsp;r </span><span class="op">-=</span><span class="pl"> </span><span class="num">1</span>`},
     {n:8, html:`<span class="pl">&nbsp;&nbsp;</span><span class="kw">return</span><span class="pl"> </span><span class="kw">True</span>`},
     {n:'&nbsp;', html:``},
-    {n:'&nbsp;', html:`<span class="pl">my_word = </span><span class="str">"${rawWord}"</span>`},
+    {n:'&nbsp;', html:`<span class="pl">my_word = </span><span class="str">${escapeHTML(JSON.stringify(rawWord))}</span>`},
     {n:'&nbsp;', html:`<span class="fn">is_palindrome</span><span class="pl">(my_word)</span>`}
   ];
 }
@@ -123,7 +124,7 @@ const CONTENT = {
   mismatch: {title:'Mismatch Found!', desc:'The characters do NOT match. It is not a palindrome!', fact:'<b>Result:</b> We return False immediately. No need to check the rest!'},
   incr_l:{title:'Move L Inward', desc:'The Left marker moves one step toward the middle.', fact:'<b>Progress:</b> The left side matched.'},
   incr_r:{title:'Move R Inward', desc:'The Right marker moves one step toward the middle.', fact:'<b>Progress:</b> The right side matched.'},
-  check_end:{title:'Markers Meet!', desc:'The pointers have met in the middle. Every pair matched!', fact:'<b>Math Fact:</b> For an N-letter palindrome, we only need N/2 comparisons!'},
+  check_end:{title:'Markers Meet!', desc:'The pointers have met in the middle. Every pair matched!', fact:'<b>Math Fact:</b> For an N-letter palindrome, we only need ⌊N/2⌋ comparisons!'},
   done:  {title:'Valid Palindrome!', desc:'The entire string has been verified. It is a palindrome.', fact:'<b>Result:</b> We used O(1) extra space and O(N) time.'},
 };
 function renderStrip(s){
@@ -133,7 +134,7 @@ function renderStrip(s){
   for(let i=0;i<n;i++){
     const st = blockState(i,s);
     const ch = s.arr[i]===' ' ? '␣' : s.arr[i];
-    html += `<div class="tile ${st}"><span class="ch">${ch}</span><span class="idx">${i}</span></div>`;
+    html += `<div class="tile ${st}"><span class="ch">${escapeHTML(ch)}</span><span class="idx">${i}</span></div>`;
   }
   html += '</div>';
   wrap.innerHTML = html;
@@ -151,7 +152,7 @@ const STATE_COLORS = {
   idle:{bg:0x3a4a52, fg:'#d7dee1'}, l:{bg:0x3f9fc4, fg:'#052330'},
   r:{bg:0xe0a23c, fg:'#3a2600'}, done:{bg:0x4f9d7a, fg:'#052318'},
 };
-function checksUpTo(i){ let c=0; for(let k=0;k<=i;k++) if(STEPS[k].type==='compare' || STEPS[k].type==='mismatch') c++; return c; }
+function checksUpTo(i){ let c=0; for(let k=0;k<=i;k++) if(STEPS[k].type==='compare') c++; return c; }
 
 /* ---------- state ---------- */
 const S = { step:0, time:0, playing:false, speed:1 };
@@ -686,7 +687,9 @@ const btnLoadCustom = el('btnLoadCustom');
 const customWordInput = el('customWordInput');
 if(btnLoadCustom && customWordInput) {
   btnLoadCustom.addEventListener('click', () => {
-    let newWord = customWordInput.value.toLowerCase();
+    let newWord = customWordInput.value.trim();
+    if(!/^[\x20-\x7E]{1,11}$/.test(newWord)) { customWordInput.setCustomValidity('Enter 1–11 printable ASCII characters (outer spaces are ignored).'); customWordInput.reportValidity(); return; }
+    customWordInput.setCustomValidity('');
     if(newWord.length === 0) newWord = "hello world";
     
     // Center it on the 11-block track
@@ -704,7 +707,7 @@ if(btnLoadCustom && customWordInput) {
     const rawWord = word.trim();
     const subtitle = el('subtitleText');
     if (subtitle) {
-      subtitle.innerHTML = `"${rawWord}" &rarr; ${STEPS[STEPS.length-1].type === 'done' ? 'true' : 'false'} &middot; two markers converge inward checking symmetry`;
+      subtitle.textContent = `"${rawWord}" → ${STEPS[STEPS.length-1].type === 'done' ? 'true' : 'false'} · two markers converge inward checking symmetry`;
     }
     
     // Re-paint all blocks immediately for the new word

@@ -40,7 +40,7 @@ let STEPS = buildSteps();
 
 function getCodeLines() {
   const rawWord = word.trim();
-  const arrStr = "['" + rawWord.split('').join("', '") + "']";
+  const arrStr = '[' + rawWord.split('').map(ch => JSON.stringify(ch)).join(', ') + ']';
   return [
     {n:1, html:`<span class="kw">def</span> <span class="fn">reverse_array</span><span class="pl">(arr):</span>`},
     {n:2, html:`<span class="pl">&nbsp;&nbsp;l, r = </span><span class="num">0</span><span class="pl">, </span><span class="fn">len</span><span class="pl">(arr) - </span><span class="num">1</span>`},

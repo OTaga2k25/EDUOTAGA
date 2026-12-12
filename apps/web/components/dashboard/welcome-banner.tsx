@@ -1,5 +1,4 @@
 import { WelcomeBoy } from './welcome-boy';
-import { SnowPile } from './snow-pile';
 import { Sparkles } from 'lucide-react';
 
 export function WelcomeBanner() {
@@ -25,8 +24,7 @@ export function WelcomeBanner() {
       <div className="hidden sm:flex items-center justify-between gap-6 py-4 relative">
         <div className="z-10">
           <h1 className="text-4xl font-black tracking-tight text-foreground sm:text-5xl flex items-center gap-2">
-            {/* Snow settles on top of the letters during Christmas. */}
-            <SnowPile className="inline-block" inset={0} sink={9}>Welcome to edUOtaga!</SnowPile> <Sparkles className="w-8 h-8 text-neo-blue" />
+            Welcome to edUOtaga! <Sparkles className="w-8 h-8 text-neo-blue" />
           </h1>
           <p className="mt-2 text-lg font-medium text-foreground">
             What would you like to learn today?

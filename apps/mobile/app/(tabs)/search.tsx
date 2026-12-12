@@ -9,7 +9,6 @@ import { SectionHeading } from '@/components/section-heading';
 import { useSearch } from '@/hooks/use-search';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { ChristmasHolly, useChristmasTheme } from '@/components/christmas-theme';
-import { SnowPile } from '@/components/snow-pile';
 
 const TYPE_LABEL = { experiment: 'Experiment', subject: 'Subject', video: 'Video' } as const;
 
@@ -29,7 +28,7 @@ export default function SearchScreen() {
 
         <SectionHeading eyebrow="Search" title="Find a lab" description="Search by experiment name, topic or subject." />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: theme.spacing.md }}>
-        <SnowPile inset={26} style={{ flex: 1 }}>
+        <View style={{ flex: 1 }}>
         {christmas && <ChristmasHolly side="right" />}
         <TextInput
         accessibilityLabel="Search experiments"
@@ -50,7 +49,7 @@ export default function SearchScreen() {
           backgroundColor: theme.colors.surface,
         }}
       />
-        </SnowPile>
+        </View>
       {query.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setQuery('')} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close-circle" size={24} color={theme.colors.muted} /></Pressable>}
       </View>
       {!query.trim() && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>

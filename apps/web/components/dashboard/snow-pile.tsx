@@ -5,11 +5,11 @@ import { cn } from '@eduotaga/ui/web';
 import { useChristmasTheme } from './christmas-theme';
 
 const COLS = 48;          // columns the drift is made of
-const MAX = 22;           // tallest drift, px
-const CANVAS_H = 52;      // drift plus room for brushed-off flakes to fly
-const HIT_H = 22;         // drag area above the card (fits inside grid gaps)
-const FULL_SECONDS = 45;  // time for an untouched drift to fill up
-const START = 0.7;       // drifts start a little filled so people notice them
+const MAX = 11;           // tallest drift, px
+const CANVAS_H = 40;      // drift plus room for brushed-off flakes to fly
+const HIT_H = 16;         // drag area above the card (fits inside grid gaps)
+const FULL_SECONDS = 90;  // time for an untouched drift to fill up
+const START = 0.5;       // drifts start a little filled so people notice them
 
 type Flake = { x: number; y: number; vx: number; vy: number; r: number; life: number };
 
@@ -67,8 +67,8 @@ function SnowPileLayer({ inset, sink }: { inset: number; sink: number }) {
       shade.addColorStop(.55, '#eef4fa');
       shade.addColorStop(1, '#c9d9ea');
       ctx.save();
-      ctx.shadowColor = 'rgba(40, 70, 110, .28)';
-      ctx.shadowBlur = 4;
+      ctx.shadowColor = 'rgba(40, 70, 110, .18)';
+      ctx.shadowBlur = 3;
       ctx.shadowOffsetY = -1;
       ctx.fillStyle = shade;
       ctx.fill();
@@ -77,8 +77,8 @@ function SnowPileLayer({ inset, sink }: { inset: number; sink: number }) {
       ctx.beginPath();
       ctx.moveTo(0, y(0));
       contour();
-      ctx.lineWidth = 1.8;
-      ctx.strokeStyle = '#7f98b3';
+      ctx.lineWidth = 1.3;
+      ctx.strokeStyle = '#8fa7c0';
       ctx.stroke();
       for (const f of flakes) {
         ctx.globalAlpha = Math.max(0, f.life);

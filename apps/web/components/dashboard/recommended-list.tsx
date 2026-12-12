@@ -4,7 +4,6 @@ import type { ExperimentSummary } from '@eduotaga/types';
 import { cn } from '@eduotaga/ui/web';
 import { ChevronRight, Star } from 'lucide-react';
 import { categoryStyle, DIFFICULTY_STYLE } from '@/components/experiments/category-style';
-import { SnowPile } from './snow-pile';
 
 export function RecommendedList({ experiments }: { experiments: ExperimentSummary[] }) {
   return (
@@ -15,14 +14,13 @@ export function RecommendedList({ experiments }: { experiments: ExperimentSummar
           View all
         </Link>
       </div>
-      <ul className="flex flex-col gap-6">
+      <ul className="flex flex-col gap-4">
         {experiments.map((experiment) => {
           const style = categoryStyle(experiment.categoryId);
           const Icon = style.icon;
           const difficulty = DIFFICULTY_STYLE[experiment.difficulty];
           return (
             <li key={experiment.id}>
-              <SnowPile>
               <Link href={`/experiments/${experiment.slug}`} className="neo-card group flex flex-row items-center gap-3 p-3">
                 <span aria-hidden="true" className={cn('flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border-2 border-black dark:border-white', style.bg)}>
                   <Icon className="h-7 w-7 text-black transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" strokeWidth={2.2} />
@@ -42,7 +40,6 @@ export function RecommendedList({ experiments }: { experiments: ExperimentSummar
                   <ChevronRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={2.5} />
                 </span>
               </Link>
-              </SnowPile>
             </li>
           );
         })}

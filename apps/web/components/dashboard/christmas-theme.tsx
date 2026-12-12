@@ -85,8 +85,15 @@ export function ChristmasSnow() {
   }, []);
   if (!active || !visible) return null;
   return <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15] overflow-hidden motion-reduce:hidden">
-    <style>{'@keyframes edu-christmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}8%{opacity:.55}90%{opacity:.38}100%{transform:translate3d(26px,105vh,0);opacity:0}}'}</style>
-    {Array.from({ length: 36 }, (_, i) => <span key={i} className="absolute top-0 rounded-full bg-white" style={{ left: ((i * 37 + 11) % 100) + '%', width: i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3, height: i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3, boxShadow: '0 0 2px #83a8c8', animation: 'edu-christmas-fall ' + (8 + i % 9) + 's linear infinite', animationDelay: '-' + (i * .53) + 's' }} />)}
+    <style>{'@keyframes edu-christmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}8%{opacity:.95}90%{opacity:.8}100%{transform:translate3d(26px,105vh,0);opacity:0}}'}</style>
+    {Array.from({ length: 36 }, (_, i) => {
+      const flake = i % 4 === 1; // every fourth is a six-armed snowflake, the rest are soft dots
+      const size = flake ? 11 + (i % 3) * 3 : i % 5 === 0 ? 6 : i % 3 === 0 ? 5 : 4;
+      const motion = { animation: 'edu-christmas-fall ' + (8 + i % 9) + 's linear infinite', animationDelay: '-' + (i * .53) + 's', left: ((i * 37 + 11) % 100) + '%' };
+      return flake
+        ? <svg key={i} viewBox="0 0 24 24" width={size} height={size} className="absolute top-0" style={{ ...motion, filter: 'drop-shadow(0 0 1px rgba(60,90,130,.55))' }}><g stroke="#fff" strokeWidth="2.4" strokeLinecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" /><path d="M9 4l3 3 3-3M9 20l3-3 3 3M3.8 10.5l4.1-1.1-1.1-4.1M20.2 13.5l-4.1 1.1 1.1 4.1M3.8 13.5l4.1 1.1-1.1 4.1M20.2 10.5l-4.1-1.1 1.1-4.1" /></g></svg>
+        : <span key={i} className="absolute top-0 rounded-full bg-white" style={{ ...motion, width: size, height: size, boxShadow: '0 0 0 1px rgba(127,152,179,.55), 0 1px 3px rgba(40,70,110,.25)' }} />;
+    })}
   </div>;
 }
 

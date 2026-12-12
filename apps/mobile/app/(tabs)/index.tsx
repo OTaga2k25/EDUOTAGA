@@ -67,7 +67,6 @@ export default function HomeScreen() {
       </View>
       </SnowPile>
 
-      <SnowPile inset={22}>
       <Link href="/search" asChild>
         <Pressable style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.foreground, borderRadius: theme.radii.xl, paddingHorizontal: 16, height: 56, shadowColor: christmas ? '#b91c33' : theme.colors.foreground, shadowOffset: { width: christmas ? 3 : 2, height: christmas ? 3 : 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
           {christmas && <ChristmasHolly />}
@@ -76,7 +75,6 @@ export default function HomeScreen() {
           <Ionicons name="options" size={22} color={theme.colors.foreground} style={{ marginLeft: 12 }} />
         </Pressable>
       </Link>
-      </SnowPile>
 
       <View style={{ gap: theme.spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -128,7 +126,7 @@ export default function HomeScreen() {
         {isPending ? (
           <ActivityIndicator color={theme.colors.primary} />
         ) : (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: christmas ? 14 : theme.spacing.sm }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: theme.spacing.sm }}>
             {popular.map((experiment) => (
               <View key={experiment.id} style={{ width: '48%' }}>
                 <ExperimentListItem experiment={experiment} />

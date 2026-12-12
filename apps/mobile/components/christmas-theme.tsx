@@ -161,7 +161,11 @@ export function ChristmasSnow() {
       const phase = (i + 0.5) / 22;
       const size = i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3;
       const y = progress.interpolate({ inputRange: [0, 1 - phase - .00001, 1 - phase, 1], outputRange: [phase * height, height + 8, -8, phase * height] });
-      return <Animated.View key={i} style={{ position: 'absolute', left: ((i * 37 + 11) % 100) / 100 * Math.max(0, width - 8), top: 0, width: size, height: size, borderRadius: size / 2, backgroundColor: '#ffffff', borderWidth: .5, borderColor: '#b5d4ea', opacity: .48, transform: [{ translateY: y }] }} />;
+      const left = ((i * 37 + 11) % 100) / 100 * Math.max(0, width - 14);
+      if (i % 4 === 1) return <Animated.View key={i} style={{ position: 'absolute', left, top: 0, opacity: .9, transform: [{ translateY: y }] }}>
+        <Ionicons name="snow" size={11 + (i % 3) * 3} color="#fff" style={{ textShadowColor: 'rgba(60,90,130,.7)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 0 } }} />
+      </Animated.View>;
+      return <Animated.View key={i} style={{ position: 'absolute', left, top: 0, width: size + 1, height: size + 1, borderRadius: (size + 1) / 2, backgroundColor: '#ffffff', borderWidth: .8, borderColor: '#8fa7c0', opacity: .9, transform: [{ translateY: y }] }} />;
     })}
   </View>;
 }

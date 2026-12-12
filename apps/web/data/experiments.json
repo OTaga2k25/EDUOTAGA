@@ -13871,4 +13871,258 @@
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
   }
+,
+  {
+    "id": "enthalpy-neutralization",
+    "slug": "enthalpy-neutralization",
+    "title": "Enthalpy of Neutralization: Strong Acid–Strong Base Calorimetry",
+    "subjectId": "thermochemistry",
+    "categoryId": "chemistry",
+    "difficulty": "intermediate",
+    "summary": "Measure the temperature rise in an insulated virtual calorimeter, identify the limiting reactant, and calculate molar enthalpy of neutralization.",
+    "theory": "For dilute strong monoprotic acids and strong hydroxide bases, H⁺(aq)+OH⁻(aq)→H₂O(l). The model uses −57.3 kJ/mol of water formed as the reference. Both reactants and calorimeter begin at the same temperature. Moles of water equal min(cₐVₐ,cᵦVᵦ), with volumes in litres. Heat absorbed by the surroundings is q=(mc+Ccal)ΔT; reaction enthalpy is −q/(1000n) in kJ/mol. Density 1 g/mL and specific heat 4.18 J/(g·K) are approximations; the known calorimeter heat capacity is supplied. Heat loss, dilution heat and concentration-dependent effects are neglected. The mixing animation is illustrative, not kinetic data. Real chemical work requires teacher supervision.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare",
+        "description": "Select virtual acid and base, volumes, concentrations, common starting temperature and known calorimeter heat capacity."
+      },
+      {
+        "order": 2,
+        "title": "Measure initial temperature",
+        "description": "Read the virtual thermometer to 0.1 °C and enter the reading."
+      },
+      {
+        "order": 3,
+        "title": "Mix",
+        "description": "Start the simulated mixing and wait until the final equilibrium reading is displayed."
+      },
+      {
+        "order": 4,
+        "title": "Determine moles",
+        "description": "Find the limiting reactant and calculate moles of water formed."
+      },
+      {
+        "order": 5,
+        "title": "Calculate enthalpy",
+        "description": "Calculate heat absorbed by solution and calorimeter in J, then convert to negative reaction enthalpy in kJ/mol."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Record results and repeat with different quantities or acid/base pairs."
+      }
+    ],
+    "observation": "The ideal temperature rises because neutralization releases heat. Excess reactant does not increase moles of water beyond the limiting amount. Different dilute strong acid/base pairs use the same ideal reference; rounded temperature readings give slightly different calculated values.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "The net ionic equation for dilute strong acid–strong base neutralization is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "H⁺ + OH⁻ → H₂O"
+          },
+          {
+            "id": "b",
+            "text": "Na⁺ + Cl⁻ → NaCl(s)"
+          },
+          {
+            "id": "c",
+            "text": "H₂O → H₂ + O₂"
+          },
+          {
+            "id": "d",
+            "text": "H⁺ + Cl⁻ → H₂"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Hydrogen ions and hydroxide ions form water; spectator ions remain in solution."
+      },
+      {
+        "id": "q2",
+        "question": "The sign of the enthalpy change for this exothermic reaction is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Positive"
+          },
+          {
+            "id": "b",
+            "text": "Negative"
+          },
+          {
+            "id": "c",
+            "text": "Zero"
+          },
+          {
+            "id": "d",
+            "text": "Always undefined"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The reaction releases heat, so its enthalpy change is negative."
+      },
+      {
+        "id": "q3",
+        "question": "Which amount determines moles of water formed for these 1:1 reactants?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sum of both amounts"
+          },
+          {
+            "id": "b",
+            "text": "Larger amount"
+          },
+          {
+            "id": "c",
+            "text": "Smaller amount"
+          },
+          {
+            "id": "d",
+            "text": "Total solution mass"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The limiting reagent determines the maximum water formed."
+      },
+      {
+        "id": "q4",
+        "question": "How is heat absorbed in the ideal calorimeter calculated?",
+        "options": [
+          {
+            "id": "a",
+            "text": "mc/ΔT"
+          },
+          {
+            "id": "b",
+            "text": "Ccal/ΔT"
+          },
+          {
+            "id": "c",
+            "text": "mcΔT only"
+          },
+          {
+            "id": "d",
+            "text": "(mc + Ccal)ΔT"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Both solution and apparatus absorb heat."
+      },
+      {
+        "id": "q5",
+        "question": "50 mL of 0.5 mol/L HCl reacts with excess NaOH. How many moles of water form?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.025 mol"
+          },
+          {
+            "id": "b",
+            "text": "25 mol"
+          },
+          {
+            "id": "c",
+            "text": "0.25 mol"
+          },
+          {
+            "id": "d",
+            "text": "0.05 mol"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "0.050 L × 0.5 mol/L = 0.025 mol."
+      },
+      {
+        "id": "q6",
+        "question": "For 100 g of solution, c=4.18 J/(g·K), Ccal=40 J/K and a 3 K rise, q is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1254 J"
+          },
+          {
+            "id": "b",
+            "text": "1374 J"
+          },
+          {
+            "id": "c",
+            "text": "458 J"
+          },
+          {
+            "id": "d",
+            "text": "120 J"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "(100×4.18+40)×3=1374 J."
+      },
+      {
+        "id": "q7",
+        "question": "If the surroundings absorb 1432.5 J when 0.025 mol water forms, ΔH is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "+57.3 kJ/mol"
+          },
+          {
+            "id": "b",
+            "text": "−1432.5 kJ/mol"
+          },
+          {
+            "id": "c",
+            "text": "−57.3 kJ/mol"
+          },
+          {
+            "id": "d",
+            "text": "+1.4325 kJ/mol"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "−1432.5/(1000×0.025)=−57.3 kJ/mol."
+      },
+      {
+        "id": "q8",
+        "question": "Why might measured enthalpy differ from the ideal reference?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Energy conservation is false"
+          },
+          {
+            "id": "b",
+            "text": "Water never forms"
+          },
+          {
+            "id": "c",
+            "text": "The sign must always be positive"
+          },
+          {
+            "id": "d",
+            "text": "Thermometer resolution, heat loss and solution approximations"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Rounding and real nonideal heat exchange affect experimental estimates."
+      }
+    ],
+    "tags": [
+      "chemistry",
+      "thermochemistry",
+      "enthalpy of neutralization",
+      "calorimetry",
+      "limiting reactant",
+      "acid base",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  }
 ]

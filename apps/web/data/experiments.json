@@ -13106,4 +13106,259 @@
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
   }
+,
+  {
+    "id": "resonance-column",
+    "slug": "resonance-column",
+    "title": "Resonance Column: Measurement of Speed of Sound in Air",
+    "subjectId": "waves-and-sound",
+    "categoryId": "physics",
+    "difficulty": "intermediate",
+    "summary": "Adjust the water level, locate two acoustic resonances with tuning forks, and calculate wavelength, speed of sound and end correction.",
+    "theory": "A resonance tube is open at the top and approximately closed by water at the bottom. The displacement node is at the water and the effective antinode is near the open end. The first two effective lengths satisfy L₁+e=λ/4 and L₂+e=3λ/4. Thus λ=2(L₂−L₁), v=fλ and e=(L₂−3L₁)/2. Use SI lengths for speed. The dry-air model approximates v=331.3√((273.15+T)/273.15) m/s with T in °C, and e≈0.6r for an unflanged tube. Audio and visual response are synthetic; humidity, acoustic losses and real measurement noise are omitted.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare apparatus",
+        "description": "Choose the tuning fork, air temperature and tube radius."
+      },
+      {
+        "order": 2,
+        "title": "Strike the fork",
+        "description": "Activate the virtual fork; optionally enable audio."
+      },
+      {
+        "order": 3,
+        "title": "Find first resonance",
+        "description": "Increase air-column length to the first loudness maximum and capture L₁."
+      },
+      {
+        "order": 4,
+        "title": "Find second resonance",
+        "description": "Increase length further to the next maximum and capture L₂; re-strike if needed."
+      },
+      {
+        "order": 5,
+        "title": "Calculate",
+        "description": "Compute wavelength, speed in SI units and end correction in centimetres."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Repeat for different fork frequencies at the same temperature; compare speeds and graph L₂−L₁ versus 1/f."
+      }
+    ],
+    "observation": "For a fixed fork, two successive resonance lengths differ by λ/2. At fixed temperature, the difference is inversely proportional to frequency. The graph of length difference versus reciprocal frequency has slope v/2 in SI units. Second resonance is modeled with lower response. Captured values are approximate readings, not certified acoustic measurements.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "At the water surface, the air displacement is approximately:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zero (node)"
+          },
+          {
+            "id": "b",
+            "text": "Maximum"
+          },
+          {
+            "id": "c",
+            "text": "Always equal to the open end"
+          },
+          {
+            "id": "d",
+            "text": "Independent of boundary conditions"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Water acts approximately as a closed end for air displacement."
+      },
+      {
+        "id": "q2",
+        "question": "The effective length at the first resonance is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "λ/2"
+          },
+          {
+            "id": "b",
+            "text": "λ/4"
+          },
+          {
+            "id": "c",
+            "text": "λ"
+          },
+          {
+            "id": "d",
+            "text": "3λ/4"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The fundamental mode of a closed-open tube is a quarter wavelength."
+      },
+      {
+        "id": "q3",
+        "question": "The effective length at the second resonance is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "λ/4"
+          },
+          {
+            "id": "b",
+            "text": "λ/2"
+          },
+          {
+            "id": "c",
+            "text": "3λ/4"
+          },
+          {
+            "id": "d",
+            "text": "λ"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The second allowed resonance is the third harmonic."
+      },
+      {
+        "id": "q4",
+        "question": "For successive first and second resonances, the sound speed is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "f(L₂+L₁)"
+          },
+          {
+            "id": "b",
+            "text": "f(L₂−L₁)"
+          },
+          {
+            "id": "c",
+            "text": "2f(L₂+L₁)"
+          },
+          {
+            "id": "d",
+            "text": "2f(L₂−L₁)"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Their length difference equals half the wavelength."
+      },
+      {
+        "id": "q5",
+        "question": "For a 512 Hz fork, L₁=15.0 cm and L₂=48.5 cm. Find v.",
+        "options": [
+          {
+            "id": "a",
+            "text": "343.04 m/s"
+          },
+          {
+            "id": "b",
+            "text": "171.52 m/s"
+          },
+          {
+            "id": "c",
+            "text": "67 m/s"
+          },
+          {
+            "id": "d",
+            "text": "34304 m/s"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "λ=2×0.335=0.670 m; v=512×0.670=343.04 m/s."
+      },
+      {
+        "id": "q6",
+        "question": "The approximate end correction in terms of internal radius r is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "2r"
+          },
+          {
+            "id": "b",
+            "text": "0.6r"
+          },
+          {
+            "id": "c",
+            "text": "0.6/r"
+          },
+          {
+            "id": "d",
+            "text": "Zero for every tube"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A simple unflanged open-end approximation uses e≈0.6r."
+      },
+      {
+        "id": "q7",
+        "question": "For the same tuning fork, as air temperature rises in the dry-air model:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Speed decreases"
+          },
+          {
+            "id": "b",
+            "text": "Frequency doubles"
+          },
+          {
+            "id": "c",
+            "text": "Speed increases"
+          },
+          {
+            "id": "d",
+            "text": "Wavelength stays fixed"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Sound speed increases with absolute temperature; fork frequency is held fixed in this model."
+      },
+      {
+        "id": "q8",
+        "question": "Why use the difference of the two lengths?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To remove the need for a fork"
+          },
+          {
+            "id": "b",
+            "text": "To measure liquid density"
+          },
+          {
+            "id": "c",
+            "text": "To eliminate every source of error"
+          },
+          {
+            "id": "d",
+            "text": "To cancel the common end correction"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The same end correction appears in both resonance equations and cancels on subtraction."
+      }
+    ],
+    "tags": [
+      "physics",
+      "waves-and-sound",
+      "resonance tube",
+      "resonance column",
+      "speed of sound",
+      "tuning fork",
+      "standing waves",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  }
 ]

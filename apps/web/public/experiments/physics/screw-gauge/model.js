@@ -13,8 +13,28 @@ function parse(v){const s=String(v).trim().replace(/^−/,'-');return /^[+-]?(?:
 function matches(v,ticks){const n=parse(v);return Number.isFinite(n)&&Math.abs(n-ticks/100)<.000001;}
 function nextTrial(rows,mode){for(let n=1;n<=3;n++)if(!rows.some(r=>r.mode===mode&&r.trial===n))return n;return null;}
 function mean(rows,mode){const a=rows.filter(r=>r.mode===mode);return a.length?a.reduce((s,r)=>s+r.corrected,0)/a.length/100:null;}
-function geometry(gap,raw){const shift=gap*.12,p=split(raw);return {shift,face:85+shift,edge:347+shift,scaleEdge:164+p.division*1.44,division:p.division};}
+// Overview is magnified: 12 SVG units/mm. The sleeve is stationary, including its zero offset.
+// The enlarged view has a moving window on the same reading (144 SVG units/mm).
+function geometry(gap,raw){
+ const shift=gap*.12,p=split(raw),zero=raw-gap,sleeveOrigin=347-zero*.12;
+ const scaleStart=p.sleeve-100,scaleOrigin=20,scaleUnitsPerTick=1.44;
+ return {shift,face:85+shift,edge:347+shift,sleeveOrigin,overviewUnitsPerTick:.12,
+   scaleStart,scaleOrigin,scaleUnitsPerTick,scaleEdge:scaleOrigin+(raw-scaleStart)*scaleUnitsPerTick,
+   sleeve:p.sleeve,division:p.division};
+}
+function sleeveMarks(g,raw){
+ const marks=[];
+ for(let tick=g.scaleStart;tick<=g.sleeve;tick+=PITCH){
+  if(tick<0&&!(raw<0&&tick===-PITCH))continue;
+  marks.push({tick,x:g.scaleOrigin+(tick-g.scaleStart)*g.scaleUnitsPerTick,whole:tick%100===0,virtual:tick<0});
+ }
+ return marks;
+}
+function limitGap(value,dimension){
+ if(!Number.isFinite(value)||!Number.isInteger(dimension)||dimension<0||dimension>300)return null;
+ return Math.max(dimension,Math.min(300,Math.round(value)));
+}
 function evaluate(values,ticks,zero){const p=split(ticks);if(!matches(values.sleeve,p.sleeve))return 'sleeve';if(parse(values.division)!==p.division)return 'division';if(!matches(values.observed,ticks))return 'observed';if(!matches(values.corrected,ticks-zero))return 'corrected';return 'ok';}
-const api={PITCH,DIVISIONS,LC,MAX,MODES,sample,dimension,split,indicated,corrected,parse,matches,nextTrial,mean,geometry,evaluate};
+const api={PITCH,DIVISIONS,LC,MAX,MODES,sample,dimension,split,indicated,corrected,parse,matches,nextTrial,mean,geometry,sleeveMarks,limitGap,evaluate};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Micrometer=api;
 })(this);

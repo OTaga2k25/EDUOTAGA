@@ -13361,4 +13361,258 @@
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
   }
+,
+  {
+    "id": "newton-cooling",
+    "slug": "newton-cooling",
+    "title": "Newton’s Law of Cooling: Cooling Curve of Hot Water",
+    "subjectId": "thermal-properties",
+    "categoryId": "physics",
+    "difficulty": "intermediate",
+    "summary": "Measure water temperature at successive minutes in a virtual copper calorimeter, plot cooling and logarithmic graphs, and estimate the cooling constant.",
+    "theory": "With constant ambient temperature Tₐ and approximately constant effective heat-transfer conductance, Newton’s cooling model gives dT/dt=−k(T−Tₐ), T=Tₐ+(T₀−Tₐ)e⁻ᵏᵗ. The slope of ln((T−Tₐ)/1 °C) against time is −k. This ideal lumped model includes water and copper heat capacities, assumes constant conductance 0.65 W/K, perfect mixing and no evaporation; the conductance is illustrative, not a measured apparatus constant. Real cooling may depart from the law, especially for large temperature differences.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare",
+        "description": "Select ambient temperature, initial water temperature and water mass."
+      },
+      {
+        "order": 2,
+        "title": "Read thermometers",
+        "description": "Record initial water temperature and ambient temperature."
+      },
+      {
+        "order": 3,
+        "title": "Cool",
+        "description": "Advance one simulated minute; read water temperature to the nearest 0.5 °C."
+      },
+      {
+        "order": 4,
+        "title": "Record",
+        "description": "Repeat at successive times and calculate excess temperature."
+      },
+      {
+        "order": 5,
+        "title": "Plot",
+        "description": "Inspect the cooling curve and logarithmic graph. Use at least three readings with excess ≥2 °C."
+      },
+      {
+        "order": 6,
+        "title": "Calculate",
+        "description": "Determine k as the negative fitted slope in min⁻¹; compare with the ideal model."
+      }
+    ],
+    "observation": "The water cools rapidly initially and more slowly as it approaches ambient temperature. For fixed modeled conductance, greater water mass increases heat capacity and reduces the cooling constant. The ideal logarithmic graph is linear; thermometer rounding introduces scatter, especially close to ambient.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "According to Newton's law of cooling, the rate of temperature decrease is proportional to:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Excess temperature above surroundings"
+          },
+          {
+            "id": "b",
+            "text": "Absolute time"
+          },
+          {
+            "id": "c",
+            "text": "Water mass alone"
+          },
+          {
+            "id": "d",
+            "text": "Room temperature alone"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "For fixed k, −dT/dt=k(T−Tₐ)."
+      },
+      {
+        "id": "q2",
+        "question": "The ideal cooling curve approaches:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0 °C regardless of surroundings"
+          },
+          {
+            "id": "b",
+            "text": "Ambient temperature"
+          },
+          {
+            "id": "c",
+            "text": "Initial temperature"
+          },
+          {
+            "id": "d",
+            "text": "100 °C"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The exponential excess temperature approaches zero."
+      },
+      {
+        "id": "q3",
+        "question": "Which graph is a straight line in the constant-k model?",
+        "options": [
+          {
+            "id": "a",
+            "text": "T versus t"
+          },
+          {
+            "id": "b",
+            "text": "T² versus t"
+          },
+          {
+            "id": "c",
+            "text": "ln((T−Tₐ)/1 °C) versus t"
+          },
+          {
+            "id": "d",
+            "text": "1/T versus t"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Taking the logarithm of the excess temperature yields an intercept minus kt."
+      },
+      {
+        "id": "q4",
+        "question": "The slope of the logarithmic graph is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "k²"
+          },
+          {
+            "id": "b",
+            "text": "k"
+          },
+          {
+            "id": "c",
+            "text": "Tₐ"
+          },
+          {
+            "id": "d",
+            "text": "−k"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "ln(ΔT/1 °C)=ln(ΔT₀/1 °C)−kt."
+      },
+      {
+        "id": "q5",
+        "question": "If Tₐ=25 °C and water is at 65 °C, the excess temperature is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "40 °C"
+          },
+          {
+            "id": "b",
+            "text": "90 °C"
+          },
+          {
+            "id": "c",
+            "text": "65 °C"
+          },
+          {
+            "id": "d",
+            "text": "25 °C"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "65−25=40 °C; the numerical difference in kelvins is also 40."
+      },
+      {
+        "id": "q6",
+        "question": "For fixed heat-transfer conductance, increasing total heat capacity:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Increases k"
+          },
+          {
+            "id": "b",
+            "text": "Decreases k"
+          },
+          {
+            "id": "c",
+            "text": "Eliminates heat transfer"
+          },
+          {
+            "id": "d",
+            "text": "Leaves k unchanged"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "k=H/C when time is in seconds."
+      },
+      {
+        "id": "q7",
+        "question": "If time is in minutes, the cooling constant has unit:",
+        "options": [
+          {
+            "id": "a",
+            "text": "°C/min"
+          },
+          {
+            "id": "b",
+            "text": "J/K"
+          },
+          {
+            "id": "c",
+            "text": "min⁻¹"
+          },
+          {
+            "id": "d",
+            "text": "W"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The product kt is dimensionless."
+      },
+      {
+        "id": "q8",
+        "question": "Why is an ordinary logarithmic fit unreliable extremely close to room temperature?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Because water always boils"
+          },
+          {
+            "id": "b",
+            "text": "Because time becomes negative"
+          },
+          {
+            "id": "c",
+            "text": "Because ambient temperature is zero"
+          },
+          {
+            "id": "d",
+            "text": "Small temperature differences magnify rounding uncertainty"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Taking the logarithm of a small difference amplifies measurement uncertainty; at zero excess the logarithm is undefined."
+      }
+    ],
+    "tags": [
+      "physics",
+      "thermal-properties",
+      "newton law cooling",
+      "cooling curve",
+      "calorimeter",
+      "heat transfer",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  }
 ]

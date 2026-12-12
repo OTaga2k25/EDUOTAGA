@@ -1,13 +1,16 @@
+'use client';
+
 import { Suspense } from 'react';
-import { ChristmasHat, ChristmasLights } from '@/components/dashboard/christmas-theme';
+import { ChristmasHat, ChristmasLights, useChristmasTheme } from '@/components/dashboard/christmas-theme';
 import { SearchBar } from '@/components/search/search-bar';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Menu } from 'lucide-react';
 import Image from 'next/image';
 
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
+  const christmas = useChristmasTheme();
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b-0 sm:border-b-2 border-black dark:border-white bg-background px-4 sm:px-6">
+    <header className={`sticky top-0 z-20 flex items-center gap-3 border-b-0 sm:border-b-2 border-black dark:border-white bg-background px-4 sm:px-6 ${christmas ? 'h-20 pt-4' : 'h-16'}`}>
       <ChristmasLights />
       <button
         type="button"
@@ -29,7 +32,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         </div>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-md hidden sm:block px-4">
+      <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-md hidden lg:block px-4">
         <Suspense fallback={null}>
           <SearchBar />
         </Suspense>

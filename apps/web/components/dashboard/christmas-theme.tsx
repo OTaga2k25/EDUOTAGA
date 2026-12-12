@@ -20,15 +20,31 @@ export function useChristmasTheme() {
 export function ChristmasLights() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 flex h-3 justify-around border-t border-amber-700/60">
-    {Array.from({ length: 16 }, (_, i) => <span key={i} className="mt-px h-2 w-1.5 rounded-full shadow-sm" style={{ backgroundColor: '#ffda84', boxShadow: '0 0 7px 2px #fbbf2480' }} />)}
+  return <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[18px] overflow-hidden">
+    <div className="absolute inset-x-0 top-0 flex h-[18px]">
+      {Array.from({ length: 24 }, (_, i) => <svg key={i} viewBox="0 0 44 20" preserveAspectRatio="none" className="h-full min-w-0 flex-1">
+        <path d="M0 1 Q22 12 44 1" stroke="#40533d" strokeWidth="1.15" fill="none" />
+        <path d="M22 6v3" stroke="#514b39" strokeWidth="2" />
+        <rect x="20" y="8" width="4" height="3" rx="1" fill="#5e5136" />
+        <ellipse cx="22" cy="13" rx="6" ry="6" fill="#ffc55b" opacity=".13" />
+        <ellipse cx="22" cy="13" rx="3" ry="4" fill="#ffc760" />
+        <ellipse cx="21.5" cy="12" rx="1.35" ry="2.5" fill="#fff2cc" />
+      </svg>)}
+    </div>
   </div>;
 }
 
+/** The cube apex is at x=50%, y=14% of the square web logo. */
 export function ChristmasHat() {
   const active = useChristmasTheme();
-  return active ? <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 z-10 -rotate-12">
-    <svg width="30" height="23" viewBox="0 0 40 30"><path d="M5 23C8 7 22 0 29 7l5 13-10-4-4 8Z" fill="#dc2626" stroke="#991b1b" strokeWidth="1.2"/><rect x="3" y="21" width="27" height="7" rx="3.5" fill="#fff" stroke="#e2e8f0"/><circle cx="34" cy="20" r="4.5" fill="#fff" stroke="#e2e8f0"/></svg>
+  return active ? <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[17%] z-30 h-[23px] w-[29px] -translate-x-[49%] -translate-y-[83%] -rotate-12">
+    <svg width="100%" height="100%" viewBox="0 0 60 48">
+      <defs><linearGradient id="hat-red" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff5e60"/><stop offset=".44" stopColor="#d72739"/><stop offset="1" stopColor="#8e1026"/></linearGradient><linearGradient id="hat-fur" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#cfdbe4"/></linearGradient></defs>
+      <path d="M8 35C11 17 18 4 31 4c11 0 17 10 22 22l-9 4-8-13-3 18Z" fill="url(#hat-red)" stroke="#96152a" strokeWidth="1.3"/>
+      <path d="M12 32Q22 7 31 8" fill="none" stroke="#ff9498" strokeWidth="2" strokeLinecap="round" opacity=".8"/>
+      <rect x="5" y="31" width="36" height="11" rx="5.5" fill="url(#hat-fur)" stroke="#afbecb" strokeWidth=".7"/>
+      <circle cx="52" cy="29" r="7" fill="url(#hat-fur)" stroke="#afbecb" strokeWidth=".7"/>
+    </svg>
   </span> : null;
 }
 
@@ -45,7 +61,7 @@ export function ChristmasRevisionBanner() {
       <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-black text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[48%] sm:w-[45%]">
-      <img src={christmasTreeImage} alt="" className="h-full w-full object-cover object-center" style={{ maskImage: 'linear-gradient(to right, transparent, black 23%)' }} />
+      <img src={christmasTreeImage} alt="" className="h-full w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent, black 23%)' }} />
     </div>
   </Link>;
 }
@@ -70,5 +86,5 @@ export function ChristmasSnow() {
 export function ChristmasSidebarArt() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <img aria-hidden="true" alt="" src={christmasTreeImage} className="pointer-events-none mx-auto mb-3 hidden h-24 w-full rounded-xl object-cover lg:block" />;
+  return <img aria-hidden="true" alt="" src={christmasTreeImage} className="pointer-events-none mx-auto mb-3 hidden h-28 w-full rounded-xl object-contain lg:block" />;
 }

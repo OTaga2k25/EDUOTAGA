@@ -12852,4 +12852,258 @@
     "createdAt": "2026-12-12T00:00:00.000Z",
     "updatedAt": "2026-12-12T00:00:00.000Z"
   }
+,
+  {
+    "id": "stokes-viscosity",
+    "slug": "stokes-viscosity",
+    "title": "Viscosity by Stokes’ Law: Terminal Velocity of a Falling Sphere",
+    "subjectId": "mechanical-properties",
+    "categoryId": "physics",
+    "difficulty": "intermediate",
+    "summary": "Measure a steel sphere with a virtual screw gauge, time its fall through glycerol, test for terminal velocity and calculate dynamic viscosity.",
+    "theory": "For a rigid sphere of radius r falling through a Newtonian liquid, weight minus buoyancy equals Stokes drag 6πηrv at terminal speed. Thus v = 2(ρs − ρl)gr²/(9η) and η = (ρs − ρl)gd²/(18v), where d = 2r. Two equal timing intervals check for approximately steady velocity. The isolated-sphere model uses SI units, g = 9.81 m/s², steel density 7850 kg/m³ and approximate glycerol properties. Only Re ≤ 0.1 is accepted for quantitative observations; finite-tube wall and end effects, added mass and history force are neglected.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare",
+        "description": "Select a sphere size and liquid temperature."
+      },
+      {
+        "order": 2,
+        "title": "Measure diameter",
+        "description": "Read the simulated screw gauge main scale and thimble; use a least count of 0.01 mm."
+      },
+      {
+        "order": 3,
+        "title": "Release sphere",
+        "description": "Release from rest; observe the approach to terminal speed before mark A."
+      },
+      {
+        "order": 4,
+        "title": "Measure timing intervals",
+        "description": "Read tAB and tBC over two equal 25 cm distances."
+      },
+      {
+        "order": 5,
+        "title": "Calculate viscosity",
+        "description": "Verify that interval times agree and use the total distance 0.50 m divided by their sum. Convert diameter to metres."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Record valid observations and plot terminal speed versus radius squared at a fixed temperature."
+      }
+    ],
+    "observation": "At fixed temperature and densities, valid ideal Stokes-flow observations give a straight-line speed versus radius-squared graph through the origin. Larger spheres fall faster. Lower liquid viscosity gives higher terminal speed. Readings above the conservative Reynolds-number limit are excluded. Real measurements may differ because of temperature, liquid purity and finite tube effects.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "At terminal velocity, what is the net force on the falling sphere?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zero"
+          },
+          {
+            "id": "b",
+            "text": "Equal to its weight"
+          },
+          {
+            "id": "c",
+            "text": "Increasing"
+          },
+          {
+            "id": "d",
+            "text": "Equal to buoyancy alone"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Weight is balanced by buoyancy plus drag."
+      },
+      {
+        "id": "q2",
+        "question": "At fixed liquid viscosity and densities, doubling the sphere radius in the Stokes regime changes terminal speed by:",
+        "options": [
+          {
+            "id": "a",
+            "text": "2 times"
+          },
+          {
+            "id": "b",
+            "text": "4 times"
+          },
+          {
+            "id": "c",
+            "text": "Half"
+          },
+          {
+            "id": "d",
+            "text": "No change"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Terminal speed is proportional to radius squared."
+      },
+      {
+        "id": "q3",
+        "question": "What is the SI unit of dynamic viscosity?",
+        "options": [
+          {
+            "id": "a",
+            "text": "N/m"
+          },
+          {
+            "id": "b",
+            "text": "kg/m³"
+          },
+          {
+            "id": "c",
+            "text": "Pa·s"
+          },
+          {
+            "id": "d",
+            "text": "m/s"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Dynamic viscosity has units Pa·s, equivalent to kg/(m·s)."
+      },
+      {
+        "id": "q4",
+        "question": "Two equal 25 cm intervals take 10 s each. What is the mean speed over the 50 cm total?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 m/s"
+          },
+          {
+            "id": "b",
+            "text": "0.5 m/s"
+          },
+          {
+            "id": "c",
+            "text": "0.25 m/s"
+          },
+          {
+            "id": "d",
+            "text": "0.025 m/s"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "0.50 m / 20 s = 0.025 m/s."
+      },
+      {
+        "id": "q5",
+        "question": "A steel sphere has diameter 2 mm. What is its radius in SI units?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.001 m"
+          },
+          {
+            "id": "b",
+            "text": "0.002 m"
+          },
+          {
+            "id": "c",
+            "text": "0.01 m"
+          },
+          {
+            "id": "d",
+            "text": "1 m"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Radius is half the diameter; 1 mm = 0.001 m."
+      },
+      {
+        "id": "q6",
+        "question": "Which quantity is plotted horizontally for the straight-line Stokes relation at fixed temperature?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Time"
+          },
+          {
+            "id": "b",
+            "text": "Radius squared"
+          },
+          {
+            "id": "c",
+            "text": "Temperature"
+          },
+          {
+            "id": "d",
+            "text": "Density"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Terminal velocity is proportional to radius squared."
+      },
+      {
+        "id": "q7",
+        "question": "A screw gauge has pitch 0.50 mm and 50 divisions. What is its least count?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.1 mm"
+          },
+          {
+            "id": "b",
+            "text": "0.50 mm"
+          },
+          {
+            "id": "c",
+            "text": "0.01 mm"
+          },
+          {
+            "id": "d",
+            "text": "0.001 mm"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Least count = pitch / number of divisions = 0.50 / 50 mm."
+      },
+      {
+        "id": "q8",
+        "question": "What condition is needed for the ideal Stokes-drag approximation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "High Reynolds number"
+          },
+          {
+            "id": "b",
+            "text": "Contact with the tube wall"
+          },
+          {
+            "id": "c",
+            "text": "Turbulent flow"
+          },
+          {
+            "id": "d",
+            "text": "Reynolds number much smaller than one"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Stokes drag assumes creeping flow; this simulation uses Re ≤ 0.1 as a conservative cutoff."
+      }
+    ],
+    "tags": [
+      "physics",
+      "mechanical-properties",
+      "stokes law",
+      "viscosity",
+      "terminal velocity",
+      "screw gauge",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z"
+  }
 ]

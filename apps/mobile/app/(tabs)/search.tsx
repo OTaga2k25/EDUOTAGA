@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Link } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { Badge } from '@/components/badge';
 import { EmptyState } from '@/components/empty-state';
 import { SectionHeading } from '@/components/section-heading';
@@ -12,8 +13,10 @@ const TYPE_LABEL = { experiment: 'Experiment', subject: 'Subject', video: 'Video
 
 export default function SearchScreen() {
   const theme = useThemeColors();
-  const [query, setQuery] = useState('');
-  const { data: results, isFetching } = useSearch(query);
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const [query, setQuery] = useState(typeof q === 'string' ? q : '');
+  useEffect(() => { if (typeof q === 'string') setQuery(q); }, [q]);
+  const { data: results, isFetching, isError, refetch } = useSearch(query);
   const insets = useSafeAreaInsets();
 
   return (
@@ -21,14 +24,19 @@ export default function SearchScreen() {
       <View style={{ flex: 1, padding: theme.spacing.md, paddingTop: Math.max(insets.top, theme.spacing.md), maxWidth: 800, width: '100%', alignSelf: 'center' }}>
 
 
+        <SectionHeading eyebrow="Search" title="Find a lab" description="Search by experiment name, topic or subject." />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: theme.spacing.md }}>
         <TextInput
+        accessibilityLabel="Search experiments"
+        returnKeyType="search"
+        autoCorrect={false}
         value={query}
         onChangeText={setQuery}
         placeholder="Search experiments, subjects, videos…"
         placeholderTextColor={theme.colors.muted}
         style={{
-          marginTop: theme.spacing.md,
-          height: 48,
+          flex: 1,
+          minHeight: 48,
           borderRadius: theme.radii.full,
           borderWidth: 1,
           borderColor: theme.colors.border,
@@ -37,11 +45,18 @@ export default function SearchScreen() {
           backgroundColor: theme.colors.surface,
         }}
       />
+      {query.length > 0 && <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setQuery('')} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close-circle" size={24} color={theme.colors.muted} /></Pressable>}
+      </View>
+      {!query.trim() && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+        {['Physics', 'Chemistry', 'Biology', 'Convex lens', 'Vernier calipers'].map((label) => <Pressable key={label} accessibilityRole="button" onPress={() => setQuery(label)} style={{ borderWidth: 1, borderColor: theme.colors.border, borderRadius: 20, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' }}><Text style={{ color: theme.colors.foreground, fontWeight: '600' }}>{label}</Text></Pressable>)}
+      </View>}
+      {isError && <Pressable accessibilityRole="button" onPress={() => refetch()} style={{ paddingVertical: 12 }}><Text style={{ color: theme.colors.foreground }}>Search unavailable. Tap to retry.</Text></Pressable>}
 
       {isFetching && <ActivityIndicator style={{ marginTop: theme.spacing.md }} color={theme.colors.primary} />}
 
       <FlatList
-        data={results}
+        keyboardShouldPersistTaps="handled"
+        data={results?.filter((item) => item.type !== 'video' || item.url.startsWith('/experiments/'))}
         keyExtractor={(item) => `${item.type}-${item.id}`}
         contentContainerStyle={{ gap: theme.spacing.sm, paddingVertical: theme.spacing.md }}
         renderItem={({ item }) => (
@@ -71,7 +86,7 @@ export default function SearchScreen() {
           </Link>
         )}
         ListEmptyComponent={
-          query.trim().length > 1 && !isFetching ? (
+          query.trim().length > 1 && !isFetching && !isError ? (
             <EmptyState title="No results" description="Try a different search term." />
           ) : null
         }

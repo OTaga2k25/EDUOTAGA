@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import type { SearchResultItem } from '@eduotaga/types';
 import { cn } from '@eduotaga/ui/web';
 import { 
   Home, 
@@ -13,13 +15,14 @@ import {
   FileText, 
   Bookmark, 
   Trophy, 
-  HelpCircle
+  HelpCircle, Search, X, ArrowUpRight
 } from 'lucide-react';
-import Image from 'next/image';
+
 
 const MAIN_NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/experiments', label: 'Experiments', icon: FlaskConical },
+  { href: '/search', label: 'Search', icon: Search },
   // { href: '/simulations', label: 'Simulations', icon: MonitorPlay },
   { href: '/videos', label: 'Videos', icon: Video },
   { href: '/my-lab', label: 'My Lab', icon: LayoutDashboard },
@@ -30,6 +33,49 @@ const MAIN_NAV_ITEMS = [
 
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<SearchResultItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [settledQuery, setSettledQuery] = useState('');
+  const term = query.trim();
+
+  useEffect(() => {
+    if (!term) { setResults([]); setLoading(false); setFailed(false); setSettledQuery(''); return; }
+    const controller = new AbortController();
+    setResults([]); setLoading(true); setFailed(false);
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch('/api/search?q=' + encodeURIComponent(term), { signal: controller.signal });
+        if (!response.ok) throw new Error('Search failed');
+        const payload = await response.json();
+        if (!controller.signal.aborted) setResults((payload.data ?? []).filter((item: SearchResultItem) => item.type === 'experiment').slice(0, 6));
+      } catch {
+        if (!controller.signal.aborted) setFailed(true);
+      } finally {
+        if (!controller.signal.aborted) { setLoading(false); setSettledQuery(term); }
+      }
+    }, 250);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [term]);
+
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && (open || window.matchMedia('(min-width: 1024px)').matches)) {
+        event.preventDefault(); inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, [open]);
+
+  function submitSearch(event: FormEvent) {
+    event.preventDefault();
+    router.push(term ? '/search?q=' + encodeURIComponent(term) : '/search');
+    onClose();
+  }
 
   return (
     <>
@@ -58,6 +104,18 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         </div>
 
         <nav className="flex-1 overflow-y-auto px-4 py-6 font-semibold">
+          <form role="search" onSubmit={submitSearch} className="mb-5">
+            <label htmlFor="sidebar-lab-search" className="mb-2 block text-xs font-black uppercase tracking-wide text-muted-foreground">Quick search</label>
+            <div className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-black px-2.5 dark:border-white/60">
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <input ref={inputRef} id="sidebar-lab-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery(''); }} placeholder="Find a lab..." className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary" />
+              {query ? <button type="button" onClick={() => { setQuery(''); inputRef.current?.focus(); }} aria-label="Clear search" className="p-1"><X className="h-4 w-4" /></button> : <kbd className="hidden shrink-0 rounded border px-1 text-[10px] text-muted-foreground lg:block">Ctrl K</kbd>}
+            </div>
+            {term && <div className="mt-2 rounded-lg border border-border p-1.5">
+              {(loading || settledQuery !== term) ? <p role="status" className="p-2 text-xs text-muted-foreground">Searching…</p> : failed ? <p role="status" className="p-2 text-xs text-muted-foreground">Search unavailable. Try again.</p> : results.length === 0 ? <p role="status" className="p-2 text-xs text-muted-foreground">No matching labs.</p> : results.map((item) => <Link key={item.id} href={item.url} onClick={() => { setQuery(''); onClose(); }} className="flex items-start gap-2 rounded-lg p-2 text-xs hover:bg-black/5 dark:hover:bg-white/10"><FlaskConical className="mt-0.5 h-4 w-4 shrink-0" /><span>{item.title}</span></Link>)}
+              <button type="submit" className="flex min-h-10 w-full items-center justify-between rounded-lg px-2 text-xs font-bold text-primary">All search results <ArrowUpRight className="h-4 w-4" /></button>
+            </div>}
+          </form>
           <ul className="flex flex-col gap-2">
             {MAIN_NAV_ITEMS.map((item) => {
               const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -82,6 +140,10 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             })}
           </ul>
           
+          <div className="mt-5 border-t border-border pt-4">
+            <p className="mb-2 px-2 text-xs font-black uppercase tracking-wide text-muted-foreground">Lab shortcuts</p>
+            {['physics', 'chemistry', 'biology'].map((category) => <Link key={category} href={'/experiments?categoryId=' + category} onClick={onClose} className="flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm capitalize hover:bg-black/5 dark:hover:bg-white/10"><FlaskConical className="h-4 w-4" />{category}</Link>)}
+          </div>
           <div className="mt-8 border-t-2 border-dashed border-black dark:border-white pt-6">
             <Link
               href="/help"

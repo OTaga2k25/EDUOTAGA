@@ -1,5 +1,6 @@
-import { Tabs } from 'expo-router';
-import { Pressable, Appearance, useColorScheme, Image } from 'react-native';
+import { Tabs, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Appearance, useColorScheme, Image, Modal, View, Text, TextInput, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -27,8 +28,17 @@ function ThemeToggle() {
 export default function TabsLayout() {
   const theme = useThemeColors();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  function openSearch(value = '') {
+    setMenuOpen(false);
+    setQuery('');
+    router.navigate({ pathname: '/(tabs)/search', params: { q: value } });
+  }
 
   return (
+    <>
     <Tabs
       screenOptions={({ route }) => ({
         headerStyle: { backgroundColor: theme.colors.background },
@@ -65,7 +75,7 @@ export default function TabsLayout() {
           ),
           headerTitleAlign: 'center',
           headerLeft: () => (
-            <Pressable style={{ paddingHorizontal: 16 }}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' }}>
               <Ionicons name="menu" size={28} color={theme.colors.foreground} />
             </Pressable>
           ),
@@ -76,5 +86,34 @@ export default function TabsLayout() {
       <Tabs.Screen name="my-lab" options={{ title: 'My Lab', headerShown: false }} />
       <Tabs.Screen name="search" options={{ title: 'Search', headerShown: false }} />
     </Tabs>
+    <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
+      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.45)' }}>
+        <View accessibilityViewIsModal style={{ width: '82%', maxWidth: 340, backgroundColor: theme.colors.background, paddingTop: insets.top + 12, paddingBottom: insets.bottom }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 12 }}>
+            <Text style={{ fontSize: 22, fontWeight: '900', color: theme.colors.foreground }}>EDUOTAGA</Text>
+            <Pressable accessibilityLabel="Close menu" accessibilityRole="button" onPress={() => setMenuOpen(false)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close" size={26} color={theme.colors.foreground} /></Pressable>
+          </View>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: theme.colors.muted }}>QUICK SEARCH</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: theme.colors.border, borderRadius: 12, paddingHorizontal: 10 }}>
+              <Ionicons name="search" size={20} color={theme.colors.muted} />
+              <TextInput accessibilityLabel="Find a lab" value={query} onChangeText={setQuery} onSubmitEditing={() => openSearch(query.trim())} returnKeyType="search" placeholder="Find a lab..." placeholderTextColor={theme.colors.muted} style={{ flex: 1, minHeight: 48, marginHorizontal: 8, color: theme.colors.foreground }} />
+              <Pressable accessibilityLabel="Search" accessibilityRole="button" onPress={() => openSearch(query.trim())} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="arrow-forward" size={22} color={theme.colors.foreground} /></Pressable>
+            </View>
+            <Pressable accessibilityRole="button" onPress={() => openSearch()} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}><Ionicons name="search" size={22} color={theme.colors.foreground} /><Text style={{ color: theme.colors.foreground, fontWeight: '700' }}>Search all experiments</Text></Pressable>
+            <Text style={{ fontSize: 12, fontWeight: '800', marginTop: 12, color: theme.colors.muted }}>LAB SHORTCUTS</Text>
+            {(['Physics', 'Chemistry', 'Biology'] as const).map((label) => (
+              <Pressable key={label} accessibilityRole="button" onPress={() => openSearch(label)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}>
+                <Ionicons name={label === 'Physics' ? 'planet' : label === 'Chemistry' ? 'flask' : 'leaf'} size={22} color={theme.colors.foreground} />
+                <Text style={{ flex: 1, color: theme.colors.foreground, fontWeight: '700' }}>{label}</Text>
+                <Ionicons name="chevron-forward" size={18} color={theme.colors.muted} />
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+        <Pressable accessibilityLabel="Close navigation menu" onPress={() => setMenuOpen(false)} style={{ flex: 1 }} />
+      </View>
+    </Modal>
+    </>
   );
 }

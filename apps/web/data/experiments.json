@@ -78,7 +78,7 @@
           },
           {
             "id": "c",
-            "text": "No image — the outgoing rays are parallel"
+            "text": "No finite image — the outgoing rays are parallel"
           },
           {
             "id": "d",
@@ -2486,7 +2486,7 @@
       },
       {
         "id": "q6",
-        "question": "The linear magnification produced by the lens is:",
+        "question": "For a real image, using positive distance magnitudes u and v, the magnitude of linear magnification is:",
         "options": [
           {
             "id": "a",
@@ -2696,7 +2696,7 @@
       },
       {
         "id": "q4",
-        "question": "At minimum deviation, the ray inside the prism is:",
+        "question": "For an isosceles prism with symmetric entry and exit faces, at minimum deviation the ray inside the prism is:",
         "options": [
           {
             "id": "a",
@@ -3704,7 +3704,7 @@
       },
       {
         "id": "q3",
-        "question": "A travelling microscope has a main scale division of 0.05 cm and 50 vernier divisions. Its least count is:",
+        "question": "A travelling microscope has a main scale division of 0.05 cm and 50 direct vernier divisions equal to 49 main scale divisions. Its least count is:",
         "options": [
           {
             "id": "a",
@@ -3744,7 +3744,7 @@
           },
           {
             "id": "d",
-            "text": "3.38 cm"
+            "text": "3.208 cm"
           }
         ],
         "correctOptionId": "a",
@@ -4673,7 +4673,7 @@
           },
           {
             "id": "b",
-            "text": "It always forms a virtual image"
+            "text": "It forms a virtual image for a real object"
           },
           {
             "id": "c",
@@ -4713,7 +4713,7 @@
       },
       {
         "id": "q3",
-        "question": "For the combination to form a real image, the convex lens must:",
+        "question": "For the thin lens combination to have positive optical power, the convex lens must:",
         "options": [
           {
             "id": "a",

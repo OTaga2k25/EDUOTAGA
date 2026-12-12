@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { ChristmasHat, ChristmasLights } from '@/components/dashboard/christmas-theme';
 import { SearchBar } from '@/components/search/search-bar';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Menu } from 'lucide-react';
@@ -7,6 +8,7 @@ import Image from 'next/image';
 export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b-0 sm:border-b-2 border-black dark:border-white bg-background px-4 sm:px-6">
+      <ChristmasLights />
       <button
         type="button"
         aria-label="Open menu"
@@ -17,8 +19,10 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       </button>
 
       <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 lg:hidden">
+        <div className="relative shrink-0"><ChristmasHat />
         <img src="/logo-light.png" alt="edUOtaga Logo" width="150" height="48" className="block dark:hidden h-12 w-auto object-contain" />
         <img src="/logo-dark.png" alt="edUOtaga Logo" width="150" height="48" className="hidden dark:block h-12 w-auto object-contain" />
+        </div>
         <div className="flex flex-col mt-1">
           <span className="text-[16px] font-black uppercase leading-none tracking-tight text-foreground">edUOtaga</span>
           <span className="text-[8px] font-bold uppercase tracking-wider text-muted-foreground mt-0.5">Virtual Labs</span>

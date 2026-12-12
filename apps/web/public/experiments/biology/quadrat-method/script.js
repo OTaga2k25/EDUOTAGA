@@ -29,7 +29,7 @@
     var n = rows.length, out = {};
     SPECIES.forEach(function (sp) {
       var tot = 0, occ = 0; rows.forEach(function (r) { tot += r[sp.k]; if (r[sp.k] > 0) occ++; });
-      out[sp.k] = { total: tot, occ: occ, density: n ? tot / n : 0, freq: n ? occ / n * 100 : 0, abundance: occ ? tot / occ : 0 };
+      out[sp.k] = { total: tot, occ: occ, density: n ? tot / n : 0, freq: n ? occ / n * 100 : 0, abundance: occ ? tot / occ : null };
     });
     return out;
   }
@@ -41,8 +41,9 @@ if (typeof document !== 'undefined') (function () {
   var Q = Quad, $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
   var FX = 10, FY = 46, PX = 20, ZX = 428, ZY = 46, ZS = 200, MARG = 0.12;   // field origin, px per m; zoom box
   var st = { f: null, cur: null, tries: 0, rows: [], quads: [], msg: null, calc: {}, sel: 'A', revealed: false, help: false };
-  function fresh() { st.f = Q.newField((Math.random() * 1e9) >>> 0); st.cur = null; st.rows = []; st.quads = []; st.calc = {}; st.revealed = false; st.tries = 0; st.help = false; drawField(); clearInputs(); }
+  function fresh() { st.f = Q.newField((Math.random() * 1e9) >>> 0); st.cur = null; st.rows = []; st.quads = []; st.calc = {}; st.revealed = false; st.tries = 0; st.help = false; drawField(); clearInputs(); clearCalculations(); }
   function say(k, t) { st.msg = { kind: k, text: t }; }
+  function clearCalculations() { st.calc = {}; ['cD', 'cF', 'cA'].forEach(function (id) { $(id).value = ''; }); $('calcFb').textContent = ''; }
   function clearInputs() { Q.SPECIES.forEach(function (sp) { $('n' + sp.k).value = ''; }); }
   function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
   function glyph(g, k, x, y, sz) {
@@ -88,23 +89,24 @@ if (typeof document !== 'undefined') (function () {
       say('err', 'Count again: ' + wrong.join(', ') + (wrong.length > 1 ? ' are' : ' is') + ' not right. Count a plant only if its base is inside the frame.' + (st.help ? ' The plants inside the frame are now numbered to help you.' : ''));
       return render();
     }
-    st.rows.push(truth); st.quads.push(st.cur); st.cur = null; st.revealed = false; clearInputs();
+    st.rows.push(truth); st.quads.push(st.cur); st.cur = null; st.revealed = false; clearInputs(); clearCalculations();
     var n = st.rows.length;
     say('good', 'Quadrat ' + n + ' recorded.' + (n < 10 ? ' Study at least 10 quadrats, spread at random over the whole field.' : ' You have ' + n + ' quadrats: now calculate density, frequency and abundance.'));
     render();
   });
-  $('delLast').addEventListener('click', function () { st.rows.pop(); st.quads.pop(); st.calc = {}; st.revealed = false; st.msg = null; render(); });
+  $('delLast').addEventListener('click', function () { st.rows.pop(); st.quads.pop(); clearCalculations(); st.revealed = false; st.msg = null; render(); });
   $('newSet').addEventListener('click', function () { fresh(); say('', 'A new field. Place quadrats at random and count.'); render(); });
   $('reveal').addEventListener('click', function () { st.revealed = true; render(); });
   $('spChips').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; st.sel = b.getAttribute('data-k'); $('cD').value = ''; $('cF').value = ''; $('cA').value = ''; $('calcFb').textContent = ''; render(); });
-  var near = function (a, b) { return isFinite(a) && Math.abs(a - b) <= Math.max(0.011, Math.abs(b) * 0.01); };
+  var near = function (a, b) { return Number.isFinite(a) && Number.isFinite(b) && a >= 0 && Math.abs(a - b) <= Math.max(0.011, Math.abs(b) * 0.01); };
   $('checkCalc').addEventListener('click', function () {
     var fb = $('calcFb'), n = st.rows.length; if (n < 1) { fb.textContent = 'Record some quadrats first.'; return; }
     var r = Q.analyse(st.rows)[st.sel], sp = Q.SPECIES.filter(function (s) { return s.k === st.sel; })[0];
-    var D = parseFloat($('cD').value), F = parseFloat($('cF').value), A = parseFloat($('cA').value), msgs = [];
+    var readNumber = function (id) { var v = $(id).value.trim(); return v === '' ? NaN : Number(v); };
+    var D = readNumber('cD'), F = readNumber('cF'), A = readNumber('cA'), msgs = [];
     if (!near(D, r.density)) msgs.push(near(D, r.abundance) && r.abundance !== r.density ? 'Density divides the total by ALL quadrats studied (' + n + '), not only those where ' + sp.name + ' occurs.' : 'Density = total number of ' + sp.name + ' plants (' + r.total + ') ÷ number of quadrats studied (' + n + ').');
     if (!near(F, r.freq)) msgs.push(near(F, r.freq / 100) ? 'Frequency is a percentage: multiply by 100.' : 'Frequency = (quadrats in which ' + sp.name + ' occurs, ' + r.occ + ') ÷ (quadrats studied, ' + n + ') × 100.');
-    if (r.occ === 0) { if (!(A === 0 || isNaN(A))) msgs.push('Abundance cannot be found when the species did not occur in any quadrat: enter 0.'); }
+    if (r.occ === 0) { if (!/^(n\/?a|undefined|not applicable|—|–)$/i.test($('cA').value.trim())) msgs.push('Abundance is undefined because the species occurred in zero quadrats (0 ÷ 0). Enter N/A, not 0.'); }
     else if (!near(A, r.abundance)) msgs.push(near(A, r.density) ? 'Abundance divides the total by the number of quadrats in which ' + sp.name + ' occurs (' + r.occ + '), not by all quadrats.' : 'Abundance = total number (' + r.total + ') ÷ quadrats of occurrence (' + r.occ + ').');
     if (msgs.length) { fb.textContent = msgs.join(' '); delete st.calc[st.sel]; }
     else { st.calc[st.sel] = n; fb.textContent = 'Correct for ' + sp.name + '.' + (Object.keys(st.calc).length < 4 ? ' Now choose another species.' : ' All four species done.'); }
@@ -116,12 +118,12 @@ if (typeof document !== 'undefined') (function () {
     out.push(n >= 10 ? { k: 'ok', t: n + ' quadrats studied.' } : { k: 'warn', t: 'Only ' + n + ' quadrat' + (n > 1 ? 's' : '') + '. Study at least 10: with few quadrats the estimate depends heavily on where they happened to fall.' });
     if (n >= 6) {
       var zones = {}; st.quads.forEach(function (q) { zones[(q.x + 0.5 < Q.FW / 2 ? 'L' : 'R') + (q.y + 0.5 < Q.FH / 2 ? 'T' : 'B')] = 1; });
-      out.push(Object.keys(zones).length === 4 ? { k: 'ok', t: 'Your quadrats are spread over all parts of the field.' } : { k: 'warn', t: 'All your quadrats are in one part of the field. Place them at random over the whole field, or the sample may not represent it.' });
+      out.push(Object.keys(zones).length === 4 ? { k: 'ok', t: 'Your quadrats are spread over all parts of the field.' } : { k: 'warn', t: 'Your quadrats do not cover all four parts of the field. Place them at random over the whole field, or the sample may not represent it.' });
     }
     var a = Q.analyse(st.rows);
-    if (n >= 5 && a.D.occ === 0) out.push({ k: 'tip', t: 'No thistle was found in any quadrat, yet there are thistles in the field. Rare species are easily missed: more quadrats give a better estimate.' });
+    if (n >= 5 && a.D.occ === 0 && Q.trueDensity(st.f).D > 0) out.push({ k: 'tip', t: 'No thistle was found in any quadrat, yet there are thistles in the field. Rare species are easily missed: more quadrats give a better estimate.' });
     if (n >= 8 && a.B.occ > 0 && a.B.abundance > 2.5 * a.B.density) out.push({ k: 'tip', t: 'Clover: frequency is low but abundance is high. It grows in patches (a clumped distribution): where it occurs it is plentiful.' });
-    if (n >= 8 && a.A.freq >= 90) out.push({ k: 'tip', t: 'Grass occurs in almost every quadrat (high frequency): it is spread evenly over the field.' });
+    if (n >= 8 && a.A.freq >= 90) out.push({ k: 'tip', t: 'Grass occurs in almost every quadrat (high frequency); it is widespread in this sample.' });
     var done = Object.keys(st.calc).length; out.push(done === 4 ? { k: 'ok', t: 'Density, frequency and abundance calculated for all four species.' } : { k: 'tip', t: 'Calculated for ' + done + ' of 4 species. Use "Your calculation" for each.' });
     return out;
   }
@@ -153,14 +155,16 @@ if (typeof document !== 'undefined') (function () {
     var body = $('obsBody'); body.innerHTML = '';
     if (!st.rows.length) body.innerHTML = '<tr class="empty"><td colspan="5">No quadrats yet</td></tr>';
     st.rows.forEach(function (r, i) { var tr = document.createElement('tr'); [String(i + 1), r.A, r.B, r.C, r.D].forEach(function (v) { var td = document.createElement('td'); td.textContent = String(v); tr.appendChild(td); }); body.appendChild(tr); });
-    var a = Q.analyse(st.rows), rb = $('resBody'); rb.innerHTML = '';
+    var a = Q.analyse(st.rows), absent = st.rows.length > 0 && a[st.sel].occ === 0;
+    $('cA').inputMode = absent ? 'text' : 'decimal'; $('cA').placeholder = absent ? 'N/A' : 'Enter value';
+    var rb = $('resBody'); rb.innerHTML = '';
     Q.SPECIES.forEach(function (sp) { var r = a[sp.k], ok = st.calc[sp.k] === st.rows.length && st.rows.length > 0, tr = document.createElement('tr');
-      [sp.name, String(r.total), String(r.occ), ok ? f2(r.density) : '?', ok ? r.freq.toFixed(1) : '?', ok ? (r.occ ? f2(r.abundance) : '–') : '?'].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); rb.appendChild(tr); });
+      [sp.name, String(r.total), String(r.occ), ok ? f2(r.density) : '?', ok ? r.freq.toFixed(1) : '?', ok ? (r.occ ? f2(r.abundance) : 'N/A') : '?'].forEach(function (v) { var td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); rb.appendChild(tr); });
     Array.prototype.forEach.call(document.querySelectorAll('#spChips [data-k]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === st.sel)); b.classList.toggle('done', st.calc[b.getAttribute('data-k')] === st.rows.length && st.rows.length > 0); });
     var list = $('checks'), items = readingChecks(); list.innerHTML = '';
     items.forEach(function (c) { var li = document.createElement('li'); li.className = c.k; li.textContent = c.t; list.appendChild(li); }); $('checksH').hidden = !items.length;
     var rv = $('revealBox');
-    if (st.revealed) { rv.hidden = false; if (st.rows.length < 3) rv.textContent = 'Not yet: study at least a few quadrats (10 or more is best), then compare.'; else { var t = Q.trueDensity(st.f); rv.textContent = 'Actual density over the whole field, by counting every plant: ' + Q.SPECIES.map(function (sp) { return sp.name + ' ' + f2(t[sp.k]) + ' (yours ' + f2(a[sp.k].density) + ')'; }).join(', ') + ' per m². ' + (st.rows.length < 10 ? 'With more quadrats your estimates will come closer.' : 'A sample of quadrats gives a good estimate without counting the whole field: that is the point of the method.'); } }
+    if (st.revealed) { rv.hidden = false; if (st.rows.length < 3) rv.textContent = 'Not yet: study at least a few quadrats (10 or more is best), then compare.'; else { var t = Q.trueDensity(st.f); rv.textContent = 'Actual density over the whole field, by counting every plant: ' + Q.SPECIES.map(function (sp) { return sp.name + ' ' + f2(t[sp.k]) + ' (yours ' + f2(a[sp.k].density) + ')'; }).join(', ') + ' per m². ' + (st.rows.length < 10 ? 'More randomly placed quadrats generally improve the estimate, but individual estimates can vary.' : 'A sample of quadrats gives a good estimate without counting the whole field: that is the point of the method.'); } }
     else rv.hidden = true;
     var stt = $('status'), m = st.msg || { kind: '', text: 'Tap anywhere on the field to place a 1 m × 1 m quadrat (or throw one at random). Then count each species inside it.' }; stt.textContent = m.text; stt.className = 'status' + (m.kind ? ' ' + m.kind : '');
   }

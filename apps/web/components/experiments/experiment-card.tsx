@@ -3,6 +3,7 @@ import type { ExperimentSummary } from '@eduotaga/types';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { cn } from '@eduotaga/ui/web';
 import { categoryStyle, DIFFICULTY_STYLE } from './category-style';
+import { SnowPile } from '@/components/dashboard/snow-pile';
 
 export function ExperimentCard({ experiment }: { experiment: ExperimentSummary }) {
   const style = categoryStyle(experiment.categoryId);
@@ -11,6 +12,7 @@ export function ExperimentCard({ experiment }: { experiment: ExperimentSummary }
   const isNew = Boolean(experiment.isNew || experiment.slug === 'ESP_Prototyping');
 
   return (
+    <SnowPile className="h-full">
     <Link href={`/experiments/${experiment.slug}`} className="group block h-full outline-none">
       <div className="neo-card relative flex h-full min-h-[180px] flex-col overflow-hidden">
         {/* Subject band */}
@@ -40,5 +42,6 @@ export function ExperimentCard({ experiment }: { experiment: ExperimentSummary }
         </div>
       </div>
     </Link>
+    </SnowPile>
   );
 }

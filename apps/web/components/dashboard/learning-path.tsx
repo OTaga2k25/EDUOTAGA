@@ -3,6 +3,7 @@
 import type { LearningPathStep } from '@eduotaga/constants';
 import { cn } from '@eduotaga/ui/web';
 import { useChristmasTheme } from './christmas-theme';
+import { SnowPile } from './snow-pile';
 
 const STEP_COLORS = [
   'bg-neo-purple dark:bg-neo-purple',
@@ -20,6 +21,7 @@ export function LearningPath({ steps }: { steps: LearningPathStep[] }) {
   return (
     <div>
       <h2 className="text-xl font-black text-foreground mb-3">Your Learning Path</h2>
+      <SnowPile>
       <div className={cn('neo-card-no-hover relative flex items-center justify-between overflow-x-auto p-4 px-6', festive && 'pt-9')}>
         {festive && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1 h-4" style={{ backgroundImage: 'url("data:image/svg+xml,' + encodeURIComponent(garlandTile) + '")', backgroundRepeat: 'repeat-x', backgroundSize: '96px 16px' }} />}
         {steps.map((step, index) => (
@@ -52,6 +54,7 @@ export function LearningPath({ steps }: { steps: LearningPathStep[] }) {
           </div>
         ))}
       </div>
+      </SnowPile>
     </div>
   );
 }

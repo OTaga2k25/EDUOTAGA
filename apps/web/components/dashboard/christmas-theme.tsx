@@ -86,7 +86,7 @@ export function ChristmasSnow() {
   if (!active || !visible) return null;
   return <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[15] overflow-hidden motion-reduce:hidden">
     <style>{'@keyframes edu-christmas-fall{0%{transform:translate3d(0,-12px,0);opacity:0}8%{opacity:.55}90%{opacity:.38}100%{transform:translate3d(26px,105vh,0);opacity:0}}'}</style>
-    {Array.from({ length: 20 }, (_, i) => <span key={i} className="absolute top-0 rounded-full bg-white" style={{ left: ((i * 73 + 17) % 100) + '%', width: i % 4 === 0 ? 5 : 3, height: i % 4 === 0 ? 5 : 3, boxShadow: '0 0 2px #83a8c8', animation: 'edu-christmas-fall ' + (9 + i % 7) + 's linear infinite', animationDelay: '-' + (i * .73) + 's' }} />)}
+    {Array.from({ length: 36 }, (_, i) => <span key={i} className="absolute top-0 rounded-full bg-white" style={{ left: ((i * 37 + 11) % 100) + '%', width: i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3, height: i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3, boxShadow: '0 0 2px #83a8c8', animation: 'edu-christmas-fall ' + (8 + i % 9) + 's linear infinite', animationDelay: '-' + (i * .53) + 's' }} />)}
   </div>;
 }
 

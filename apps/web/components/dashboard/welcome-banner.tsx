@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { WelcomeBoy } from './welcome-boy';
 import { Sparkles } from 'lucide-react';
 
 export function WelcomeBanner() {
@@ -17,14 +17,7 @@ export function WelcomeBanner() {
           </p>
         </div>
         <div className="absolute right-0 bottom-0 w-44 h-44">
-           <Image 
-             src="/images/boy.png" 
-             alt="Student studying" 
-             fill
-             sizes="176px"
-             className="object-contain object-bottom"
-             priority
-           />
+           <WelcomeBoy alt="Student studying" sizes="176px" priority />
         </div>
       </div>
 
@@ -41,14 +34,7 @@ export function WelcomeBanner() {
           aria-hidden="true"
           className="absolute right-8 -bottom-10 z-10 w-80 h-64 pointer-events-none"
         >
-          <Image 
-            src="/images/boy.png" 
-            alt=""
-            fill
-            sizes="320px"
-            className="object-contain object-bottom"
-            priority
-          />
+          <WelcomeBoy sizes="320px" priority />
         </div>
       </div>
     </>

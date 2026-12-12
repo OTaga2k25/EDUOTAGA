@@ -3,7 +3,7 @@ import type { ExperimentSummary } from '@eduotaga/types';
 import { ArrowRight, Bookmark, Play } from 'lucide-react';
 import { cn } from '@eduotaga/ui/web';
 import { categoryStyle, DIFFICULTY_STYLE } from '@/components/experiments/category-style';
-import { ChristmasSnowCap, useChristmasTheme } from './christmas-theme';
+import { SnowPile } from './snow-pile';
 
 export function ContinueLearningCard({
   experiment,
@@ -13,7 +13,6 @@ export function ContinueLearningCard({
   /** True when the student opened this lab before; false when it is only a suggestion. */
   resumed?: boolean;
 }) {
-  const festive = useChristmasTheme();
   const style = categoryStyle(experiment.categoryId);
   const Icon = style.icon;
   const difficulty = DIFFICULTY_STYLE[experiment.difficulty];
@@ -22,8 +21,8 @@ export function ContinueLearningCard({
   return (
     <div>
       <h2 className="hidden sm:block text-xl font-black text-foreground mb-3">Continue Learning</h2>
+      <SnowPile>
       <div className="neo-card-no-hover relative flex flex-row items-stretch gap-3 p-3 sm:gap-5 sm:p-4">
-        {festive && <ChristmasSnowCap />}
         {/* Subject tile */}
         <Link href={href} tabIndex={-1} aria-hidden="true" className={cn('group relative flex w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-black dark:border-white sm:w-44', style.bg)}>
           <span className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(rgba(0,0,0,.35) 1px, transparent 1.2px)', backgroundSize: '12px 12px' }} />
@@ -65,6 +64,7 @@ export function ContinueLearningCard({
           </div>
         </div>
       </div>
+      </SnowPile>
     </div>
   );
 }

@@ -157,11 +157,11 @@ export function ChristmasSnow() {
   }, [focused, foreground, reduceMotion, progress]);
   if (!focused || !foreground || reduceMotion) return null;
   return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, overflow: 'hidden', zIndex: 2 }}>
-    {Array.from({ length: 12 }, (_, i) => {
-      const phase = (i + 0.5) / 12;
-      const size = i % 4 === 0 ? 5 : 3;
+    {Array.from({ length: 22 }, (_, i) => {
+      const phase = (i + 0.5) / 22;
+      const size = i % 5 === 0 ? 6 : i % 3 === 0 ? 4 : 3;
       const y = progress.interpolate({ inputRange: [0, 1 - phase - .00001, 1 - phase, 1], outputRange: [phase * height, height + 8, -8, phase * height] });
-      return <Animated.View key={i} style={{ position: 'absolute', left: ((i * 73 + 17) % 100) / 100 * Math.max(0, width - 8), top: 0, width: size, height: size, borderRadius: size / 2, backgroundColor: '#ffffff', borderWidth: .5, borderColor: '#b5d4ea', opacity: .48, transform: [{ translateY: y }] }} />;
+      return <Animated.View key={i} style={{ position: 'absolute', left: ((i * 37 + 11) % 100) / 100 * Math.max(0, width - 8), top: 0, width: size, height: size, borderRadius: size / 2, backgroundColor: '#ffffff', borderWidth: .5, borderColor: '#b5d4ea', opacity: .48, transform: [{ translateY: y }] }} />;
     })}
   </View>;
 }

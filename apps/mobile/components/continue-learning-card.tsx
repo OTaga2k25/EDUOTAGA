@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ExperimentSummary } from '@eduotaga/types';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { categoryStyle, DIFFICULTY_STYLE } from '@/constants/category-style';
-import { ChristmasSnowCap, useChristmasTheme } from '@/components/christmas-theme';
+import { SnowPile } from '@/components/snow-pile';
 
 export function ContinueLearningCard({
   experiment,
@@ -15,7 +15,6 @@ export function ContinueLearningCard({
   resumed?: boolean;
 }) {
   const theme = useThemeColors();
-  const festive = useChristmasTheme();
   const style = categoryStyle(experiment.categoryId);
   const difficulty = DIFFICULTY_STYLE[experiment.difficulty];
 
@@ -24,7 +23,7 @@ export function ContinueLearningCard({
       <Pressable accessibilityLabel={`${resumed ? 'Continue' : 'Start'} ${experiment.title}`}>
         {({ pressed }) => (
           <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, padding: 12, flexDirection: 'row', alignItems: 'stretch', gap: 12, shadowColor: theme.colors.foreground, shadowOffset: { width: pressed ? 1 : 3, height: pressed ? 1 : 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: pressed ? 1 : 4, transform: [{ translateY: pressed ? 1 : 0 }] }}>
-            {festive && <ChristmasSnowCap />}
+            <SnowPile />
 
             {/* Subject tile */}
             <View style={{ width: 88, minHeight: 88, backgroundColor: style.bg, borderRadius: theme.radii.lg, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center' }}>

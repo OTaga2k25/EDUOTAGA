@@ -5,6 +5,7 @@ import type { ExperimentSummary } from '@eduotaga/types';
 import { useThemeColors } from '@/hooks/use-theme-colors';
 import { useMyLab } from '@/hooks/use-my-lab';
 import { categoryStyle, DIFFICULTY_STYLE } from '@/constants/category-style';
+import { SnowPile } from '@/components/snow-pile';
 
 export function ExperimentListItem({ experiment }: { experiment: ExperimentSummary }) {
   const theme = useThemeColors();
@@ -17,6 +18,7 @@ export function ExperimentListItem({ experiment }: { experiment: ExperimentSumma
     <Link href={{ pathname: '/experiments/[slug]', params: { slug: experiment.slug } }} asChild>
       <Pressable accessibilityLabel={`${experiment.title}, ${style.label}${difficulty ? ', ' + difficulty.label : ''}`}>
         {({ pressed }) => (
+          <View>
           <View
             style={{
               backgroundColor: theme.colors.surface,
@@ -63,6 +65,8 @@ export function ExperimentListItem({ experiment }: { experiment: ExperimentSumma
                 </Pressable>
               </View>
             </View>
+          </View>
+          <SnowPile inset={8} />
           </View>
         )}
       </Pressable>

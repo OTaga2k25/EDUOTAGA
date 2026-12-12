@@ -2,9 +2,10 @@ import * as M from './model.mjs';
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const draw=(parent,tag,attrs,txt)=>{const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(txt!==undefined)el.textContent=txt;parent.append(el);return el;};
 const n=id=>$(id).value.trim()===''?NaN:Number($(id).value),fmt=(x,d=1)=>x.toFixed(d);
-let s,time=0,target=0,running=false,last=null,rows=[];
+let s,time=0,target=0,running=false,last=null,rows=[],frameId=null;
 for(const [id,x,base] of [['hotTicks',160,197],['roomTicks',297,212]])for(let i=0;i<=100;i+=5){const y=base-i*1.75;draw($(id),'line',{x1:x,x2:x+(i%20===0?7:4),y1:y,y2:y,stroke:'#e1edf1'});if(i%20===0)draw($(id),'text',{x:x+9,y:y+3,'font-size':8,fill:'#e1edf1'},i);}
-function reset(){s=M.setup(n('ambient'),n('initial'),n('mass'));running=false;last=null;time=target=0;rows=[];$('observed').value='';$('estimate').value='';$('feedback').textContent='';$('answer').textContent='';$('status').textContent='Record the initial temperature at time zero.';render();graphs();}
+function cancelFrame(){if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;}
+function reset(){cancelFrame();s=M.setup(n('ambient'),n('initial'),n('mass'));running=false;last=null;time=target=0;rows=[];$('observed').value='';$('estimate').value='';$('feedback').textContent='';$('answer').textContent='';$('status').textContent='Record the initial temperature at time zero.';render();graphs();}
 function render(){const T=M.reading(s,time),Y=232-(s.mass/200)*95;
  $('waterBody').setAttribute('y',Y);$('waterBody').setAttribute('height',232-Y);$('waterSurface').setAttribute('cy',Y);
  for(const [id,base,v] of [['hotMercury',197,T],['roomMercury',212,s.ambient]]){$(id).setAttribute('y',base-v*1.75);$(id).setAttribute('height',v*1.75);}
@@ -15,9 +16,9 @@ function render(){const T=M.reading(s,time),Y=232-(s.mass/200)*95;
  for(const id of ['ambient','initial','mass'])$(id).disabled=running||time>0||rows.length>0;
 }
 function finish(){time=target;running=false;last=null;$('status').textContent='Read the thermometer at '+fmt(time,0)+' min and record the observation.';render();}
-function frame(ts){if(!running)return;if(last!==null)time+=Math.min((ts-last)/1000,.1)*n('speed')/60;last=ts;if(time>=target)finish();else{render();requestAnimationFrame(frame);}}
-$('advance').onclick=()=>{if(running||time>=60)return;if(time===target)target=Math.min(60,time+1);running=true;last=null;$('observed').value='';$('feedback').textContent='';$('status').textContent='Observe the cooling water.';render();requestAnimationFrame(frame);};
-$('pause').onclick=()=>{running=false;last=null;$('status').textContent='Paused between readings. Resume to reach the next minute.';render();};
+function frame(ts){frameId=null;if(!running)return;if(last!==null)time+=Math.min((ts-last)/1000,.1)*n('speed')/60;last=ts;if(time>=target)finish();else{render();frameId=requestAnimationFrame(frame);}}
+$('advance').onclick=()=>{if(running||time>=60)return;if(time===target)target=Math.min(60,time+1);running=true;last=null;$('observed').value='';$('feedback').textContent='';$('status').textContent='Observe the cooling water.';render();frameId=requestAnimationFrame(frame);};
+$('pause').onclick=()=>{cancelFrame();running=false;last=null;$('status').textContent='Paused between readings. Resume to reach the next minute.';render();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)$('pause').onclick();});
 $('record').onclick=()=>{if(running||time!==target||rows.some(r=>r.t===time))return;const v=n('observed');if(!Number.isFinite(v)||Math.abs(v-M.reading(s,time))>.001){$('feedback').textContent='Read the thermometer to the nearest 0.5 °C.';return;}rows.push({t:time,T:v});$('feedback').textContent='Reading recorded. Advance one minute for the next observation.';$('estimate').value='';$('answer').textContent='';render();graphs();};
 $('reset').onclick=reset;for(const id of ['ambient','initial','mass'])$(id).onchange=reset;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { christmasTreeImage } from './christmas-tree-image';
 import { isChristmasThemeActive } from '@eduotaga/utils';
@@ -20,30 +20,22 @@ export function useChristmasTheme() {
 export function ChristmasLights() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[18px] overflow-hidden">
-    <div className="absolute inset-x-0 top-0 flex h-[18px]">
-      {Array.from({ length: 24 }, (_, i) => <svg key={i} viewBox="0 0 44 20" preserveAspectRatio="none" className="h-full min-w-0 flex-1">
-        <path d="M0 1 Q22 12 44 1" stroke="#40533d" strokeWidth="1.15" fill="none" />
-        <path d="M22 6v3" stroke="#514b39" strokeWidth="2" />
-        <rect x="20" y="8" width="4" height="3" rx="1" fill="#5e5136" />
-        <ellipse cx="22" cy="13" rx="6" ry="6" fill="#ffc55b" opacity=".13" />
-        <ellipse cx="22" cy="13" rx="3" ry="4" fill="#ffc760" />
-        <ellipse cx="21.5" cy="12" rx="1.35" ry="2.5" fill="#fff2cc" />
-      </svg>)}
-    </div>
-  </div>;
+  // A repeating 42px tile preserves bulb proportions at every screen width.
+  const strand = '<svg xmlns="http://www.w3.org/2000/svg" width="42" height="20" viewBox="0 0 42 20"><defs><radialGradient id="g"><stop stop-color="#ffc760" stop-opacity=".48"/><stop offset="1" stop-color="#ffc760" stop-opacity="0"/></radialGradient></defs><path d="M0 1 Q21 12 42 1" stroke="#40533d" stroke-width="1.1" fill="none"/><path d="M21 6v3" stroke="#514b39" stroke-width="2"/><rect x="19" y="8" width="4" height="3" rx="1" fill="#5e5136"/><circle cx="21" cy="13" r="7" fill="url(#g)"/><ellipse cx="21" cy="13" rx="3" ry="4" fill="#ffc760"/><ellipse cx="20.5" cy="12" rx="1.35" ry="2.5" fill="#fff2cc"/></svg>';
+  return <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20 h-5" style={{ backgroundImage: 'url("data:image/svg+xml,' + encodeURIComponent(strand) + '")', backgroundRepeat: 'repeat-x', backgroundPosition: 'center top', backgroundSize: '42px 20px' }} />;
 }
 
 /** The cube apex is at x=50%, y=14% of the square web logo. */
 export function ChristmasHat() {
   const active = useChristmasTheme();
+  const id = useId();
   return active ? <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[17%] z-30 h-[23px] w-[29px] -translate-x-[49%] -translate-y-[83%] -rotate-12">
     <svg width="100%" height="100%" viewBox="0 0 60 48">
-      <defs><linearGradient id="hat-red" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff5e60"/><stop offset=".44" stopColor="#d72739"/><stop offset="1" stopColor="#8e1026"/></linearGradient><linearGradient id="hat-fur" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#cfdbe4"/></linearGradient></defs>
-      <path d="M8 35C11 17 18 4 31 4c11 0 17 10 22 22l-9 4-8-13-3 18Z" fill="url(#hat-red)" stroke="#96152a" strokeWidth="1.3"/>
+      <defs><linearGradient id={id + "-red"} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff5e60"/><stop offset=".44" stopColor="#d72739"/><stop offset="1" stopColor="#8e1026"/></linearGradient><linearGradient id={id + "-fur"} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#cfdbe4"/></linearGradient></defs>
+      <path d="M8 35C11 17 18 4 31 4c11 0 17 10 22 22l-9 4-8-13-3 18Z" fill={`url(#${id}-red)`} stroke="#96152a" strokeWidth="1.3"/>
       <path d="M12 32Q22 7 31 8" fill="none" stroke="#ff9498" strokeWidth="2" strokeLinecap="round" opacity=".8"/>
-      <rect x="5" y="31" width="36" height="11" rx="5.5" fill="url(#hat-fur)" stroke="#afbecb" strokeWidth=".7"/>
-      <circle cx="52" cy="29" r="7" fill="url(#hat-fur)" stroke="#afbecb" strokeWidth=".7"/>
+      <rect x="5" y="31" width="36" height="11" rx="5.5" fill={`url(#${id}-fur)`} stroke="#afbecb" strokeWidth=".7"/>
+      <circle cx="52" cy="29" r="7" fill={`url(#${id}-fur)`} stroke="#afbecb" strokeWidth=".7"/>
     </svg>
   </span> : null;
 }
@@ -61,7 +53,7 @@ export function ChristmasRevisionBanner() {
       <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-black text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[48%] sm:w-[45%]">
-      <img src={christmasTreeImage} alt="" className="h-full w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent, black 23%)' }} />
+      <img src={christmasTreeImage} alt="" className="ml-auto block h-full w-auto max-w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent, black 13%)' }} />
     </div>
   </Link>;
 }

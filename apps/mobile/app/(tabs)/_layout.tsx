@@ -70,7 +70,7 @@ export default function TabsLayout() {
         name="index" 
         options={{ 
           title: 'Home',
-          headerTitle: () => <Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 40, height: 40, resizeMode: 'contain' }} />,
+          headerTitle: () => <Image source={useColorSchemeValue === 'dark' ? require('../../assets/images/EduOtagalogo-dark.png') : require('../../assets/images/EduOtagalogo-light.png')} style={{ width: 40, height: 40, resizeMode: 'contain' }} />,
           headerTitleAlign: 'center',
           header: christmas ? () => (
             <View style={{ paddingTop: insets.top, backgroundColor: theme.colors.background, borderBottomWidth: 1, borderBottomColor: theme.colors.border }}>
@@ -80,7 +80,7 @@ export default function TabsLayout() {
                   <Ionicons name="menu" size={28} color={theme.colors.foreground} />
                 </Pressable>
                 <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'flex-end', overflow: 'visible' }}>
-                  <Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} />
+                  <Image source={useColorSchemeValue === 'dark' ? require('../../assets/images/EduOtagalogo-dark.png') : require('../../assets/images/EduOtagalogo-light.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} />
                   <ChristmasHat />
                 </View>
                 <View style={{ width: 56, alignItems: 'center', justifyContent: 'center' }}><ThemeToggle /></View>
@@ -105,7 +105,7 @@ export default function TabsLayout() {
           {christmas && <ChristmasLights />}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 12 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              {christmas && <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'flex-end' }}><Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} /><ChristmasHat /></View>}
+              {christmas && <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'flex-end' }}><Image source={useColorSchemeValue === 'dark' ? require('../../assets/images/EduOtagalogo-dark.png') : require('../../assets/images/EduOtagalogo-light.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} /><ChristmasHat /></View>}
               <Text style={{ fontSize: 22, fontWeight: '900', color: theme.colors.foreground }}>EDUOTAGA</Text>
             </View>
             <Pressable accessibilityLabel="Close menu" accessibilityRole="button" onPress={() => setMenuOpen(false)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close" size={26} color={theme.colors.foreground} /></Pressable>

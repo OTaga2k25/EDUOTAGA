@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View, Image, useColorScheme, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Link, useRouter } from 'expo-router';
-import { ChristmasRevisionCard, ChristmasSnow, useChristmasTheme } from '@/components/christmas-theme';
+import { ChristmasHolly, ChristmasRevisionCard, ChristmasSnow, ChristmasSnowCap, useChristmasTheme } from '@/components/christmas-theme';
 import { Ionicons } from '@expo/vector-icons';
 import {
   CATEGORY_LIST,
@@ -60,8 +60,9 @@ export default function HomeScreen() {
       </View>
 
       <Link href="/search" asChild>
-        <Pressable style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.foreground, borderRadius: theme.radii.xl, paddingHorizontal: 16, height: 56, shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
-          <Ionicons name="search" size={22} color={theme.colors.muted} style={{ marginRight: 12 }} />
+        <Pressable style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.foreground, borderRadius: theme.radii.xl, paddingHorizontal: 16, height: 56, shadowColor: christmas ? '#b91c33' : theme.colors.foreground, shadowOffset: { width: christmas ? 3 : 2, height: christmas ? 3 : 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
+          {christmas && <><ChristmasSnowCap /><ChristmasHolly /></>}
+          <Ionicons name="search" size={22} color={christmas ? '#b91c33' : theme.colors.muted} style={{ marginRight: 12 }} />
           <Text numberOfLines={1} style={{ flex: 1, color: theme.colors.muted, fontSize: 15, fontWeight: '600' }}>Search experiments, topics...</Text>
           <Ionicons name="options" size={22} color={theme.colors.foreground} style={{ marginLeft: 12 }} />
         </Pressable>
@@ -88,8 +89,8 @@ export default function HomeScreen() {
           {[
             { name: 'Physics', icon: 'planet', bg: '#c4b5fd', categoryId: 'physics' },
             { name: 'Chemistry', icon: 'flask', bg: '#fb923c', categoryId: 'chemistry' },
+            { name: 'Biology', icon: 'leaf', bg: '#f9a8d4', categoryId: 'biology' },
             { name: 'Electronics', icon: 'hardware-chip', bg: '#86efac', categoryId: 'electronics' },
-            { name: 'Mechanical', icon: 'settings', bg: '#fde047', categoryId: 'mechanical' },
           ].map(sub => (
             <Link key={sub.name} href={{ pathname: '/experiments', params: { categoryId: sub.categoryId } }} asChild>
               <Pressable style={{ width: '23%', alignItems: 'center', gap: 8 }}>

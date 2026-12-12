@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
-import { christmasTreeImage } from './christmas-tree-image';
+import { christmasBannerAspect, christmasBannerImage } from './christmas-banner-image';
 import { AccessibilityInfo, Animated, AppState, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { isChristmasThemeActive } from '@eduotaga/utils';
 
@@ -41,24 +41,18 @@ export function ChristmasHat() {
   </View>;
 }
 
-// Smooth transparent PNG overlay, matching the burgundy banner color.
-const bannerFade = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAACCAYAAACQRtQYAAAEDUlEQVR4AQECBP37AFAQH/9QEB//UBAf/1AQH/9QEB/+UBAf/lAQH/1QEB/9UBAf/FAQH/tQEB/7UBAf+lAQH/lQEB/4UBAf9lAQH/VQEB/0UBAf81AQH/FQEB/wUBAf7lAQH+xQEB/rUBAf6VAQH+dQEB/lUBAf41AQH+FQEB/fUBAf3VAQH9tQEB/ZUBAf11AQH9RQEB/SUBAf0FAQH81QEB/LUBAfyFAQH8ZQEB/DUBAfwFAQH75QEB+7UBAfuFAQH7ZQEB+zUBAfsFAQH61QEB+qUBAfqFAQH6VQEB+iUBAfn1AQH5xQEB+ZUBAfllAQH5NQEB+QUBAfjVAQH4pQEB+HUBAfhFAQH4FQEB9+UBAfe1AQH3hQEB91UBAfclAQH29QEB9sUBAfaVAQH2ZQEB9jUBAfYFAQH11QEB9aUBAfV1AQH1VQEB9SUBAfT1AQH0xQEB9JUBAfR1AQH0RQEB9BUBAfP1AQHzxQEB85UBAfN1AQHzRQEB8yUBAfL1AQHy1QEB8rUBAfKFAQHyZQEB8kUBAfIlAQHyBQEB8eUBAfHFAQHxpQEB8YUBAfFlAQHxRQEB8TUBAfEVAQHw9QEB8OUBAfDFAQHwtQEB8KUBAfCVAQHwdQEB8GUBAfBVAQHwRQEB8EUBAfA1AQHwJQEB8CUBAfAVAQHwFQEB8AUBAfAFAQHwBQEB8AAFAQH/9QEB//UBAf/1AQH/9QEB/+UBAf/lAQH/1QEB/9UBAf/FAQH/tQEB/7UBAf+lAQH/lQEB/4UBAf9lAQH/VQEB/0UBAf81AQH/FQEB/wUBAf7lAQH+xQEB/rUBAf6VAQH+dQEB/lUBAf41AQH+FQEB/fUBAf3VAQH9tQEB/ZUBAf11AQH9RQEB/SUBAf0FAQH81QEB/LUBAfyFAQH8ZQEB/DUBAfwFAQH75QEB+7UBAfuFAQH7ZQEB+zUBAfsFAQH61QEB+qUBAfqFAQH6VQEB+iUBAfn1AQH5xQEB+ZUBAfllAQH5NQEB+QUBAfjVAQH4pQEB+HUBAfhFAQH4FQEB9+UBAfe1AQH3hQEB91UBAfclAQH29QEB9sUBAfaVAQH2ZQEB9jUBAfYFAQH11QEB9aUBAfV1AQH1VQEB9SUBAfT1AQH0xQEB9JUBAfR1AQH0RQEB9BUBAfP1AQHzxQEB85UBAfN1AQHzRQEB8yUBAfL1AQHy1QEB8rUBAfKFAQHyZQEB8kUBAfIlAQHyBQEB8eUBAfHFAQHxpQEB8YUBAfFlAQHxRQEB8TUBAfEVAQHw9QEB8OUBAfDFAQHwtQEB8KUBAfCVAQHwdQEB8GUBAfBVAQHwRQEB8EUBAfA1AQHwJQEB8CUBAfAVAQHwFQEB8AUBAfAFAQHwBQEB8ADFH+gfrC2d8AAAAASUVORK5CYII=';
-
+// The artwork's left edge is already faded to the card colour (#3a020a), so it sits flush with no overlay or seam.
 export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const artWidth = size.height > 0 ? Math.min(size.height * .75, size.width * .43) : 120;
+  const [height, setHeight] = useState(0);
   return <Pressable
     accessibilityRole="button"
     accessibilityLabel="Merry Christmas, explore virtual labs"
     onPress={onPress}
-    onLayout={({ nativeEvent: { layout } }) => setSize(previous => previous.width === layout.width && previous.height === layout.height ? previous : { width: layout.width, height: layout.height })}
-    style={({ pressed }) => ({ backgroundColor: '#50101f', borderRadius: 16, minHeight: 160, overflow: 'hidden', paddingHorizontal: 16, paddingVertical: 16, justifyContent: 'center', opacity: pressed ? .9 : 1 })}
+    onLayout={({ nativeEvent: { layout } }) => setHeight(previous => previous === layout.height ? previous : layout.height)}
+    style={({ pressed }) => ({ backgroundColor: '#3a020a', borderRadius: 16, borderWidth: 2, borderColor: '#000', minHeight: 168, overflow: 'hidden', padding: 16, justifyContent: 'center', opacity: pressed ? .9 : 1 })}
   >
-    <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: artWidth, overflow: 'hidden' }}>
-      <Image source={{ uri: christmasTreeImage }} resizeMode="cover" fadeDuration={0} style={{ width: '100%', height: '100%' }} />
-      <Image source={{ uri: bannerFade }} resizeMode="stretch" fadeDuration={0} style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '56%', height: '100%' }} />
-    </View>
-    <View style={{ width: '66%', gap: 5 }}>
+    {height > 0 && <Image accessible={false} source={{ uri: christmasBannerImage }} resizeMode="cover" fadeDuration={0} style={{ position: 'absolute', top: 0, right: 0, height, width: height * christmasBannerAspect }} />}
+    <View style={{ width: '60%', gap: 5 }}>
       <Text style={{ color: '#f6d48d', fontSize: 10, fontWeight: '700', letterSpacing: .7 }}>SEASON’S GREETINGS</Text>
       <Text style={{ color: '#fff3d9', fontSize: 25, lineHeight: 29, fontWeight: '700', fontFamily: 'serif' }}>Merry Christmas!</Text>
       <Text style={{ color: '#fff0e6', fontSize: 12, lineHeight: 17 }}>Wishing you a joyful holiday season.</Text>
@@ -67,6 +61,29 @@ export function ChristmasRevisionCard({ onPress }: { onPress: () => void }) {
       </View>
     </View>
   </Pressable>;
+}
+
+const BUMPS = [0, 9, 17, 27, 36, 44, 53, 61, 70, 79, 87, 95];
+
+/** Snow resting on the top edge of a search box. Parent needs no overflow clipping. */
+export function ChristmasSnowCap({ inset = 14 }: { inset?: number }) {
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: -6, left: inset, right: inset, height: 12, zIndex: 5 }}>
+    {BUMPS.map((left, i) => <View key={left} style={{ position: 'absolute', left: `${left}%`, top: i % 2 ? 1 : 0, width: 18, height: 9, borderRadius: 6, backgroundColor: '#fff' }} />)}
+    <View style={{ position: 'absolute', left: 0, right: 0, top: 3, height: 6, borderRadius: 4, backgroundColor: '#fff', borderColor: '#c3d2e0', borderWidth: .7, borderTopWidth: 0 }} />
+    {[22, 58, 83].map((left, i) => <View key={left} style={{ position: 'absolute', left: `${left}%`, top: 6, width: 4, height: i === 1 ? 7 : 5, borderBottomLeftRadius: 2, borderBottomRightRadius: 2, backgroundColor: '#fff', borderColor: '#c3d2e0', borderWidth: .7, borderTopWidth: 0 }} />)}
+  </View>;
+}
+
+/** Holly sprig for a search box's corner. */
+export function ChristmasHolly({ side = 'left' }: { side?: 'left' | 'right' }) {
+  const flip = side === 'right' ? -1 : 1;
+  return <View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: -11, [side]: -6, width: 28, height: 20, zIndex: 6, transform: [{ rotate: `${-12 * flip}deg` }] }}>
+    <View style={{ position: 'absolute', left: 1, top: 4, width: 13, height: 7, borderRadius: 7, backgroundColor: '#2f7a3b', borderColor: '#1d4f26', borderWidth: .7, transform: [{ rotate: '25deg' }] }} />
+    <View style={{ position: 'absolute', right: 1, top: 4, width: 13, height: 7, borderRadius: 7, backgroundColor: '#3b8c47', borderColor: '#1d4f26', borderWidth: .7, transform: [{ rotate: '-25deg' }] }} />
+    <View style={{ position: 'absolute', left: 8.5, top: 9, width: 5.5, height: 5.5, borderRadius: 3, backgroundColor: '#d7263d', borderColor: '#8e1026', borderWidth: .5 }} />
+    <View style={{ position: 'absolute', left: 14, top: 9, width: 5.5, height: 5.5, borderRadius: 3, backgroundColor: '#d7263d', borderColor: '#8e1026', borderWidth: .5 }} />
+    <View style={{ position: 'absolute', left: 11.2, top: 13, width: 5.5, height: 5.5, borderRadius: 3, backgroundColor: '#e33a4e', borderColor: '#8e1026', borderWidth: .5 }} />
+  </View>;
 }
 
 /** Dashboard-only snow; pauses when the tab/app is hidden, honors reduced motion. */

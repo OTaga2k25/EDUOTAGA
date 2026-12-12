@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Search, SlidersHorizontal, BookOpen, FlaskConical, Video } from 'lucide-react';
 import { cn } from '@eduotaga/ui/web';
 import type { SearchResultItem } from '@eduotaga/types';
+import { ChristmasHolly, ChristmasSnowCap, useChristmasTheme } from '@/components/dashboard/christmas-theme';
 
 export function SearchBar({ className }: { className?: string }) {
   const router = useRouter();
@@ -15,6 +16,7 @@ export function SearchBar({ className }: { className?: string }) {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const containerRef = useRef<HTMLFormElement>(null);
   const searchInputId = useId();
+  const christmas = useChristmasTheme();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -68,7 +70,8 @@ export function SearchBar({ className }: { className?: string }) {
         Search experiments, subjects, and videos
       </label>
       <div className="relative flex items-center">
-        <Search className="absolute left-4 h-5 w-5 text-muted-foreground" strokeWidth={2.5} />
+        {christmas && <><ChristmasSnowCap /><ChristmasHolly className="-left-2.5 -top-3 h-5 w-7 -rotate-12" /></>}
+        <Search className={cn('absolute left-4 h-5 w-5', christmas ? 'text-[#b91c33]' : 'text-muted-foreground')} strokeWidth={2.5} />
         <input
           id={searchInputId}
           type="search"
@@ -79,7 +82,12 @@ export function SearchBar({ className }: { className?: string }) {
           }}
           onFocus={() => setShowSuggestions(true)}
           placeholder="Search experiments, topics..."
-          className="appearance-none h-12 w-full rounded-xl border-2 border-black bg-white dark:border-white dark:bg-zinc-900 pl-11 pr-12 text-sm font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] focus:-translate-y-0.5 focus:-translate-x-0.5 focus:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:focus:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] transition-all"
+          className={cn(
+            'appearance-none h-12 w-full rounded-xl border-2 border-black bg-white dark:border-white dark:bg-zinc-900 pl-11 pr-12 text-sm font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:-translate-y-0.5 focus:-translate-x-0.5 transition-all',
+            christmas
+              ? 'shadow-[3px_3px_0px_0px_#b91c33] focus:shadow-[5px_5px_0px_0px_#b91c33]'
+              : 'shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] focus:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:focus:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',
+          )}
         />
         <button
           type="button"

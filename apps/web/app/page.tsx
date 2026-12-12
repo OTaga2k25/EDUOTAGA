@@ -35,6 +35,8 @@ export default async function HomePage() {
   const experiments = await listExperiments();
   const popular = experiments.slice(0, 4);
   const recommended = experiments.slice(0, 3);
+  const subjectCounts: Record<string, number> = {};
+  for (const experiment of experiments) subjectCounts[experiment.categoryId] = (subjectCounts[experiment.categoryId] ?? 0) + 1;
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-4 sm:gap-8 sm:px-6 sm:py-8">
@@ -50,7 +52,7 @@ export default async function HomePage() {
       </div>
 
       <div className="hidden sm:block">
-        <SubjectsGrid />
+        <SubjectsGrid counts={subjectCounts} />
       </div>
       <div className="hidden sm:block">
         <LearningPath steps={LEARNING_PATH_STEPS} />
@@ -61,7 +63,7 @@ export default async function HomePage() {
           <ContinueLearningClient experiments={experiments} />
 
           <div className="sm:hidden">
-            <SubjectsGrid />
+            <SubjectsGrid counts={subjectCounts} />
           </div>
 
           <div className="flex flex-col gap-3">

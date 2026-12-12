@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { christmasTreeImage } from './christmas-tree-image';
+import { christmasBannerImage } from './christmas-banner-image';
 import { isChristmasThemeActive } from '@eduotaga/utils';
 
 export function useChristmasTheme() {
@@ -43,18 +44,33 @@ export function ChristmasHat() {
 export function ChristmasRevisionBanner() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <Link href="/experiments" className="relative isolate flex min-h-[156px] items-center overflow-hidden rounded-2xl bg-[#50101f] px-5 py-5 text-white shadow-sm sm:min-h-[184px] sm:px-8 sm:py-6">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: 'radial-gradient(ellipse at 84% 70%, #851e30 0%, #641526 38%, #50101f 82%)' }} />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-[45%] sm:w-[34%]">
-      <img src={christmasTreeImage} alt="" className="absolute bottom-0 right-0 h-full w-auto max-w-full object-contain object-right" style={{ maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 10%, rgba(0,0,0,.8) 32%, black 54%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,.15) 10%, rgba(0,0,0,.8) 32%, black 54%)' }} />
-    </div>
-    <div className="relative z-10 flex w-[65%] flex-col items-start sm:w-3/5">
+  // The artwork's left edge is already faded to the banner colour (#3a020a), so it sits flush with no CSS mask or seam.
+  return <Link href="/experiments" className="relative isolate flex min-h-[168px] items-center overflow-hidden rounded-2xl border-2 border-black bg-[#3a020a] px-5 py-5 text-white shadow-neo dark:border-white sm:min-h-[200px] sm:px-8">
+    <img aria-hidden="true" alt="" src={christmasBannerImage} className="pointer-events-none absolute inset-y-0 right-0 -z-10 h-full w-auto max-w-none select-none" />
+    <div className="relative flex max-w-[58%] flex-col items-start sm:max-w-[55%]">
       <p className="text-[10px] font-bold uppercase tracking-widest text-[#f6d48d] sm:text-xs">Season’s greetings</p>
       <h2 className="mt-1 font-serif text-[25px] font-bold leading-tight text-[#fff3d9] sm:text-[40px]">Merry Christmas!</h2>
       <p className="mt-1.5 text-xs leading-relaxed text-[#fff0e6] sm:text-sm">Wishing you a joyful holiday season.</p>
       <span className="mt-3 rounded-full bg-[#f8d58d] px-3 py-2 text-xs font-bold text-[#481b15] sm:px-4 sm:text-sm">Explore experiments →</span>
     </div>
   </Link>;
+}
+
+const snowTile = '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="12" viewBox="0 0 60 12"><path d="M0 4Q8 .5 16 3Q24 0 32 2.5Q42 0 50 3Q56 1 60 4V6Q55 7.5 50 6.5Q46 6 44 7Q42 9.5 40 7.2Q35 6 30 7Q22 8 17 7Q15 11.6 13 7.5Q7 6.5 0 6Z" fill="#fff" stroke="#c3d2e0" stroke-width=".8"/></svg>';
+
+/** Snow resting on the top edge of a search box. Parent must be `relative`. */
+export function ChristmasSnowCap() {
+  return <span aria-hidden="true" className="pointer-events-none absolute -top-[6px] left-3 right-3 z-10 h-3" style={{ backgroundImage: 'url("data:image/svg+xml,' + encodeURIComponent(snowTile) + '")', backgroundRepeat: 'repeat-x', backgroundSize: '60px 12px' }} />;
+}
+
+/** Holly sprig pinned to a box's top-left corner. Parent must be `relative`. */
+export function ChristmasHolly({ className = '' }: { className?: string }) {
+  return <svg aria-hidden="true" viewBox="0 0 30 20" className={'pointer-events-none absolute z-20 ' + className}>
+    <path d="M15 11C11 4 4 3 1 6c3 0 3 3 6 3-2 2 0 4 3 3 1 2 4 1 5-1Z" fill="#2f7a3b" stroke="#1d4f26" strokeWidth=".8"/>
+    <path d="M15 11c4-7 11-8 14-5-3 0-3 3-6 3 2 2 0 4-3 3-1 2-4 1-5-1Z" fill="#3b8c47" stroke="#1d4f26" strokeWidth=".8"/>
+    <circle cx="12.5" cy="11.5" r="2.6" fill="#d7263d" stroke="#8e1026" strokeWidth=".6"/><circle cx="17.5" cy="11.5" r="2.6" fill="#d7263d" stroke="#8e1026" strokeWidth=".6"/><circle cx="15" cy="15" r="2.6" fill="#e33a4e" stroke="#8e1026" strokeWidth=".6"/>
+    <circle cx="11.8" cy="10.7" r=".8" fill="#fff" opacity=".8"/><circle cx="16.8" cy="10.7" r=".8" fill="#fff" opacity=".8"/>
+  </svg>;
 }
 
 /** Visual decoration only; no events, no layout changes, no animation inside labs. */
@@ -77,5 +93,7 @@ export function ChristmasSnow() {
 export function ChristmasSidebarArt() {
   const active = useChristmasTheme();
   if (!active) return null;
-  return <img aria-hidden="true" alt="" src={christmasTreeImage} className="pointer-events-none mx-auto mb-3 hidden h-28 w-full rounded-xl object-contain lg:block" />;
+  return <div aria-hidden="true" className="pointer-events-none mb-4 hidden overflow-hidden rounded-xl border-2 border-black shadow-neo dark:border-white lg:block">
+    <img alt="" src={christmasTreeImage} className="h-36 w-full object-cover object-[50%_40%]" />
+  </div>;
 }

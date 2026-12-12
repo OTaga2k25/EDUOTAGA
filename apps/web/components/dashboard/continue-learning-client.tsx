@@ -8,6 +8,7 @@ import { ContinueLearningCard } from './continue-learning-card';
 export function ContinueLearningClient({ experiments }: { experiments: ExperimentSummary[] }) {
   const [continueExperiment, setContinueExperiment] = useState<ExperimentSummary | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [resumed, setResumed] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -17,6 +18,7 @@ export function ContinueLearningClient({ experiments }: { experiments: Experimen
       const found = experiments.find(e => e.slug === lastOpenedSlug);
       if (found) {
         setContinueExperiment(found);
+        setResumed(true);
         return;
       }
     }
@@ -37,7 +39,7 @@ export function ContinueLearningClient({ experiments }: { experiments: Experimen
           View all
         </Link>
       </div>
-      <ContinueLearningCard experiment={continueExperiment} />
+      <ContinueLearningCard experiment={continueExperiment} resumed={resumed} />
     </div>
   );
 }

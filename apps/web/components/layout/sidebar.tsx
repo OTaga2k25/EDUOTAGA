@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChristmasHat, ChristmasLights, ChristmasSidebarArt, useChristmasTheme } from '@/components/dashboard/christmas-theme';
+import { ChristmasHat, ChristmasHolly, ChristmasLights, ChristmasSidebarArt, ChristmasSnowCap, useChristmasTheme } from '@/components/dashboard/christmas-theme';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SearchResultItem } from '@eduotaga/types';
@@ -111,8 +111,9 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         <nav className="flex-1 overflow-y-auto px-4 py-6 font-semibold">
           <form role="search" onSubmit={submitSearch} className="mb-5">
             <label htmlFor="sidebar-lab-search" className="mb-2 block text-xs font-black uppercase tracking-wide text-muted-foreground">Quick search</label>
-            <div className="flex min-h-11 items-center gap-2 rounded-xl border-2 border-black px-2.5 dark:border-white/60">
-              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <div className={`relative flex min-h-11 items-center gap-2 rounded-xl border-2 border-black px-2.5 dark:border-white/60 ${christmas ? 'shadow-[3px_3px_0px_0px_#b91c33]' : ''}`}>
+              {christmas && <><ChristmasSnowCap /><ChristmasHolly className="-right-2 -top-3 h-5 w-7 rotate-12" /></>}
+              <Search className={`h-4 w-4 shrink-0 ${christmas ? 'text-[#b91c33]' : ''}`} aria-hidden="true" />
               <input ref={inputRef} id="sidebar-lab-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setQuery(''); }} placeholder="Find a lab..." className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary" />
               {query ? <button type="button" onClick={() => { setQuery(''); inputRef.current?.focus(); }} aria-label="Clear search" className="p-1"><X className="h-4 w-4" /></button> : <kbd className="hidden shrink-0 rounded border px-1 text-[10px] text-muted-foreground lg:block">Ctrl K</kbd>}
             </div>

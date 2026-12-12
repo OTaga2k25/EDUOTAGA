@@ -15,10 +15,10 @@ export function ExperimentListItem({ experiment }: { experiment: ExperimentSumma
   const difficulty = DIFFICULTY_STYLE[experiment.difficulty];
 
   return (
+    <SnowPile inset={8}>
     <Link href={{ pathname: '/experiments/[slug]', params: { slug: experiment.slug } }} asChild>
       <Pressable accessibilityLabel={`${experiment.title}, ${style.label}${difficulty ? ', ' + difficulty.label : ''}`}>
         {({ pressed }) => (
-          <View>
           <View
             style={{
               backgroundColor: theme.colors.surface,
@@ -66,10 +66,9 @@ export function ExperimentListItem({ experiment }: { experiment: ExperimentSumma
               </View>
             </View>
           </View>
-          <SnowPile inset={8} />
-          </View>
         )}
       </Pressable>
     </Link>
+    </SnowPile>
   );
 }

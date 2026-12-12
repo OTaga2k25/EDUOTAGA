@@ -1,7 +1,7 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View, Image, useColorScheme, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Link, useRouter } from 'expo-router';
-import { ChristmasHolly, ChristmasRevisionCard, ChristmasSnow, ChristmasSnowCap, ChristmasSubjectAccent, useChristmasTheme } from '@/components/christmas-theme';
+import { ChristmasHolly, ChristmasRevisionCard, ChristmasSnow, ChristmasSubjectAccent, useChristmasTheme } from '@/components/christmas-theme';
 import { SnowPile } from '@/components/snow-pile';
 import { Ionicons } from '@expo/vector-icons';
 import {
@@ -50,7 +50,7 @@ export default function HomeScreen() {
         }
       >
       {christmas && <ChristmasRevisionCard onPress={() => router.push("/experiments")} />}
-      <View>
+      <SnowPile inset={14}>
       <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, overflow: 'hidden', padding: theme.spacing.lg, minHeight: 160, justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         <View style={{ width: '55%', zIndex: 10 }}>
           <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.foreground, marginBottom: 6 }}>
@@ -65,17 +65,18 @@ export default function HomeScreen() {
           style={{ position: 'absolute', right: -15, bottom: -10, width: 160, height: 160, resizeMode: 'contain' }}
         />
       </View>
-      <SnowPile inset={14} />
-      </View>
+      </SnowPile>
 
+      <SnowPile inset={22}>
       <Link href="/search" asChild>
         <Pressable style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: theme.colors.surface, borderWidth: 2, borderColor: theme.colors.foreground, borderRadius: theme.radii.xl, paddingHorizontal: 16, height: 56, shadowColor: christmas ? '#b91c33' : theme.colors.foreground, shadowOffset: { width: christmas ? 3 : 2, height: christmas ? 3 : 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
-          {christmas && <><ChristmasSnowCap /><ChristmasHolly /></>}
+          {christmas && <ChristmasHolly />}
           <Ionicons name="search" size={22} color={christmas ? '#b91c33' : theme.colors.muted} style={{ marginRight: 12 }} />
           <Text numberOfLines={1} style={{ flex: 1, color: theme.colors.muted, fontSize: 15, fontWeight: '600' }}>Search experiments, topics...</Text>
           <Ionicons name="options" size={22} color={theme.colors.foreground} style={{ marginLeft: 12 }} />
         </Pressable>
       </Link>
+      </SnowPile>
 
       <View style={{ gap: theme.spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -103,10 +104,12 @@ export default function HomeScreen() {
           ].map(sub => (
             <Link key={sub.name} href={{ pathname: '/experiments', params: { categoryId: sub.categoryId } }} asChild>
               <Pressable accessibilityLabel={experiments ? `${sub.name}, ${labCount(sub.categoryId)}` : sub.name} style={{ width: '23%', alignItems: 'center', gap: 8 }}>
+                <SnowPile inset={6} style={{ width: '100%' }}>
                 <View style={{ backgroundColor: sub.bg, width: '100%', aspectRatio: 1, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
                   <Ionicons name={sub.icon as any} size={32} color={theme.colors.foreground} />
-                  {christmas && <><SnowPile inset={6} /><ChristmasSubjectAccent kind={sub.categoryId} /></>}
+                  {christmas && <ChristmasSubjectAccent kind={sub.categoryId} />}
                 </View>
+                </SnowPile>
                 <View style={{ alignItems: 'center' }}>
                   <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: theme.colors.foreground }}>{sub.name}</Text>
                   {experiments && <Text style={{ fontSize: 10, fontWeight: '600', textAlign: 'center', color: theme.colors.muted }}>{labCount(sub.categoryId)}</Text>}
@@ -125,7 +128,7 @@ export default function HomeScreen() {
         {isPending ? (
           <ActivityIndicator color={theme.colors.primary} />
         ) : (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: christmas ? 28 : theme.spacing.sm }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: christmas ? 14 : theme.spacing.sm }}>
             {popular.map((experiment) => (
               <View key={experiment.id} style={{ width: '48%' }}>
                 <ExperimentListItem experiment={experiment} />

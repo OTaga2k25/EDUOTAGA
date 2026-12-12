@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, AppState, Easing, PanResponder, View, type LayoutChangeEvent } from 'react-native';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Animated, AppState, Easing, PanResponder, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { useChristmasTheme } from './christmas-theme';
 
 const COLS = 18;          // columns the drift is made of
 const MAX = 18;           // tallest drift, px
-const HIT_H = 26;         // drag area above the card
 const FULL_SECONDS = 45;  // time for an untouched drift to fill up
 const START = 0.7;        // drifts start part-filled so people notice them
 const OUTLINE = '#7f98b3';
@@ -12,13 +11,19 @@ const OUTLINE = '#7f98b3';
 type Puff = { id: number; x: number; y: number; dir: number };
 let puffId = 0;
 
+const LIFT = 20; // space reserved above the card for the drift (keeps touches inside the frame on Android)
+const SINK = 3;  // px the drift overlaps the card's top border
+
 /**
- * During the Christmas window, snow slowly piles up on top of the card this sits in
- * (the card must not clip overflow); a sideways finger drag brushes it off.
+ * Wraps a card. During the Christmas window snow slowly piles up on the card's top edge and
+ * a sideways finger drag brushes it off; outside the window it is a plain View.
  */
-export function SnowPile({ inset = 10 }: { inset?: number }) {
+export function SnowPile({ children, inset = 10, style }: { children: ReactNode; inset?: number; style?: StyleProp<ViewStyle> }) {
   const festive = useChristmasTheme();
-  return festive ? <SnowPileLayer inset={inset} /> : null;
+  return <View style={[style, festive && { paddingTop: LIFT }]}>
+    {children}
+    {festive && <SnowPileLayer inset={inset} />}
+  </View>;
 }
 
 function SnowPileLayer({ inset }: { inset: number }) {
@@ -102,7 +107,7 @@ function SnowPileLayer({ inset }: { inset: number }) {
     pointerEvents={hasSnow ? 'auto' : 'none'}
     accessible={false}
     importantForAccessibility="no-hide-descendants"
-    style={{ position: 'absolute', left: inset, right: inset, bottom: '100%', marginBottom: -3, height: HIT_H, zIndex: 10 }}
+    style={{ position: 'absolute', left: inset, right: inset, top: 0, height: LIFT + SINK, zIndex: 10, elevation: 12 }}
   >
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: 0 }}>
       {/* outline layer, then the snow on top, so only the outer edge shows */}

@@ -19,12 +19,11 @@ export function ContinueLearningCard({
   const difficulty = DIFFICULTY_STYLE[experiment.difficulty];
 
   return (
+    <SnowPile>
     <Link href={{ pathname: '/experiments/[slug]', params: { slug: experiment.slug } }} asChild>
       <Pressable accessibilityLabel={`${resumed ? 'Continue' : 'Start'} ${experiment.title}`}>
         {({ pressed }) => (
           <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, padding: 12, flexDirection: 'row', alignItems: 'stretch', gap: 12, shadowColor: theme.colors.foreground, shadowOffset: { width: pressed ? 1 : 3, height: pressed ? 1 : 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: pressed ? 1 : 4, transform: [{ translateY: pressed ? 1 : 0 }] }}>
-            <SnowPile />
-
             {/* Subject tile */}
             <View style={{ width: 88, minHeight: 88, backgroundColor: style.bg, borderRadius: theme.radii.lg, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center' }}>
               <Ionicons name={style.icon} size={40} color="#000" />
@@ -58,5 +57,6 @@ export function ContinueLearningCard({
         )}
       </Pressable>
     </Link>
+    </SnowPile>
   );
 }

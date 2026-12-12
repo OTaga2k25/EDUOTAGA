@@ -25,20 +25,12 @@ export function isNotFound(error: unknown): boolean {
   return e.status === 404 || e.response?.status === 404 || e.code === 'not_found';
 }
 
-/** Only the company host is intercepted for same-window lab navigation. */
+/** Match the exact HTTPS company host without relying on a native URL polyfill. */
 export function isCompanyLink(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password &&
-      (!url.port || url.port === '443') && ['otaga.in', 'www.otaga.in'].includes(url.hostname);
-  } catch { return false; }
+  return /^https:\/\/(?:www\.)?otaga\.in(?::443)?(?:[/?#][^\s\\]*)?$/i.test(value);
 }
 
-/** New-window reference links can open in the browser, never in the lab. */
+/** Allow HTTP(S) browser destinations, excluding credentials and malformed hosts. */
 export function isBrowserLink(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return (url.protocol === 'https:' || url.protocol === 'http:') &&
-      Boolean(url.hostname) && !url.username && !url.password;
-  } catch { return false; }
+  return /^https?:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::\d{1,5})?(?:[/?#][^\s\\]*)?$/i.test(value);
 }

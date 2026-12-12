@@ -18,7 +18,11 @@ function wholeCount(input,target,max=CELL_COUNT){
  return /^\d+$/.test(s)&&Number.isSafeInteger(Number(s))&&Number(s)>=0&&Number(s)<=max&&Number(s)===target;
 }
 function kinetics(concentration,temp){return 36/(concentration/0.1*Math.pow(2,(temp-25)/10));}
-function cell(zn,cu,bridge=true,connected=true){const emf=1.10-R*298.15/(2*F)*Math.log(zn/cu);return {emf,reading:bridge&&connected?emf:null};}
+function cell(zn,cu,bridge=true,connected=true){
+ if(!Number.isFinite(zn)||!Number.isFinite(cu)||zn<=0||cu<=0)return {emf:null,reading:null,status:'Invalid concentration'};
+ const emf=1.10-R*298.15/(2*F)*Math.log(zn/cu);
+ return {emf,reading:bridge&&connected?emf:null,status:!connected?'Not connected':bridge?'Stable voltage':'No stable reading'};
+}
 function hooke(mass,k){const force=mass/1000*G;return {force,extension:force/k};}
 function capillary(fluid,radius){const l=liquids[fluid],r=radius/1000;return 2*l.gamma/(l.density*G*r);}
 function gamma(fluid,radius,height){return liquids[fluid].density*G*(radius/1000)*(height/1000)/2;}

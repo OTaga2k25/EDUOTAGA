@@ -57,14 +57,18 @@ const defs={
  fields:[field('zn','Zn²⁺ concentration (mol/L)',opts([0.1,0.5,1]),1),field('cu','Cu²⁺ concentration (mol/L)',opts([0.1,0.5,1]),1),field('bridge','Salt bridge',[['yes','Connected'],['no','Absent (control)']],'yes')],
  steps:['Place zinc in zinc sulfate solution','Place copper in copper sulfate solution','Arrange the selected salt bridge and connect the voltmeter'],
  duration:()=>3,action:'Read open-circuit voltage',formula:'At 25 °C: E = 1.10 − (RT / 2F) ln([Zn²⁺]/[Cu²⁺]). Standard E ≈ 1.10 V.',
- hint:'Zinc is the anode (negative) and copper is the cathode (positive). The salt bridge maintains ionic charge balance.',
+ hint:'Connect zinc to the negative voltmeter terminal and copper to the positive terminal. Wait for the final reading. With no salt bridge, this model reports no stable reading, not 0 V.',
  conclusion:'The cell converts chemical energy to electrical energy. Concentration changes alter the ideal open-circuit EMF; a salt bridge supports sustained operation.',
  limits:'Uses ideal concentrations in place of activities and fixed standard potentials. With bridge absent, the simulator shows no stable reading rather than asserting that every real initial voltage is zero.',
- result(p){const v=M.cell(+p.zn,+p.cu,p.bridge==='yes');return v.reading===null?[{label:'Stable reading',unit:'',options:['No stable reading','1.10 V','0.00 V'],value:'No stable reading'}]:[measure('Open-circuit voltage','V',3,round(v.reading,3))];},
+ result(p){const v=M.cell(+p.zn,+p.cu,p.bridge==='yes');return [
+ {label:'Reading status',unit:'',options:['Stable voltage','No stable reading'],value:v.status},
+ v.reading===null?{label:'Open-circuit voltage',unit:'V',value:null,unavailable:true}:{...measure('Open-circuit voltage','V',3,round(v.reading,3))}
+ ];},
+ tableHeaders:['Reading status','Open-circuit voltage (V)'],
  display(p,t,stage){let s=rect(25,95,108,123,'#c2d5df','rx="9" fill-opacity=".17" stroke="#b5d7de"')+rect(187,95,108,123,'#b4d4e1','rx="9" fill-opacity=".15" stroke="#b5d7de"')+rect(30,136,98,77,'#94c8cb','opacity=".38" rx="3"')+rect(192,136,98,77,'#3a97c8','opacity=".58" rx="3"');
- if(stage>=1)s+=rect(65,75,17,128,'#bac6cd','stroke="#f0f3f3"');if(stage>=2)s+=rect(238,75,17,128,'#c58b5c','stroke="#e9c29e"');if(stage>=3){if(p.bridge==='yes')s+='<path d="M115 163V104Q115 84 135 84H185Q205 84 205 104V163" stroke="#d9d9b2" stroke-width="13" fill="none"/><path d="M115 163V104Q115 84 135 84H185Q205 84 205 104V163" stroke="#8caeb1" stroke-width="4" fill="none"/>';s+='<path d="M74 75V45H127M247 75V45H193" fill="none" stroke="#f2ce91" stroke-width="2"/>'+rect(126,24,68,42,'#203d45','rx="6" stroke="#b1c8ca"')+text(160,50,t>0?(p.bridge==='yes'?M.cell(+p.zn,+p.cu).emf.toFixed(3)+' V':'—'):'—','#f4db9b',12,'middle');}
- return s+text(48,233,'Zn / Zn²⁺')+text(202,233,'Cu²⁺ / Cu')+text(37,63,'− anode')+text(215,63,'+ cathode')+text(160,118,p.bridge==='yes'?'Salt bridge':'No bridge','#e9ead1',10,'middle');},
- live(p,t,stage){return stage<3||t<=0?'Not measured':p.bridge==='yes'?M.cell(+p.zn,+p.cu).emf.toFixed(3)+' V':'No stable reading';}
+ if(stage>=1)s+=rect(65,75,17,128,'#bac6cd','stroke="#f0f3f3"');if(stage>=2)s+=rect(238,75,17,128,'#c58b5c','stroke="#e9c29e"');if(stage>=3){if(p.bridge==='yes')s+='<path d="M115 163V104Q115 84 135 84H185Q205 84 205 104V163" stroke="#d9d9b2" stroke-width="13" fill="none"/><path d="M115 163V104Q115 84 135 84H185Q205 84 205 104V163" stroke="#8caeb1" stroke-width="4" fill="none"/>';s+='<path d="M74 75V45H127M247 75V45H193" fill="none" stroke="#f2ce91" stroke-width="2"/>'+rect(126,24,68,42,'#203d45','rx="6" stroke="#b1c8ca"')+text(160,50,t>=3?(p.bridge==='yes'?M.cell(+p.zn,+p.cu).reading.toFixed(3)+' V':'—'):'—','#f4db9b',12,'middle');}
+ return s+text(48,233,'Zn / Zn²⁺')+text(202,233,'Cu²⁺ / Cu')+text(37,63,'− anode')+text(215,63,'+ cathode')+(stage>=3?text(160,76,p.bridge==='yes'?'Salt bridge':'No bridge','#e9ead1',10,'middle'):'')+text(79,249,p.zn+' mol/L','#b8d6de',10,'middle')+text(241,249,p.cu+' mol/L','#b8d6de',10,'middle');},
+ live(p,t,stage){return stage<3?'Not measured':t<3?'Ready / settling…':p.bridge==='yes'?M.cell(+p.zn,+p.cu).reading.toFixed(3)+' V':'No stable reading — voltage unavailable';}
 },
 'flower-dissection':{
  title:'Flower dissection',section:'Biology · Reproduction in plants',number:52,flower:true,

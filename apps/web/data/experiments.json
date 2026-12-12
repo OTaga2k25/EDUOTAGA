@@ -113,7 +113,14 @@
         "explanation": "TIR requires light moving from higher to lower refractive index, and only once the incidence angle exceeds the critical angle sin θc = 1/n."
       }
     ],
-    "tags": ["reflection", "refraction", "lens", "mirror", "total internal reflection", "optics"],
+    "tags": [
+      "reflection",
+      "refraction",
+      "lens",
+      "mirror",
+      "total internal reflection",
+      "optics"
+    ],
     "estimatedDurationMinutes": 35,
     "createdAt": "2026-07-10T00:00:00.000Z",
     "updatedAt": "2026-07-10T00:00:00.000Z"
@@ -198,7 +205,13 @@
         "explanation": "As the water level rises in the chamber, buoyancy lifts the floating ship along with the water."
       }
     ],
-    "tags": ["panama canal", "marine engineering", "buoyancy", "locks", "fluid mechanics"],
+    "tags": [
+      "panama canal",
+      "marine engineering",
+      "buoyancy",
+      "locks",
+      "fluid mechanics"
+    ],
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-07-17T00:00:00.000Z",
     "updatedAt": "2026-07-17T00:00:00.000Z"
@@ -259,7 +272,14 @@
         "explanation": "We only need memory for two variables (L and R) regardless of the string's length, meaning it requires O(1) constant auxiliary space."
       }
     ],
-    "tags": ["algorithms", "two-pointer", "arrays", "strings", "in-place", "computer science"],
+    "tags": [
+      "algorithms",
+      "two-pointer",
+      "arrays",
+      "strings",
+      "in-place",
+      "computer science"
+    ],
     "estimatedDurationMinutes": 15,
     "createdAt": "2026-07-29T00:00:00.000Z",
     "updatedAt": "2026-07-29T00:00:00.000Z"
@@ -388,7 +408,13 @@
         "explanation": "A single mismatch proves the word is not perfectly symmetrical, so we can stop checking immediately."
       }
     ],
-    "tags": ["algorithms", "two-pointer", "palindromes", "strings", "computer science"],
+    "tags": [
+      "algorithms",
+      "two-pointer",
+      "palindromes",
+      "strings",
+      "computer science"
+    ],
     "estimatedDurationMinutes": 10,
     "createdAt": "2026-07-29T00:00:00.000Z",
     "updatedAt": "2026-07-29T00:00:00.000Z"
@@ -966,7 +992,15 @@
         "explanation": "The ESP32 Wi-Fi driver uses ADC2 internally; attempting to read analog values on ADC2 pins while Wi-Fi is on will fail or return invalid data."
       }
     ],
-    "tags": ["esp32", "iot", "microcontroller", "breadboard", "circuits", "arduino", "embedded"],
+    "tags": [
+      "esp32",
+      "iot",
+      "microcontroller",
+      "breadboard",
+      "circuits",
+      "arduino",
+      "embedded"
+    ],
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-09-27T00:00:00.000Z",
     "updatedAt": "2026-09-27T00:00:00.000Z"
@@ -1215,7 +1249,17 @@
         "explanation": "A smaller potential gradient means a given error in balance length corresponds to a smaller error in voltage, so the measurement is more precise. The wire's total drop must still exceed the cell's emf."
       }
     ],
-    "tags": ["potentiometer", "internal resistance", "emf", "current electricity", "plus two", "kerala", "dhse", "practical", "null method"],
+    "tags": [
+      "potentiometer",
+      "internal resistance",
+      "emf",
+      "current electricity",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "null method"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -1465,7 +1509,18 @@
         "explanation": "A smaller potential gradient means a given error in balance length corresponds to a smaller error in voltage. The wire's total drop must still exceed both emfs."
       }
     ],
-    "tags": ["potentiometer", "emf", "comparison of emf", "two-way key", "current electricity", "plus two", "kerala", "dhse", "practical", "null method"],
+    "tags": [
+      "potentiometer",
+      "emf",
+      "comparison of emf",
+      "two-way key",
+      "current electricity",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "null method"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -1715,7 +1770,19 @@
         "explanation": "The hollow box is a sounding board. It takes up the vibrations of the fork and passes them to the wire, and it makes the sound of the vibrating wire louder."
       }
     ],
-    "tags": ["sonometer", "tuning fork", "resonance", "frequency", "waves and sound", "stretched string", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "sonometer",
+      "tuning fork",
+      "resonance",
+      "frequency",
+      "waves and sound",
+      "stretched string",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -1965,7 +2032,18 @@
         "explanation": "R = ρL/A and A is proportional to d². Doubling d makes A four times larger, so R falls to one quarter."
       }
     ],
-    "tags": ["meter bridge", "wheatstone bridge", "resistivity", "unknown resistance", "current electricity", "plus two", "kerala", "dhse", "practical", "null method"],
+    "tags": [
+      "meter bridge",
+      "wheatstone bridge",
+      "resistivity",
+      "unknown resistance",
+      "current electricity",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "null method"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -2215,7 +2293,21 @@
         "explanation": "The voltmeter takes a small current, so the ammeter reads slightly more than the current in the resistor. V / I is then slightly less than R."
       }
     ],
-    "tags": ["ohm's law", "v-i graph", "series", "parallel", "resistance", "ammeter", "voltmeter", "rheostat", "current electricity", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "ohm's law",
+      "v-i graph",
+      "series",
+      "parallel",
+      "resistance",
+      "ammeter",
+      "voltmeter",
+      "rheostat",
+      "current electricity",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -2465,7 +2557,20 @@
         "explanation": "Near u = f the image goes far away and its position is hard to find precisely. For large u the image is tiny and v is almost f, so the readings are less informative."
       }
     ],
-    "tags": ["convex lens", "focal length", "u-v method", "lens formula", "real image", "ray optics", "optical bench", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "convex lens",
+      "focal length",
+      "u-v method",
+      "lens formula",
+      "real image",
+      "ray optics",
+      "optical bench",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-08T00:00:00.000Z",
@@ -2710,7 +2815,20 @@
         "explanation": "Near the minimum δ changes very little with i, so single readings are close together; the lowest point of the smooth curve gives D reliably."
       }
     ],
-    "tags": ["prism", "minimum deviation", "refractive index", "angle of deviation", "refraction", "ray optics", "i-delta curve", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "prism",
+      "minimum deviation",
+      "refractive index",
+      "angle of deviation",
+      "refraction",
+      "ray optics",
+      "i-delta curve",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
@@ -2955,7 +3073,21 @@
         "explanation": "A low knee voltage (about 0.3 V) and a reverse current of microamperes are typical of germanium."
       }
     ],
-    "tags": ["p-n junction", "diode", "forward bias", "reverse bias", "knee voltage", "characteristic curve", "semiconductor", "silicon", "germanium", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "p-n junction",
+      "diode",
+      "forward bias",
+      "reverse bias",
+      "knee voltage",
+      "characteristic curve",
+      "semiconductor",
+      "silicon",
+      "germanium",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
@@ -3200,7 +3332,21 @@
         "explanation": "Rays from a distant object are nearly parallel, so their image forms at the focus; the mirror-to-screen distance is then about f."
       }
     ],
-    "tags": ["concave mirror", "focal length", "u-v method", "mirror formula", "real image", "radius of curvature", "ray optics", "optical bench", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "concave mirror",
+      "focal length",
+      "u-v method",
+      "mirror formula",
+      "real image",
+      "radius of curvature",
+      "ray optics",
+      "optical bench",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
@@ -3445,7 +3591,18 @@
         "explanation": "Because its voltage stays nearly constant in breakdown, a Zener keeps the output voltage steady when the input or load changes."
       }
     ],
-    "tags": ["zener diode", "breakdown voltage", "reverse bias", "voltage regulator", "characteristic curve", "semiconductor", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "zener diode",
+      "breakdown voltage",
+      "reverse bias",
+      "voltage regulator",
+      "characteristic curve",
+      "semiconductor",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
@@ -3690,7 +3847,20 @@
         "explanation": "Real = n × apparent, so the graph is a straight line through the origin whose slope is n."
       }
     ],
-    "tags": ["glass slab", "travelling microscope", "refractive index", "real and apparent depth", "vernier", "least count", "ray optics", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "glass slab",
+      "travelling microscope",
+      "refractive index",
+      "real and apparent depth",
+      "vernier",
+      "least count",
+      "ray optics",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 35,
     "createdAt": "2026-11-15T00:00:00.000Z",
@@ -3930,7 +4100,18 @@
         "explanation": "A large deflection reduces the percentage error, and an even θ makes θ/2 easy to read."
       }
     ],
-    "tags": ["galvanometer", "half deflection", "figure of merit", "shunt", "resistance", "moving coil galvanometer", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "galvanometer",
+      "half deflection",
+      "figure of merit",
+      "shunt",
+      "resistance",
+      "moving coil galvanometer",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-15T00:00:00.000Z",
@@ -4175,7 +4356,20 @@
         "explanation": "The focal length is measured from the optical centre of the lens, which is midway between its top surface and the mirror."
       }
     ],
-    "tags": ["liquid lens", "refractive index", "convex lens", "plane mirror", "parallax", "spherometer", "ray optics", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "liquid lens",
+      "refractive index",
+      "convex lens",
+      "plane mirror",
+      "parallax",
+      "spherometer",
+      "ray optics",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-15T00:00:00.000Z",
@@ -4415,7 +4609,19 @@
         "explanation": "At D = 4f the two roots coincide at u = v = 2f, so there is only one sharp position, midway between object and screen."
       }
     ],
-    "tags": ["convex lens", "focal length", "displacement method", "conjugate foci", "optical bench", "ray optics", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "convex lens",
+      "focal length",
+      "displacement method",
+      "conjugate foci",
+      "optical bench",
+      "ray optics",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-15T00:00:00.000Z",
@@ -4650,7 +4856,20 @@
         "explanation": "From the lens formula with magnitudes, 1/u + 1/v = 1/f, so f = uv/(u + v)."
       }
     ],
-    "tags": ["concave lens", "convex lens", "lenses in contact", "focal length", "power", "u-v method", "optical bench", "3d", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "concave lens",
+      "convex lens",
+      "lenses in contact",
+      "focal length",
+      "power",
+      "u-v method",
+      "optical bench",
+      "3d",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-15T00:00:00.000Z",
@@ -4890,7 +5109,20 @@
         "explanation": "Each output curve must be at constant I_B, so the base current is readjusted after every change of V_CE."
       }
     ],
-    "tags": ["transistor", "n-p-n", "common emitter", "input characteristic", "output characteristic", "current gain", "beta", "semiconductor", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "transistor",
+      "n-p-n",
+      "common emitter",
+      "input characteristic",
+      "output characteristic",
+      "current gain",
+      "beta",
+      "semiconductor",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 40,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -5130,7 +5362,22 @@
         "explanation": "The 7404 is a hex inverter: six NOT gates in one package."
       }
     ],
-    "tags": ["logic gates", "truth table", "AND", "OR", "NOT", "NAND", "NOR", "XOR", "digital electronics", "IC", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "logic gates",
+      "truth table",
+      "AND",
+      "OR",
+      "NOT",
+      "NAND",
+      "NOR",
+      "XOR",
+      "digital electronics",
+      "IC",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -5370,7 +5617,19 @@
         "explanation": "Too small a series resistance lets too much current through the galvanometer, so it over-reads."
       }
     ],
-    "tags": ["galvanometer", "voltmeter", "ammeter", "shunt", "conversion", "figure of merit", "moving coil galvanometer", "plus two", "kerala", "dhse", "practical"],
+    "tags": [
+      "galvanometer",
+      "voltmeter",
+      "ammeter",
+      "shunt",
+      "conversion",
+      "figure of merit",
+      "moving coil galvanometer",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -5615,7 +5874,20 @@
         "explanation": "At the poles the Earth's field is almost vertical, so B_H ≈ 0 and the needle has no horizontal restoring field."
       }
     ],
-    "tags": ["tangent galvanometer", "reduction factor", "earth's magnetic field", "horizontal component", "tangent law", "magnetic meridian", "moving charges and magnetism", "plus two", "kerala", "dhse", "practical", "3d"],
+    "tags": [
+      "tangent galvanometer",
+      "reduction factor",
+      "earth's magnetic field",
+      "horizontal component",
+      "tangent law",
+      "magnetic meridian",
+      "moving charges and magnetism",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "3d"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -5865,7 +6137,23 @@
         "explanation": "NaOH links the two titrations: titration I standardises it, titration II uses it to find the HCl."
       }
     ],
-    "tags": ["titration", "volumetric analysis", "acidimetry", "alkalimetry", "oxalic acid", "sodium hydroxide", "phenolphthalein", "molarity", "link solution", "double titration", "plus two", "kerala", "dhse", "practical", "chemistry"],
+    "tags": [
+      "titration",
+      "volumetric analysis",
+      "acidimetry",
+      "alkalimetry",
+      "oxalic acid",
+      "sodium hydroxide",
+      "phenolphthalein",
+      "molarity",
+      "link solution",
+      "double titration",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "chemistry"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -6115,7 +6403,23 @@
         "explanation": "NH₄⁺ + OH⁻ → NH₃ + H₂O on warming; ammonia is alkaline and has a pungent smell."
       }
     ],
-    "tags": ["salt analysis", "qualitative analysis", "anion", "cation", "acid radical", "basic radical", "group analysis", "confirmatory test", "brown ring test", "flame test", "plus two", "kerala", "dhse", "practical", "chemistry"],
+    "tags": [
+      "salt analysis",
+      "qualitative analysis",
+      "anion",
+      "cation",
+      "acid radical",
+      "basic radical",
+      "group analysis",
+      "confirmatory test",
+      "brown ring test",
+      "flame test",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "chemistry"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -6365,7 +6669,23 @@
         "explanation": "The diazonium salt couples with β-naphthol to form an azo dye."
       }
     ],
-    "tags": ["organic analysis", "functional group", "alcohol", "phenol", "aldehyde", "ketone", "carboxylic acid", "amine", "tollens", "2,4-dnp", "plus two", "kerala", "dhse", "practical", "chemistry"],
+    "tags": [
+      "organic analysis",
+      "functional group",
+      "alcohol",
+      "phenol",
+      "aldehyde",
+      "ketone",
+      "carboxylic acid",
+      "amine",
+      "tollens",
+      "2,4-dnp",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "chemistry"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -6605,7 +6925,21 @@
         "explanation": "It occurs in all quadrats, so frequency = 100%."
       }
     ],
-    "tags": ["quadrat", "ecology", "population density", "frequency", "abundance", "sampling", "vegetation", "botany", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "quadrat",
+      "ecology",
+      "population density",
+      "frequency",
+      "abundance",
+      "sampling",
+      "vegetation",
+      "botany",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -6850,7 +7184,23 @@
         "explanation": "The optimum pH of salivary amylase is about 6.8; the stomach is about pH 2."
       }
     ],
-    "tags": ["salivary amylase", "enzyme", "starch", "iodine test", "achromic point", "temperature", "ph", "optimum", "digestion", "zoology", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "salivary amylase",
+      "enzyme",
+      "starch",
+      "iodine test",
+      "achromic point",
+      "temperature",
+      "ph",
+      "optimum",
+      "digestion",
+      "zoology",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -7100,7 +7450,24 @@
         "explanation": "A cell plate forms in the middle and grows outwards to separate the daughter cells."
       }
     ],
-    "tags": ["mitosis", "onion root tip", "cell division", "mitotic index", "prophase", "metaphase", "anaphase", "telophase", "acetocarmine", "squash", "botany", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "mitosis",
+      "onion root tip",
+      "cell division",
+      "mitotic index",
+      "prophase",
+      "metaphase",
+      "anaphase",
+      "telophase",
+      "acetocarmine",
+      "squash",
+      "botany",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -7340,7 +7707,23 @@
         "explanation": "1/16 × 160 = 10."
       }
     ],
-    "tags": ["mendel", "inheritance", "monohybrid cross", "dihybrid cross", "punnett square", "segregation", "independent assortment", "dominance", "genetics", "botany", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "mendel",
+      "inheritance",
+      "monohybrid cross",
+      "dihybrid cross",
+      "punnett square",
+      "segregation",
+      "independent assortment",
+      "dominance",
+      "genetics",
+      "botany",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -7585,7 +7968,21 @@
         "explanation": "If the drop dries, the grains cannot germinate."
       }
     ],
-    "tags": ["pollen germination", "pollen tube", "sucrose", "boric acid", "osmosis", "flowering plants", "reproduction", "botany", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "pollen germination",
+      "pollen tube",
+      "sucrose",
+      "boric acid",
+      "osmosis",
+      "flowering plants",
+      "reproduction",
+      "botany",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -7830,7 +8227,24 @@
         "explanation": "Lime (calcium carbonate/oxide) neutralises soil acidity."
       }
     ],
-    "tags": ["soil", "texture", "moisture", "ph", "water holding capacity", "sand", "silt", "clay", "loam", "ecology", "botany", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "soil",
+      "texture",
+      "moisture",
+      "ph",
+      "water holding capacity",
+      "sand",
+      "silt",
+      "clay",
+      "loam",
+      "ecology",
+      "botany",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -8356,7 +8770,21 @@
         "explanation": "DNA precipitates at the boundary between the two layers."
       }
     ],
-    "tags": ["dna isolation", "dna extraction", "detergent", "protease", "ethanol precipitation", "spooling", "histones", "biotechnology", "plus two", "kerala", "dhse", "practical", "biology"],
+    "tags": [
+      "dna isolation",
+      "dna extraction",
+      "detergent",
+      "protease",
+      "ethanol precipitation",
+      "spooling",
+      "histones",
+      "biotechnology",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "biology"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 15,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -8596,7 +9024,20 @@
         "explanation": "v = √(T/μ): more tension gives a faster wave."
       }
     ],
-    "tags": ["sonometer", "second law", "tension", "resonance", "linear density", "vibrating string", "waves", "plus two", "kerala", "dhse", "practical", "3d"],
+    "tags": [
+      "sonometer",
+      "second law",
+      "tension",
+      "resonance",
+      "linear density",
+      "vibrating string",
+      "waves",
+      "plus two",
+      "kerala",
+      "dhse",
+      "practical",
+      "3d"
+    ],
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
@@ -11440,15 +11881,15 @@
       {
         "order": 5,
         "title": "Record",
-        "description": "Enter the measured voltage to three decimals or classify an absent-bridge reading."
+        "description": "Classify reading status and enter stable voltage to three decimals; record no-bridge voltage as unavailable, not zero."
       },
       {
         "order": 6,
         "title": "Compare",
-        "description": "Change one ion concentration at a time and compare voltage."
+        "description": "Compare stable voltages at different concentration ratios. Compare no-bridge controls separately."
       }
     ],
-    "observation": "At equal ideal ion activities the voltage is approximately 1.10 V. The modeled concentration ratio changes the EMF. An absent bridge is represented by no stable reading, not by a universal zero initial voltage.",
+    "observation": "At equal ideal ion concentrations the predicted EMF is 1.10 V. The model records status separately from voltage and plots only stable measurements against log10([Zn²⁺]/[Cu²⁺]) at 25 °C. With no salt bridge the modeled voltage is unavailable, not zero.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],

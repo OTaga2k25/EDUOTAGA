@@ -13,6 +13,12 @@
       return {x,heat:s.heat+loss*distance,need:scale*height(x)+s.heat+loss*distance};
     }
     let next=candidate(dir);
+    // A resting object must not start moving on a flat track or at a minimum.
+    if(available<1e-8){
+      const other=candidate(-dir);
+      if(next.need>=s.total-1e-9 && other.need>=s.total-1e-9)return {...s,stopped:true};
+      if(next.need>=s.total-1e-9){dir=-dir;next=other;}
+    }
     if(Math.abs(next.x-s.x)<1e-9){dir=-dir;next=candidate(dir);}
     if(next.need>s.total+1e-9){
       if(available<1e-8){

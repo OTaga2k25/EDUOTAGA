@@ -3,20 +3,28 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState, useEffect, useRef, useId, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Search, SlidersHorizontal, BookOpen, FlaskConical, Video } from 'lucide-react';
+import { Search, BookOpen, FlaskConical, Video } from 'lucide-react';
 import { cn } from '@eduotaga/ui/web';
 import type { SearchResultItem } from '@eduotaga/types';
 import { ChristmasHolly, ChristmasSnowCap, useChristmasTheme } from '@/components/dashboard/christmas-theme';
 
-export function SearchBar({ className }: { className?: string }) {
+export function SearchBar({ className, variant = 'header' }: { className?: string; variant?: 'header' | 'page' }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [value, setValue] = useState(searchParams.get('q') ?? '');
+  const routeQuery = searchParams.get('q') ?? '';
+  const [value, setValue] = useState(routeQuery);
+  const page = variant === 'page';
   const [suggestions, setSuggestions] = useState<SearchResultItem[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const containerRef = useRef<HTMLFormElement>(null);
   const searchInputId = useId();
   const christmas = useChristmasTheme();
+
+  useEffect(() => {
+    setValue(routeQuery);
+    setShowSuggestions(false);
+    setSuggestions([]);
+  }, [routeQuery]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -30,25 +38,22 @@ export function SearchBar({ className }: { className?: string }) {
 
   useEffect(() => {
     const trimmed = value.trim();
-    if (!trimmed) {
-      setSuggestions([]);
-      return;
-    }
-
+    setSuggestions([]);
+    if (!trimmed || !showSuggestions) return;
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+        const res = await fetch('/api/search?q=' + encodeURIComponent(trimmed), { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
-          setSuggestions(data.data || []);
+          if (!controller.signal.aborted) setSuggestions(Array.isArray(data.data) ? data.data.slice(0, 8) : []);
         }
-      } catch (err) {
-        console.error('Failed to fetch search suggestions', err);
+      } catch {
+        // Full search remains available if suggestions fail.
       }
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [value]);
+    }, 250);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [value, showSuggestions]);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -65,16 +70,20 @@ export function SearchBar({ className }: { className?: string }) {
   };
 
   return (
-    <form ref={containerRef} onSubmit={handleSubmit} role="search" className={cn('relative w-full', className)}>
+    <form ref={containerRef} onSubmit={handleSubmit} action="/search" method="get" role="search" className={cn('relative w-full', className)}>
       <label htmlFor={searchInputId} className="sr-only">
         Search experiments, subjects, and videos
       </label>
-      <div className="relative flex items-center">
-        {christmas && <><ChristmasSnowCap /><ChristmasHolly className="-left-2.5 -top-3 h-5 w-7 -rotate-12" /></>}
+      <div className={cn("relative flex items-center", page && "gap-2")}>
+        {christmas && !page && <><ChristmasSnowCap /><ChristmasHolly className="-left-2.5 -top-3 h-5 w-7 -rotate-12" /></>}
         <Search className={cn('absolute left-4 h-5 w-5', christmas ? 'text-[#b91c33]' : 'text-muted-foreground')} strokeWidth={2.5} />
         <input
           id={searchInputId}
           type="search"
+          name="q"
+          maxLength={200}
+          enterKeyHint="search"
+          onKeyDown={(event) => { if (event.key === 'Escape') setShowSuggestions(false); }}
           value={value}
           onChange={(event) => {
             setValue(event.target.value);
@@ -84,17 +93,20 @@ export function SearchBar({ className }: { className?: string }) {
           placeholder="Search experiments, topics..."
           className={cn(
             'appearance-none h-12 w-full rounded-xl border-2 border-black bg-white dark:border-white dark:bg-zinc-900 pl-11 pr-12 text-sm font-semibold text-foreground placeholder:text-muted-foreground focus:outline-none focus:-translate-y-0.5 focus:-translate-x-0.5 transition-all',
-            christmas
+            page && 'min-w-0 flex-1 pr-3 text-base focus:translate-x-0 focus:translate-y-0',
+            christmas && !page
               ? 'shadow-[3px_3px_0px_0px_#b91c33] focus:shadow-[5px_5px_0px_0px_#b91c33]'
               : 'shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] focus:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:focus:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]',
           )}
         />
         <button
-          type="button"
-          aria-label="Filter"
-          className="absolute right-4 text-foreground hover:opacity-70 transition-opacity"
+          type="submit"
+          aria-label="Search"
+          className={cn(
+            page ? 'min-h-12 shrink-0 rounded-xl border-2 border-black bg-[#ffde59] px-3 font-bold text-black dark:border-white' : 'absolute right-1 flex h-10 w-10 items-center justify-center text-foreground hover:opacity-70',
+          )}
         >
-          <SlidersHorizontal className="h-5 w-5" strokeWidth={2.5} />
+          {page ? 'Search' : <Search className="h-5 w-5" strokeWidth={2.5} />}
         </button>
       </div>
 

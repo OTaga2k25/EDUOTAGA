@@ -43,7 +43,7 @@ export default function HomeScreen() {
           />
         }
       >
-      {christmas && <ChristmasRevisionCard onPress={() => router.push("/christmas-revision")} />}
+      {christmas && <ChristmasRevisionCard onPress={() => router.push("/experiments")} />}
       <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, overflow: 'hidden', padding: theme.spacing.lg, minHeight: 160, justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         <View style={{ width: '55%', zIndex: 10 }}>
           <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.foreground, marginBottom: 6 }}>

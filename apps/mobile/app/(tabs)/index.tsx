@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, ScrollView, Text, View, Image, useColorScheme, RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
+import { ChristmasRevisionCard, useChristmasTheme } from '@/components/christmas-theme';
 import { Ionicons } from '@expo/vector-icons';
 import {
   CATEGORY_LIST,
@@ -16,6 +17,8 @@ import { useLastOpenedSlug } from '@/hooks/use-last-opened';
 
 export default function HomeScreen() {
   const theme = useThemeColors();
+  const christmas = useChristmasTheme();
+  const router = useRouter();
   const isDark = useColorScheme() === 'dark';
   const { data: experiments, isPending, refetch, isRefetching } = useExperiments();
   const { slug: lastOpenedSlug, isLoaded: isLastOpenedLoaded } = useLastOpenedSlug();
@@ -40,6 +43,7 @@ export default function HomeScreen() {
           />
         }
       >
+      {christmas && <ChristmasRevisionCard onPress={() => router.push("/christmas-revision")} />}
       <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, overflow: 'hidden', padding: theme.spacing.lg, minHeight: 160, justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         <View style={{ width: '55%', zIndex: 10 }}>
           <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.foreground, marginBottom: 6 }}>
@@ -84,11 +88,12 @@ export default function HomeScreen() {
           {[
             { name: 'Physics', icon: 'planet', bg: '#c4b5fd', categoryId: 'physics' },
             { name: 'Chemistry', icon: 'flask', bg: '#fb923c', categoryId: 'chemistry' },
+            { name: 'Biology', icon: 'leaf', bg: '#f9a8d4', categoryId: 'biology' },
             { name: 'Electronics', icon: 'hardware-chip', bg: '#86efac', categoryId: 'electronics' },
             { name: 'Mechanical', icon: 'settings', bg: '#fde047', categoryId: 'mechanical' },
           ].map(sub => (
             <Link key={sub.name} href={{ pathname: '/experiments', params: { categoryId: sub.categoryId } }} asChild>
-              <Pressable style={{ width: '23%', alignItems: 'center', gap: 8 }}>
+              <Pressable style={{ width: '18%', alignItems: 'center', gap: 8 }}>
                 <View style={{ backgroundColor: sub.bg, width: '100%', aspectRatio: 1, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
                   <Ionicons name={sub.icon as any} size={32} color={theme.colors.foreground} />
                 </View>

@@ -70,17 +70,23 @@ export default function TabsLayout() {
         name="index" 
         options={{ 
           title: 'Home',
-          headerTitle: () => (
-            <View style={{ position: 'relative' }}>
-            <Image
-              source={require('../../assets/images/EduOtagalogo.png')}
-              style={{ width: 40, height: 40, resizeMode: 'contain' }}
-            />
-            {christmas && <ChristmasHat />}
-            </View>
-          ),
+          headerTitle: () => <Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 40, height: 40, resizeMode: 'contain' }} />,
           headerTitleAlign: 'center',
-          headerBackground: christmas ? () => <View style={{ flex: 1, backgroundColor: theme.colors.background }}><ChristmasLights /></View> : undefined,
+          header: christmas ? () => (
+            <View style={{ paddingTop: insets.top, backgroundColor: theme.colors.background, borderBottomWidth: 1, borderBottomColor: theme.colors.border }}>
+              <ChristmasLights />
+              <View style={{ height: 58, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Pressable accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={{ width: 56, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ionicons name="menu" size={28} color={theme.colors.foreground} />
+                </Pressable>
+                <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'flex-end', overflow: 'visible' }}>
+                  <Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} />
+                  <ChristmasHat />
+                </View>
+                <View style={{ width: 56, alignItems: 'center', justifyContent: 'center' }}><ThemeToggle /></View>
+              </View>
+            </View>
+          ) : undefined,
           headerLeft: () => (
             <Pressable accessibilityRole="button" accessibilityLabel="Open navigation menu" onPress={() => setMenuOpen(true)} style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' }}>
               <Ionicons name="menu" size={28} color={theme.colors.foreground} />
@@ -95,10 +101,13 @@ export default function TabsLayout() {
     </Tabs>
     <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
       <View style={{ flex: 1, flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.45)' }}>
-        <View accessibilityViewIsModal style={{ width: '82%', maxWidth: 340, backgroundColor: theme.colors.background, paddingTop: insets.top + 12, paddingBottom: insets.bottom }}>
+        <View accessibilityViewIsModal style={{ width: '82%', maxWidth: 340, backgroundColor: theme.colors.background, paddingTop: insets.top + (christmas ? 0 : 12), paddingBottom: insets.bottom }}>
           {christmas && <ChristmasLights />}
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, marginBottom: 12 }}>
-            <Text style={{ fontSize: 22, fontWeight: '900', color: theme.colors.foreground }}>EDUOTAGA</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              {christmas && <View style={{ width: 56, height: 56, alignItems: 'center', justifyContent: 'flex-end' }}><Image source={require('../../assets/images/EduOtagalogo.png')} style={{ width: 46, height: 46, resizeMode: 'contain' }} /><ChristmasHat /></View>}
+              <Text style={{ fontSize: 22, fontWeight: '900', color: theme.colors.foreground }}>EDUOTAGA</Text>
+            </View>
             <Pressable accessibilityLabel="Close menu" accessibilityRole="button" onPress={() => setMenuOpen(false)} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="close" size={26} color={theme.colors.foreground} /></Pressable>
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>

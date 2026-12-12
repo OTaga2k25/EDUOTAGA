@@ -12107,7 +12107,7 @@
     "categoryId": "biology",
     "difficulty": "intermediate",
     "summary": "Explore a Hibiscus-type flower, remove floral whorls sequentially, identify the staminal column, pistil and superior ovary.",
-    "theory": "A typical complete flower includes calyx (sepals), corolla (petals), androecium (stamens) and gynoecium (carpels). Stamens bear anthers producing pollen; the pistil includes stigma, style and ovary. A Hibiscus-type flower has five petals, numerous stamens united into a staminal column and a superior ovary. Floral features vary across plant groups.",
+    "theory": "A typical complete flower includes calyx (sepals), corolla (petals), androecium (stamens) and gynoecium (carpels). Stamens bear anthers producing pollen; the pistil includes stigma, style and ovary. A Hibiscus-type flower has five petals, numerous stamens united into a staminal column and a superior ovary. Floral features vary across plant groups. In this single-flowered Hibiscus rosa-sinensis teaching specimen, six representative epicalyx bracteoles surround a five-lobed calyx; five stigma lobes emerge beyond the staminal tube. The superior ovary has five locules with axile placentation.",
     "procedure": [
       {
         "order": 1,
@@ -12122,7 +12122,7 @@
       {
         "order": 3,
         "title": "Remove outer whorls",
-        "description": "Remove calyx and corolla sequentially."
+        "description": "Remove the epicalyx bracteoles, calyx and corolla sequentially."
       },
       {
         "order": 4,
@@ -12132,15 +12132,15 @@
       {
         "order": 5,
         "title": "Expose gynoecium",
-        "description": "Remove the staminal column and locate stigma, style and ovary."
+        "description": "Preserve the style while removing the staminal tube; identify the stigma lobes and superior ovary, then inspect its transverse section."
       },
       {
         "order": 6,
         "title": "Identify",
-        "description": "Record petal number, stamen arrangement and ovary position."
+        "description": "Record petal count, calyx lobes, stamen arrangement, stigma lobes, ovary position, locules and placentation."
       }
     ],
-    "observation": "The illustrated Hibiscus-type flower shows five petals, a staminal column, and a superior ovary. The schematic omits the epicalyx and internal locules; actual floral features vary.",
+    "observation": "The selected single-flowered Hibiscus specimen shows five petals, five calyx lobes, numerous stamens united into a column, five stigma lobes and a superior five-locular ovary with axile placentation. Bracteoles, anthers and ovules are represented schematically; actual specimens vary.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],

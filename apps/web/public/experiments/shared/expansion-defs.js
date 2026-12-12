@@ -72,15 +72,58 @@ const defs={
 },
 'flower-dissection':{
  title:'Flower dissection',section:'Biology · Reproduction in plants',number:52,flower:true,
- fields:[],steps:['Examine the intact Hibiscus-type flower','Place the flower on a dissection tray'],duration:()=>4,action:'Remove next floral whorl',
- dissection:['Remove sepals (calyx)','Remove petals (corolla)','Remove staminal column','Expose pistil and ovary'],
- formula:'Calyx = sepals; corolla = petals; androecium = stamens; gynoecium = carpels.',
- hint:'Follow the dissection from the outside inward. The schematic shows a Hibiscus-type flower, not all flower types.',
- conclusion:'A Hibiscus-type flower has a calyx, corolla, numerous stamens fused into a staminal column, and a pistil with a superior ovary.',
- limits:'Schematic, not a photograph or a species-identification tool. The epicalyx and internal ovary locules are not modeled.',
- result:()=>[measure('Petals in the illustrated intact flower','petals',0,5),{label:'Stamens',unit:'',options:['Fused into a staminal column','Absent','All separate'],value:'Fused into a staminal column'},{label:'Ovary position',unit:'',options:['Superior','Inferior'],value:'Superior'}],
- display(p,t,stage){let s=rect(19,17,282,222,'#29434a','rx="12" stroke="#547378"');const q=Math.floor(t),cx=160,cy=117;if(q<1)for(let i=0;i<5;i++)s+='<ellipse cx="160" cy="52" rx="19" ry="48" fill="#5e8a59" stroke="#87b883" transform="rotate('+(i*72)+' 160 117)"/>';if(q<2)for(let i=0;i<5;i++)s+='<ellipse cx="160" cy="65" rx="37" ry="52" fill="#ce547d" stroke="#e78eac" transform="rotate('+(i*72+36)+' 160 117)"/>';s+='<ellipse cx="160" cy="157" rx="16" ry="22" fill="#78a66c" stroke="#a9cf89"/><path d="M160 157V59" stroke="#d5c391" stroke-width="6"/>';if(q<3){s+='<path d="M160 151V89" stroke="#e3bc72" stroke-width="19"/>';for(let i=0;i<12;i++){const a=i*Math.PI/6,x=160+Math.cos(a)*23,y=102+Math.sin(a)*22;s+=line(160,109,x,y,'#efc682',1.5)+'<ellipse cx="'+x+'" cy="'+y+'" rx="5" ry="3" fill="#f5d35d"/>';}}for(let i=0;i<5;i++){let a=i*2*Math.PI/5;s+='<circle cx="'+(160+Math.cos(a)*9)+'" cy="'+(57+Math.sin(a)*8)+'" r="4" fill="#d85c70"/>';}if(q>=3)s+=line(176,157,222,176,'#c6e6e0')+text(225,180,'Ovary')+line(165,80,222,64,'#c6e6e0')+text(225,68,'Style')+text(178,51,'Stigma','#d8e9e9',10);return s+text(cx,227,q===0?'Intact flower':q===1?'Sepals removed':q===2?'Petals removed':q===3?'Staminal column removed':'Pistil exposed','#f4db9b',12,'middle');},
- live:(p,t)=>['Intact flower','Calyx removed','Corolla removed','Androecium removed','Gynoecium exposed'][Math.floor(t)]||'Dissection complete'
+ fields:[],steps:['Inspect the intact single-flowered Hibiscus specimen','Place the flower on the dissection tray'],duration:()=>5,action:'Dissect flower',
+ dissection:['Remove epicalyx bracteoles','Remove calyx (five united sepals)','Detach the five petals','Remove staminal tube, preserving the style','Examine transverse section of ovary'],
+ stages:['Intact flower','Epicalyx removed','Calyx removed','Corolla removed','Gynoecium exposed','Ovary transverse section'],
+ formula:'Calyx = sepals; corolla = petals; androecium = stamens; gynoecium = carpels. Epicalyx bracteoles lie outside the four floral whorls.',
+ hint:'Remove structures from outside inward. Use Review specimen after dissection to revisit any earlier stage.',
+ conclusion:'This single-flowered Hibiscus rosa-sinensis specimen has five petals, a five-lobed calyx, numerous united staminal filaments, five stigma lobes and a superior five-locular ovary with axile placentation.',
+ limits:'Botanically informed 2D teaching schematic, not a photograph. Six epicalyx bracteoles are illustrated; number and appearance vary among specimens. Anthers and ovules are representative, not exhaustive. Single-flowered form, not double cultivars.',
+ result:()=>[
+ {...measure('Petals','petals',0,5),whole:true},
+ {...measure('Calyx lobes','lobes',0,5),whole:true},
+ {label:'Stamen arrangement',unit:'',options:['Fused into a staminal column','Absent','All separate'],value:'Fused into a staminal column'},
+ {...measure('Stigma lobes','lobes',0,5),whole:true},
+ {label:'Ovary position',unit:'',options:['Superior','Inferior'],value:'Superior'},
+ {...measure('Ovary locules','locules',0,5),whole:true},
+ {label:'Placentation',unit:'',options:['Axile','Marginal','Parietal','Free central'],value:'Axile'}
+ ],
+ display(p,t,stage){
+ const q=Math.max(0,Math.min(5,Math.floor(t))),label=(x,y,s)=>text(x,y,s,'#d8e9e9',10),leader=(x,y,X,Y,s)=>line(x,y,X,Y,'#a4c8c5')+label(X+3,Y+3,s);
+ let s='<defs><linearGradient id="hibPetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9c91"/><stop offset=".55" stop-color="#de4d60"/><stop offset="1" stop-color="#8a203f"/></linearGradient><linearGradient id="hibGreen"><stop stop-color="#b2d18d"/><stop offset="1" stop-color="#4a7952"/></linearGradient></defs>'+rect(6,5,308,250,'#233e43','rx="12" stroke="#58797c"');
+ if(q===5){
+  const cx=123,cy=126,polar=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+  s+='<g data-part="ovary-section"><circle cx="123" cy="126" r="84" fill="#83a960" stroke="#cde6ac" stroke-width="2"/><circle cx="123" cy="126" r="75" fill="#dce9b8" stroke="#688e53"/>';
+  for(let i=0;i<5;i++){
+   const a=-Math.PI/2+i*2*Math.PI/5,b=a+Math.PI/5,c=a-Math.PI/5,A=polar(72,c+.035),B=polar(72,b-.035),C=polar(14,b-.08),E=polar(14,c+.08);
+   s+='<path data-part="locule" d="M'+E.join(' ')+' L'+A.join(' ')+' A72 72 0 0 1 '+B.join(' ')+' L'+C.join(' ')+' Q123 126 '+E.join(' ')+' Z" fill="#526e54" stroke="#b9ce91" stroke-width="2"/>';
+   for(const offset of [-.20,.20]){const P=polar(27,a+offset),Q=polar(14,a+offset);s+=line(Q[0],Q[1],P[0],P[1],'#ebd3a3',2)+'<ellipse data-part="ovule" cx="'+P[0]+'" cy="'+P[1]+'" rx="5.8" ry="4.5" fill="#f4dba7" stroke="#b99b64" transform="rotate('+((a+offset)*180/Math.PI)+' '+P.join(' ')+')"/>';}
+   const S=polar(74,b),T=polar(13,b);s+=line(T[0],T[1],S[0],S[1],'#d6e5a7',2.5);
+  }
+  s+='<circle data-part="placenta" cx="123" cy="126" r="12" fill="#e0cb89" stroke="#f2e5b5"/></g>';
+  return s+leader(199,101,222,72,'Ovary wall')+leader(178,132,224,117,'Locule')+leader(141,141,224,155,'Ovule')+leader(123,126,224,190,'Central axis')+text(160,22,'Transverse section · five locules','#f1d69f',12,'middle')+text(160,239,'Axile placentation · representative ovules','#f1d69f',10,'middle');
+ }
+ s+='<path data-part="pedicel" d="M132 226Q126 240 130 247" stroke="#87ab75" stroke-width="9" fill="none"/><path data-part="receptacle" d="M112 210Q132 231 152 210L144 222H120Z" fill="#8caf72" stroke="#b7d39b"/>';
+ if(q<3){
+ const petals=['M132 211C90 196 36 167 22 116C13 88 40 75 66 88C101 108 115 152 132 211Z','M132 211C87 178 65 119 78 72C89 44 117 50 128 77C141 117 135 168 132 211Z','M132 211C124 171 113 96 145 72C164 56 190 70 190 100C190 152 155 193 132 211Z','M132 211C157 157 183 111 221 103C250 98 262 122 247 149C228 180 171 203 132 211Z','M132 211C98 210 49 190 43 164C35 141 60 129 83 143C113 160 127 185 132 211Z'];
+ for(const path of petals)s+='<path data-part="petal" d="'+path+'" fill="url(#hibPetal)" stroke="#f6a18f" stroke-width="1.2"/>';
+ s+='<g stroke="#8f2c48" stroke-opacity=".45" fill="none"><path d="M132 208Q77 162 39 105M132 208Q108 132 102 70M132 208Q161 140 160 82M132 208Q198 160 236 120M132 208Q82 181 54 153"/></g>';
+ }
+ s+='<path data-part="ovary" d="M116 210Q107 192 115 180Q132 165 149 180Q157 192 148 210Z" fill="url(#hibGreen)" stroke="#b8d795" stroke-width="1.3"/><path data-part="style" d="M132 181Q133 113 164 42" stroke="#d9978e" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ if(q<4){s+='<path data-part="staminal-tube" d="M132 178Q132 112 157 62" stroke="#b74259" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M128 176Q128 112 154 62" stroke="#ed8890" stroke-width="2" fill="none"/>';
+ for(let i=0;i<24;i++){const f=i/23,Y=64+f*65,X=157-24*f,side=i%2?1:-1,x=X+side*(12+(i%3)*3),y=Y-5;s+=line(X,Y,x,y,'#e9b894',1.5)+'<path data-part="anther" d="M'+(x-4)+' '+y+'q4 -6 8 0q-1 5 -4 2q-3 3 -4 -2Z" fill="#f4ce61" stroke="#ad8638" stroke-width=".5"/>';}}
+ for(let i=0;i<5;i++){const x=143+i*10,y=30+Math.abs(i-2)*3;s+=line(164,43,x,y,'#e79e92',2.3)+'<circle data-part="stigma" cx="'+x+'" cy="'+y+'" r="5" fill="#d85065" stroke="#ff9d9a"/>';}
+ if(q<2)s+='<g data-part="calyx"><path d="M108 217L103 180L112 193L116 171L124 190L133 166L140 189L148 172L153 192L163 180L151 217Q132 226 108 217Z" fill="url(#hibGreen)" stroke="#b4d296" stroke-width="1.5"/><path d="M120 213L116 192M133 219V185M144 213L146 191" stroke="#5b874e" fill="none"/></g>';
+ if(q===0){for(let i=0;i<6;i++){const x=110+i*9,y=199-(i%2)*7;s+='<path data-part="bracteole" d="M132 224 Q'+x+' 212 '+x+' '+y+' Q'+(x+8)+' 212 132 224Z" fill="#789b53" stroke="#b4d296"/>';}}
+ s+=leader(184,33,218,24,'Stigma lobes');
+ if(q<4)s+=leader(173,83,233,67,'Anthers')+leader(141,131,224,143,'Staminal tube');
+ else s+=leader(151,83,217,90,'Style')+leader(148,194,205,184,'Superior ovary')+leader(143,218,208,214,'Receptacle');
+ if(q<3)s+=leader(61,120,20,55,'Petals');
+ if(q<2)s+=leader(113,208,29,218,'Calyx');
+ if(q===0)s+=leader(124,223,28,237,'Epicalyx');
+ return s+text(160,249,this.stages[q],'#f1d69f',11,'middle');
+ },
+ live(p,t){return this.stages[Math.max(0,Math.min(5,Math.floor(t)))];}
 },
 'hookes-law':{
  title:"Hooke’s law",section:'Physics · Mechanical properties',number:53,

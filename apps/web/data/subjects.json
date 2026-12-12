@@ -216,4 +216,14 @@
     "icon": "atom",
     "color": "orange"
   }
+,
+  {
+    "id": "thermochemistry",
+    "slug": "thermochemistry",
+    "name": "Thermochemistry",
+    "description": "Explore reaction enthalpy, heat exchange and calorimetry.",
+    "categoryId": "chemistry",
+    "icon": "flask",
+    "color": "orange"
+  }
 ]

@@ -39,7 +39,7 @@ export function SubjectsGrid({ counts = {} }: { counts?: Record<string, number> 
       </div>
 
       {/* Desktop View */}
-      <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-4 h-32">
+      <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 lg:h-32 [&>*]:h-32">
         {SUBJECTS.map(subject => (
           <SnowPile key={subject.name} className="h-full">
           <Link

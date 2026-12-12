@@ -50,6 +50,7 @@ export default function HomeScreen() {
         }
       >
       {christmas && <ChristmasRevisionCard onPress={() => router.push("/experiments")} />}
+      <View>
       <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, overflow: 'hidden', padding: theme.spacing.lg, minHeight: 160, justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         <View style={{ width: '55%', zIndex: 10 }}>
           <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.foreground, marginBottom: 6 }}>
@@ -63,6 +64,8 @@ export default function HomeScreen() {
           source={christmas ? require('../../assets/images/christmas-boy.png') : require('../../assets/images/boy.png')}
           style={{ position: 'absolute', right: -15, bottom: -10, width: 160, height: 160, resizeMode: 'contain' }}
         />
+      </View>
+      <SnowPile inset={14} />
       </View>
 
       <Link href="/search" asChild>
@@ -122,7 +125,7 @@ export default function HomeScreen() {
         {isPending ? (
           <ActivityIndicator color={theme.colors.primary} />
         ) : (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: christmas ? 24 : theme.spacing.sm }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: theme.spacing.sm, rowGap: christmas ? 28 : theme.spacing.sm }}>
             {popular.map((experiment) => (
               <View key={experiment.id} style={{ width: '48%' }}>
                 <ExperimentListItem experiment={experiment} />

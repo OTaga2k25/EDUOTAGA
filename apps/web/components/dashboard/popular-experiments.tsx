@@ -6,7 +6,7 @@ export function PopularExperiments({ experiments }: { experiments: ExperimentSum
   return (
     <div className="flex flex-col gap-4">
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2 md:grid-cols-4">
         {experiments.map((experiment) => (
           <ExperimentCard key={experiment.id} experiment={experiment} />
         ))}

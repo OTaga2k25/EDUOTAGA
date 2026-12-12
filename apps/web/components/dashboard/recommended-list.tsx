@@ -15,7 +15,7 @@ export function RecommendedList({ experiments }: { experiments: ExperimentSummar
           View all
         </Link>
       </div>
-      <ul className="flex flex-col gap-4">
+      <ul className="flex flex-col gap-6">
         {experiments.map((experiment) => {
           const style = categoryStyle(experiment.categoryId);
           const Icon = style.icon;

@@ -5,11 +5,11 @@ import { cn } from '@eduotaga/ui/web';
 import { useChristmasTheme } from './christmas-theme';
 
 const COLS = 48;          // columns the drift is made of
-const MAX = 16;           // tallest drift, px
-const CANVAS_H = 44;      // drift plus room for brushed-off flakes to fly
-const HIT_H = 18;         // drag area above the card (fits inside grid gaps)
-const FULL_SECONDS = 60;  // time for an untouched drift to fill up
-const START = 0.4;       // drifts start a little filled so people notice them
+const MAX = 22;           // tallest drift, px
+const CANVAS_H = 52;      // drift plus room for brushed-off flakes to fly
+const HIT_H = 22;         // drag area above the card (fits inside grid gaps)
+const FULL_SECONDS = 45;  // time for an untouched drift to fill up
+const START = 0.7;       // drifts start a little filled so people notice them
 
 type Flake = { x: number; y: number; vx: number; vy: number; r: number; life: number };
 
@@ -17,16 +17,16 @@ type Flake = { x: number; y: number; vx: number; vy: number; r: number; life: nu
  * During the Christmas window, snow slowly piles up on the top edge of the wrapped card;
  * dragging across the drift brushes it off. Outside the window it renders the children unchanged.
  */
-export function SnowPile({ children, className, inset = 8 }: { children: ReactNode; className?: string; inset?: number }) {
+export function SnowPile({ children, className, inset = 8, sink = 3 }: { children: ReactNode; className?: string; inset?: number; /** px the drift sits down into the box's top edge */ sink?: number }) {
   const festive = useChristmasTheme();
   if (!festive) return <>{children}</>;
   return <div className={cn('relative', className)}>
     {children}
-    <SnowPileLayer inset={inset} />
+    <SnowPileLayer inset={inset} sink={sink} />
   </div>;
 }
 
-function SnowPileLayer({ inset }: { inset: number }) {
+function SnowPileLayer({ inset, sink }: { inset: number; sink: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hitRef = useRef<HTMLDivElement>(null);
 
@@ -64,15 +64,21 @@ function SnowPileLayer({ inset }: { inset: number }) {
       ctx.closePath();
       const shade = ctx.createLinearGradient(0, CANVAS_H - MAX, 0, CANVAS_H);
       shade.addColorStop(0, '#ffffff');
-      shade.addColorStop(1, '#dde8f3');
+      shade.addColorStop(.55, '#eef4fa');
+      shade.addColorStop(1, '#c9d9ea');
+      ctx.save();
+      ctx.shadowColor = 'rgba(40, 70, 110, .28)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = -1;
       ctx.fillStyle = shade;
       ctx.fill();
+      ctx.restore();
       // Outline only the top of the drift, so it reads on light backgrounds.
       ctx.beginPath();
       ctx.moveTo(0, y(0));
       contour();
-      ctx.lineWidth = 1.3;
-      ctx.strokeStyle = '#9fb3c8';
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#7f98b3';
       ctx.stroke();
       for (const f of flakes) {
         ctx.globalAlpha = Math.max(0, f.life);
@@ -169,7 +175,7 @@ function SnowPileLayer({ inset }: { inset: number }) {
   }, []);
 
   return <>
-    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute bottom-full z-20 translate-y-[3px]" style={{ left: inset, right: inset, width: `calc(100% - ${inset * 2}px)`, height: CANVAS_H }} />
-    <div ref={hitRef} aria-hidden="true" title="Drag to brush off the snow" className="absolute bottom-full z-20 translate-y-[3px] touch-none" style={{ left: inset, right: inset, height: HIT_H, cursor: 'grab', pointerEvents: 'none' }} />
+    <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute bottom-full z-20" style={{ left: inset, right: inset, width: `calc(100% - ${inset * 2}px)`, height: CANVAS_H, transform: `translateY(${sink}px)` }} />
+    <div ref={hitRef} aria-hidden="true" title="Drag to brush off the snow" className="absolute bottom-full z-20 touch-none" style={{ left: inset, right: inset, height: HIT_H, cursor: 'grab', pointerEvents: 'none', transform: `translateY(${sink}px)` }} />
   </>;
 }

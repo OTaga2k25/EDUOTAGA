@@ -3,11 +3,11 @@ import { Animated, AppState, Easing, PanResponder, View, type LayoutChangeEvent 
 import { useChristmasTheme } from './christmas-theme';
 
 const COLS = 18;          // columns the drift is made of
-const MAX = 13;           // tallest drift, px
-const HIT_H = 24;         // drag area above the card
-const FULL_SECONDS = 60;  // time for an untouched drift to fill up
-const START = 0.4;        // drifts start part-filled so people notice them
-const OUTLINE = '#9fb3c8';
+const MAX = 18;           // tallest drift, px
+const HIT_H = 26;         // drag area above the card
+const FULL_SECONDS = 45;  // time for an untouched drift to fill up
+const START = 0.7;        // drifts start part-filled so people notice them
+const OUTLINE = '#7f98b3';
 
 type Puff = { id: number; x: number; y: number; dir: number };
 let puffId = 0;
@@ -106,7 +106,7 @@ function SnowPileLayer({ inset }: { inset: number }) {
   >
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: 0 }}>
       {/* outline layer, then the snow on top, so only the outer edge shows */}
-      {width > 0 && columns.map((c, i) => c.h > .4 && <View key={'o' + i} style={{ position: 'absolute', bottom: 0, left: c.left - .8, width: colW + 1.6, height: c.h + 1, borderTopLeftRadius: colW, borderTopRightRadius: colW, backgroundColor: OUTLINE }} />)}
+      {width > 0 && columns.map((c, i) => c.h > .4 && <View key={'o' + i} style={{ position: 'absolute', bottom: 0, left: c.left - 1.2, width: colW + 2.4, height: c.h + 1.6, borderTopLeftRadius: colW, borderTopRightRadius: colW, backgroundColor: OUTLINE }} />)}
       {width > 0 && columns.map((c, i) => c.h > .4 && <View key={'s' + i} style={{ position: 'absolute', bottom: 0, left: c.left, width: colW, height: c.h, borderTopLeftRadius: colW, borderTopRightRadius: colW, backgroundColor: '#fff' }} />)}
       {puffs.map((p) => <PuffFlake key={p.id} puff={p} onDone={() => setPuffs((all) => all.filter((x) => x.id !== p.id))} />)}
     </View>

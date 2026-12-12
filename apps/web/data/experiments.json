@@ -86,7 +86,7 @@
           }
         ],
         "correctOptionId": "c",
-        "explanation": "At u = f, the lens equation gives v = infinity: every ray leaves the lens parallel to the axis, so no image forms."
+        "explanation": "For an on-axis object point at u = f, the outgoing rays are parallel to the optical axis. There is no finite image that can be focused on a screen."
       },
       {
         "id": "q3",
@@ -4685,7 +4685,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "A concave lens diverges light, so its images are virtual and cannot be caught on a screen."
+        "explanation": "For a real object, a concave lens diverges the rays and produces a virtual image that cannot be caught on a screen. A converging incident beam can be a different case."
       },
       {
         "id": "q2",

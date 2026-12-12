@@ -5,8 +5,8 @@ import { absoluteUrl, breadcrumbSchema, canonical, SITE_URL } from '@/lib/seo';
 import { listExperiments } from '@/services/experiments-service';
 
 const path = '/christmas-exam-revision';
-const title = 'Kerala Plus One & Plus Two Christmas Exam Revision';
-const description = 'Revise Kerala higher secondary science for Christmas exams with free online physics, chemistry and biology virtual labs, practical topics and study tips.';
+const title = 'Plus One & Plus Two Christmas Exam Revision';
+const description = 'Revise higher secondary science for Christmas exams with free online physics, chemistry and biology virtual labs, practical topics and study tips.';
 
 export const metadata: Metadata = {
   title,
@@ -41,9 +41,9 @@ export default async function ChristmasExamRevisionPage() {
       ]} />
       <header className="space-y-4">
         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">Free virtual science labs · Exam preparation</p>
-        <h1 className="text-3xl font-black tracking-tight sm:text-5xl">Kerala Plus One &amp; Plus Two Christmas Exam Revision</h1>
-        <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">Preparing for your Class 11 or Class 12 second-term science exam? Practise selected physics, chemistry and biology concepts with interactive virtual experiments. Use this guide alongside your SCERT Kerala or school-prescribed textbook and the portions announced by your teacher.</p>
-        <p className="text-sm text-muted-foreground">This is an independent revision resource, not an official DHSE/SCERT question paper, syllabus, timetable or prediction. The topic list is not a verified class-wise exam portion list. Simulations are under ongoing scientific review; confirm important results with your textbook and teacher.</p>
+        <h1 className="text-3xl font-black tracking-tight sm:text-5xl">Plus One &amp; Plus Two Christmas Exam Revision</h1>
+        <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">Preparing for your Class 11 or Class 12 second-term science exam? Practise selected physics, chemistry and biology concepts with interactive virtual experiments. Use this guide alongside your school-prescribed textbook and the portions announced by your teacher.</p>
+        <p className="text-sm text-muted-foreground">This is an independent revision resource, not an official question paper, syllabus, timetable or prediction. The topic list is not a verified class-wise exam portion list. Simulations are under ongoing scientific review; confirm important results with your textbook and teacher.</p>
         <nav aria-label="Revision subjects" className="flex flex-wrap gap-2">
           {groups.map((group) => <a key={group.id} href={'#' + group.id} className="rounded-full border-2 border-current px-4 py-2 text-sm font-bold hover:underline">{group.name}</a>)}
         </nav>

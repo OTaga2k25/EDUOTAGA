@@ -13615,4 +13615,260 @@
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
   }
+,
+  {
+    "id": "food-nutrients",
+    "slug": "food-nutrients",
+    "title": "Food Nutrient Analysis: Tests for Starch, Reducing Sugars, Proteins and Lipids",
+    "subjectId": "human-physiology",
+    "categoryId": "biology",
+    "difficulty": "intermediate",
+    "summary": "Perform four virtual qualitative food tests, compare positive and negative controls, and identify nutrients in fictional unknown extracts.",
+    "theory": "Iodine forms a blue-black complex with starch. Benedict’s reagent can form coloured copper(I) oxide precipitate with reducing sugars after warming. Pure sucrose is non-reducing without hydrolysis. Biuret reagent forms a violet complex with peptide bonds. In the ethanol emulsion test, extracted lipids form a cloudy dispersion when mixed with water. These tests are qualitative; negative results mean not detected, not proof of absolute absence. Samples have idealized fictional compositions. Real reagent handling requires supervised laboratory safety procedures; ethanol is flammable and must not be heated in this workflow.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Prepare",
+        "description": "Select a fresh prepared sample and a test."
+      },
+      {
+        "order": 2,
+        "title": "Compare controls",
+        "description": "Test distilled water and the appropriate positive control."
+      },
+      {
+        "order": 3,
+        "title": "Perform",
+        "description": "Complete the displayed virtual reagent sequence; only Benedict’s uses the virtual water bath."
+      },
+      {
+        "order": 4,
+        "title": "Observe",
+        "description": "Identify the final colour, precipitate or emulsion."
+      },
+      {
+        "order": 5,
+        "title": "Interpret",
+        "description": "Record the appearance and whether the target nutrient was detected."
+      },
+      {
+        "order": 6,
+        "title": "Compare",
+        "description": "Test separate fresh aliquots of unknown extracts and assemble a qualitative report."
+      }
+    ],
+    "observation": "Positive iodine, Benedict’s, Biuret and emulsion results indicate starch, reducing sugars, peptide bonds in protein, and lipids respectively. Unknown extracts are fictional; the tests do not determine exact nutrient quantities. Real samples may show interference and detection limitations.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "A positive iodine test for starch gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Blue-black"
+          },
+          {
+            "id": "b",
+            "text": "Brick-red"
+          },
+          {
+            "id": "c",
+            "text": "Violet"
+          },
+          {
+            "id": "d",
+            "text": "Milky white"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Iodine forms a blue-black complex with starch."
+      },
+      {
+        "id": "q2",
+        "question": "Benedict’s reagent detects:",
+        "options": [
+          {
+            "id": "a",
+            "text": "All carbohydrates"
+          },
+          {
+            "id": "b",
+            "text": "Reducing sugars"
+          },
+          {
+            "id": "c",
+            "text": "Lipids"
+          },
+          {
+            "id": "d",
+            "text": "All proteins"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Reducing sugars react with Benedict’s reagent when warmed."
+      },
+      {
+        "id": "q3",
+        "question": "A positive Biuret test gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Blue"
+          },
+          {
+            "id": "b",
+            "text": "Yellow"
+          },
+          {
+            "id": "c",
+            "text": "Violet"
+          },
+          {
+            "id": "d",
+            "text": "Brick-red"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Biuret reagent gives a violet complex with peptide bonds."
+      },
+      {
+        "id": "q4",
+        "question": "A positive ethanol emulsion test gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Blue-black liquid"
+          },
+          {
+            "id": "b",
+            "text": "Clear liquid"
+          },
+          {
+            "id": "c",
+            "text": "Red precipitate"
+          },
+          {
+            "id": "d",
+            "text": "Milky-white emulsion"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Lipids form a cloudy emulsion when the ethanol extract is mixed with water."
+      },
+      {
+        "id": "q5",
+        "question": "Which test uses the virtual water bath?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Benedict’s"
+          },
+          {
+            "id": "b",
+            "text": "Iodine"
+          },
+          {
+            "id": "c",
+            "text": "Biuret"
+          },
+          {
+            "id": "d",
+            "text": "Ethanol emulsion"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Benedict’s test requires warming; ethanol is flammable and is not heated."
+      },
+      {
+        "id": "q6",
+        "question": "Pure sucrose without hydrolysis gives which Benedict’s result?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Brick-red"
+          },
+          {
+            "id": "b",
+            "text": "Remains blue"
+          },
+          {
+            "id": "c",
+            "text": "Violet"
+          },
+          {
+            "id": "d",
+            "text": "Milky white"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Sucrose is a non-reducing sugar."
+      },
+      {
+        "id": "q7",
+        "question": "What is the purpose of distilled water in these tests?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A positive control for every nutrient"
+          },
+          {
+            "id": "b",
+            "text": "A source of starch"
+          },
+          {
+            "id": "c",
+            "text": "A negative control"
+          },
+          {
+            "id": "d",
+            "text": "A source of protein"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Distilled water contains none of the target nutrients in the ideal model."
+      },
+      {
+        "id": "q8",
+        "question": "A negative test indicates:",
+        "options": [
+          {
+            "id": "a",
+            "text": "The sample has no nutrients of any kind"
+          },
+          {
+            "id": "b",
+            "text": "The sample is unsafe to eat"
+          },
+          {
+            "id": "c",
+            "text": "The target is definitely absent at every concentration"
+          },
+          {
+            "id": "d",
+            "text": "The target was not detected under the test conditions"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Detection depends on concentration, extraction and test conditions."
+      }
+    ],
+    "tags": [
+      "biology",
+      "human-physiology",
+      "biomolecules",
+      "food tests",
+      "iodine",
+      "benedict",
+      "biuret",
+      "lipids",
+      "virtual lab"
+    ],
+    "isNew": true,
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z"
+  }
 ]

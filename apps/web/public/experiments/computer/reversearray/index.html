@@ -54,9 +54,9 @@
     <div style="flex-basis: 100%; height: 1px; background: rgba(255,255,255,0.1); margin: 4px 0;"></div>
     <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
       <span style="font-size: 13px; color: #8f9aa0; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; white-space: nowrap;">Custom Word:</span>
-      <input type="text" id="customWordInput" placeholder="e.g. RACECA..." maxlength="11" style="padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; border: 1px solid #8f9aa0; border-radius: 4px; background: #052330; color: #fff; flex-grow: 1; text-transform: uppercase; min-width: 0;">
+      <input type="text" id="customWordInput" placeholder="e.g. RACECA..." maxlength="11" aria-label="Custom text, 1 to 11 printable ASCII characters, case-sensitive" style="padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; border: 1px solid #8f9aa0; border-radius: 4px; background: #052330; color: #fff; flex-grow: 1; min-width: 0;">
       <button id="btnLoadCustom" class="tab active" style="background: #e0a23c; color: #3a2600; font-weight: bold; padding: 5px 12px; margin: 0; white-space: nowrap;">Load Word</button>
-    </div>
+    </div><p style="font-size:12px;color:inherit;flex-basis:100%">1–11 printable ASCII characters; case matters; outer spaces are ignored.</p>
   </div>
 
   <div class="kicker">Step by Step</div>
@@ -125,6 +125,6 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/reverse-array.js"></script>
+<script src="js/reverse-array.js?v=2"></script>
 </body>
 </html>

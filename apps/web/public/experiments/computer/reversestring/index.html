@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Reverse String — Two-Pointer Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, ">
+<title>Reverse String — Out-of-Place</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="/experiments/shared/viewport-mobile.css?v=1"></head>
+<link rel="stylesheet" href="/experiments/shared/viewport-mobile.css?v=1"><style>body{overflow:auto!important;height:auto!important;display:block!important}#panel{width:100%!important;max-width:850px;margin:auto;overflow:visible!important;height:auto!important;box-sizing:border-box;padding:16px}.tiles{display:flex;flex-wrap:wrap;gap:5px;min-height:48px}.tile{min-width:32px}.cline{white-space:pre-wrap}.cline.active{background:#254e61}#outputText{overflow-wrap:anywhere}</style></head>
 <body>
 <header id="masthead">
   <div class="crest">&#8646;</div>
@@ -18,43 +18,24 @@
   <div class="crest">{ }</div>
 </header>
 
-<div id="viewport">
-  <canvas id="scene"></canvas>
-  <span class="cross tl">+</span><span class="cross tr">+</span>
-  <span class="cross bl">+</span><span class="cross br">+</span>
-  <div id="hudCard">
-    <label>Pointer L &rarr; index</label>
-    <b id="hudL">0</b>
-    <div class="bar"><i id="hudBar"></i></div>
-    <label>Swaps done</label>
-    <b id="hudSwaps" class="sm">0</b>
-  </div>
-  <div id="valve"><span class="dot"></span>new_s += s[i] &mdash; O(N) memory alloc</div>
-  <div id="caption">Out-of-Place Allocation System</div>
-  <div id="hint">drag to rotate &middot; pinch to zoom &middot; 2-finger drag to pan</div>
-  <div class="flabel l" id="flabL" style="opacity:0">L</div>
-  <div class="flabel r" id="flabR" style="opacity:0">R</div>
-</div>
-
 <main id="panel">
   <h2>Out-of-Place Reversal</h2>
   <p class="lede" id="subtitleText">"hello" &rarr; "olleh" &middot; iterate backwards to build a new string</p>
 
 
 
-  <div class="kicker">The Word, Live</div>
-  <div id="stripwrap"></div>
+  <div class="kicker">Original input (unchanged)</div><div class="tiles" id="inputTiles"></div><div class="kicker">New output (grows from left to right)</div><div class="tiles" id="outputTiles"></div><p id="outputText" aria-live="polite"></p><p id="inputStatus" role="status">Up to 11 Unicode code points; case and spaces preserved.</p>
 
   <div id="controls" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
     <button id="btnStep" class="tab active" style="background: #3f9fc4; color: #052330; font-weight: bold;">Step Forward ➔</button>
     <button id="btnPlay" class="tab">Play Auto</button>
     <button id="btnSpeed" class="tab">Speed 1&times;</button>
-    <button id="btnLabels" class="tab active">Labels &#10003;</button>
+    
     <button id="btnReset" class="tab">Restart</button>
     <div style="flex-basis: 100%; height: 1px; background: rgba(255,255,255,0.1); margin: 4px 0;"></div>
     <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
       <span style="font-size: 13px; color: #8f9aa0; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; white-space: nowrap;">Custom Word:</span>
-      <input type="text" id="customWordInput" placeholder="e.g. RACECA..." maxlength="11" style="padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; border: 1px solid #8f9aa0; border-radius: 4px; background: #052330; color: #fff; flex-grow: 1; text-transform: uppercase; min-width: 0;">
+      <input type="text" id="customWordInput" placeholder="e.g. RACECA..." maxlength="22" style="padding: 6px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; border: 1px solid #8f9aa0; border-radius: 4px; background: #052330; color: #fff; flex-grow: 1; min-width: 0;">
       <button id="btnLoadCustom" class="tab active" style="background: #e0a23c; color: #3a2600; font-weight: bold; padding: 5px 12px; margin: 0; white-space: nowrap;">Load Word</button>
     </div>
   </div>
@@ -121,10 +102,9 @@
     <p id="quizFeedback3" style="margin-top: 10px; margin-bottom: 0; font-weight: 600; min-height: 20px; font-size: 13px;"></p>
   </div>
 
-  <footer>Virtual algorithms lab &middot; three.js &middot; O(N) extra memory allocated <span class="otaga-credit" style="display:inline-block;white-space:normal;">· Developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;">OTAGA (otaga.in)</a></span></footer>
+  <footer>Virtual algorithms lab &middot; O(N) extra memory allocated <span class="otaga-credit" style="display:inline-block;white-space:normal;">· Developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;">OTAGA (otaga.in)</a></span></footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/reverse-string.js"></script>
+<script src="js/reverse-string.js?v=2"></script>
 </body>
 </html>

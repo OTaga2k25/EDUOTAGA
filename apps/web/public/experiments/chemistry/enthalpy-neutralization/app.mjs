@@ -4,15 +4,15 @@ const draw=(p,t,a,v)=>{const e=document.createElementNS(NS,t);for(const [k,x] of
 const num=id=>$(id).value.trim()===''?NaN:Number($(id).value),fmt=(v,d=1)=>v.toFixed(d);
 const settings=['acid','base','va','vb','ca','cb','t0','cal'];
 let s,time=0,active=false,started=false,complete=false,frameId=null,last=null,rows=[],trial=0;
-for(let i=0;i<=60;i+=5){let y=200-i*2.9;draw($('ticks'),'line',{x1:163,x2:i%10===0?172:168,y1:y,y2:y,stroke:'#e4f0f4'});if(i%10===0)draw($('ticks'),'text',{x:174,y:y+3,'font-size':9,fill:'#e4f0f4'},i);}
+for(let i=0;i<=60;i+=5){let y=210-i*2.9;draw($('ticks'),'line',{x1:163,x2:i%10===0?172:168,y1:y,y2:y,stroke:'#e4f0f4'});if(i%10===0)draw($('ticks'),'text',{x:174,y:y+3,'font-size':9,fill:'#e4f0f4'},i);}
 for(const [id,x] of [['acidTicks',89],['baseTicks',300]])for(let i=0;i<=75;i+=5){const y=217-i*1.35;draw($(id),'line',{x1:x-6,x2:x,y1:y,y2:y,stroke:'#4b6774'});if(i%25===0)draw($(id),'text',{x:x+2,y:y+3,'font-size':8,fill:'#e0edf1'},i);}
 function cancel(){if(frameId!==null)cancelAnimationFrame(frameId);frameId=null;last=null;}
 function reset(){cancel();s=M.setup($('acid').value,$('base').value,...settings.slice(2).map(num));trial++;time=0;active=started=complete=false;for(const id of ['initial','final','moles','heat','enthalpy'])$(id).value='';$('feedback').textContent='';$('status').textContent='Read initial temperature before mixing.';render();table();}
 function render(){const T=M.reading(M.temperature(s,time)),frac=started?Math.min(1,time/10):0;
  $('pair').textContent=s.acid+' + '+s.base;$('clock').textContent=fmt(time)+' s';$('phase').textContent=complete?'Equilibrium':active?'Mixing':started?'Paused':'Ready';
- $('tempRead').textContent=fmt(T)+' °C';$('calRead').textContent=s.cal+' J/K';$('mercury').setAttribute('y',200-T*2.9);$('mercury').setAttribute('height',T*2.9);
+ $('tempRead').textContent=fmt(T)+' °C';$('calRead').textContent=s.cal+' J/K';$('mercury').setAttribute('y',210-T*2.9);$('mercury').setAttribute('height',T*2.9);
  for(const [id,v] of [['acidFill',s.va],['baseFill',s.vb]]){$(id).setAttribute('y',217-v*1.35*(1-frac));$(id).setAttribute('height',v*1.35*(1-frac));}
- const height=(s.va+s.vb)/150*108*frac;$('solution').setAttribute('y',238-height);$('solution').setAttribute('height',height);$('surface').setAttribute('cy',238-height);$('surface').setAttribute('visibility',height>0?'visible':'hidden');
+ const height=(s.va+s.vb)/150*114*frac;$('solution').setAttribute('y',238-height);$('solution').setAttribute('height',height);$('surface').setAttribute('cy',238-height);$('surface').setAttribute('visibility',height>0?'visible':'hidden');
  $('stirrer').setAttribute('transform',active?'translate('+Math.sin(time*7)*2+' 0)':'translate(0 0)');
  for(const id of settings)$(id).disabled=started;
  $('initial').disabled=started;$('mix').disabled=started;$('pause').disabled=!started||complete;$('pause').textContent=active?'Pause mixing':'Resume mixing';

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChristmasHat, ChristmasLights, ChristmasSidebarArt } from '@/components/dashboard/christmas-theme';
+import { ChristmasHat, ChristmasLights, ChristmasSidebarArt, useChristmasTheme } from '@/components/dashboard/christmas-theme';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SearchResultItem } from '@eduotaga/types';
@@ -34,6 +34,7 @@ const MAIN_NAV_ITEMS = [
 
 export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
+  const christmas = useChristmasTheme();
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -95,7 +96,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="relative flex h-16 items-center gap-3 border-b-2 border-black dark:border-white px-5">
+        <div className={`relative flex shrink-0 items-center gap-3 border-b-2 border-black dark:border-white px-5 ${christmas ? 'h-20 pt-4' : 'h-16'}`}>
           <ChristmasLights />
           <div className="relative shrink-0"><ChristmasHat />
           <img src="/logo-light.png" alt="edUOtaga Logo" width="150" height="48" className="block dark:hidden h-12 w-auto object-contain" />

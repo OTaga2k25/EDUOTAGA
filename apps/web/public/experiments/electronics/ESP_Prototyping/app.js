@@ -873,7 +873,8 @@ function validate() {
     if (pw && (n.hasGnd || n.hasBatN)) add("error", null, "Short circuit: power is wired to ground", "One net joins " + nm + ". Remove the jumper that bridges them.");
     if ((n.has3v3 && n.hasVin) || (n.hasBatP && (n.has3v3 || n.hasVin))) add("error", null, "Two different supplies are tied together", nm + ". Keep 3V3, VIN and the battery on separate nets.");
     if (n.gpios.length > 1) add("error", null, `GPIO ${n.gpios.join(" and GPIO ")} are shorted together`, "Each signal needs its own GPIO.");
-    if (n.gpios.length && (pw || n.hasGnd)) add("error", null, `GPIO ${n.gpios[0]} is wired straight to ${n.hasGnd ? "GND" : "a supply"}`, "A pin driven HIGH into GND (or LOW into 3V3) can burn out. Wire it to a part instead.");
+    if (n.gpios.some(g => !INPUT_ONLY.has(g)) && (pw || n.hasGnd)) add("error", null, `GPIO ${n.gpios[0]} is wired straight to ${n.hasGnd ? "GND" : "a supply"}`, "A pin driven HIGH into GND (or LOW into 3V3) can burn out. Wire it to a part instead.");
+    if (n.gpios.some(g => INPUT_ONLY.has(g)) && (n.hasVin || n.hasBatP)) add("error", null, "Input-only GPIO connected to an excessive supply voltage", "Use a compatible 3.3 V signal.");
     if (n.hasEn && n.keys.length > 1) add("warn", null, "Something is wired to EN", "EN is the reset line. Pulling it low resets the chip.");
     const sig = n.metas.filter(m => m.c.type !== "esp32" && ["din", "dout", "analog", "io"].includes(m.kind));
     if (n.gpios.length === 1 && sig.length > 1) add("warn", null, `GPIO ${n.gpios[0]} is shared by ${sig.map(m => m.c.name + " " + m.pin).join(" and ")}`, "Give each part its own pin unless you know they can share it.");
@@ -908,8 +909,8 @@ function validate() {
           if (!(g in ADC1) && !(g in ADC2)) add("error", c, `GPIO ${g} has no ADC`, `${label} is analog. Use GPIO 32–39.`);
           else if (g in ADC2 && wifi) add("error", c, `${label} is on ADC2 (GPIO ${g}) while Wi-Fi is on`, "ADC2 is shared with the radio and returns nothing. Move it to GPIO 32–39.");
           else if (g in ADC2) add("info", c, `${label} uses ADC2 (GPIO ${g})`, "Works now, fails the day you turn Wi-Fi on. GPIO 32–39 is safer.");
-          if ((t.out5v || c.type === "pot" || c.type === "ldr") && c.vcc >= 5 && !c.props.divider && !(tr && tr.via))
-            add("error", c, `${label} can output ${c.type === "turb" ? "4.5" : "5"} V into a 3.3 V pin`, t.out5v ? "Turn on the voltage divider for this part (inspector)." : "Power it from 3V3 instead of VIN.");
+          if ((t.out5v || c.type === "pot" || c.type === "ldr") && c.vcc >= 5 && !protectionValid(tr, 'analog', c.vcc))
+            add("error", c, `${label} can output ${c.type === "turb" ? "4.5" : "5"} V into a 3.3 V pin`, "Use an explicitly wired, grounded voltage divider for a 5 V analog source, or power a compatible sensor from 3V3.");
           break;
         case "din":
           if (lone) { add("error", c, `${label} isn't connected`, "Wire it to an output-capable GPIO."); break; }
@@ -921,7 +922,7 @@ function validate() {
         case "dout":
           if (lone) { add("error", c, `${label} isn't connected`, "Wire it to a GPIO input."); break; }
           if (g == null) { add("error", c, `${label} isn't on a GPIO`, "The ESP32 needs to read this pin."); break; }
-          if ((c.type === "sonar" || c.type === "jsn") && c.vcc >= 5 && !c.props.divider && !(tr && tr.via)) add("error", c, `${label} sends 5 V into GPIO ${g}`, "Turn on the 1 kΩ / 2 kΩ divider in the inspector.");
+          if ((c.type === "sonar" || c.type === "jsn") && c.vcc >= 5 && !protectionValid(tr, 'dout', c.vcc)) add("error", c, `${label} sends 5 V into GPIO ${g}`, "Wire a grounded voltage divider or correctly powered compatible level shifter. A checkbox alone is not physical wiring.");
           if (c.type === "button" && INPUT_ONLY.has(g) && !hasPullup(tr.n)) add("warn", c, `GPIO ${g} has no internal pull-up`, "Add a 10 kΩ pull-up to 3V3, or use another pin.");
           if (g === 12) add("warn", c, `${label} is on GPIO 12`, "If it pulls GPIO 12 high at reset, the flash voltage is wrong and the board won't boot.");
           if (g === 1 || g === 3) add("warn", c, `${label} is on GPIO ${g} (USB serial)`, "It will garble the serial monitor.");
@@ -1017,9 +1018,20 @@ function trace(key) {
     const f = PAIR[m.kind];
     if (!f || m.c.id + ":" + m.pin === key) continue;
     const other = nets.of(m.c.id + ":" + f(m.pin));
-    if (other && other.gpios.length) return { g: other.gpios[0], via: m.c, n: other };
+    if (other && other.gpios.length) return { g: other.gpios[0], via: m.c, viaKind: m.kind, n: other };
   }
   return null;
+}
+// Only a physically connected, correctly powered protection stage counts.
+function protectionValid(tr, inputKind, sourceVoltage) {
+  if (!tr || !tr.via || sourceVoltage > 5) return false;
+  const c = tr.via, get = pin => nets.of(c.id + ":" + pin);
+  const ground = get("GND");
+  if (!ground || !ground.hasGnd || ground.hasVin || ground.has3v3 || ground.hasBatP) return false;
+  if (c.type === "divider") return tr.viaKind === "divin" && !tr.n.hasVin && !tr.n.hasBatP && !tr.n.has3v3;
+  if (c.type !== "shifter" || inputKind !== "dout" || tr.viaKind !== "hvx") return false;
+  const lv=get("LV"), hv=get("HV");
+  return !!lv && !!hv && lv.has3v3 && !lv.hasVin && !lv.hasBatP && hv.hasVin && !hv.has3v3 && !hv.hasBatP && !tr.n.hasVin && !tr.n.hasBatP;
 }
 function hasPullup(n) { return !!n && n.metas.some(m => m.kind === "res" && nets.of(m.c.id + ":" + (m.pin === "A" ? "B" : "A")).has3v3); }
 function gpioOf(c, pin) { const t = trace(c.id + ":" + pin); return t ? t.g : null; }
@@ -1237,7 +1249,7 @@ function generateCode() {
   const inc = new Set(), glob = [], setup = [], loop = [], outs = [], prints = [], defs = [];
   const fnBlocks = new Set();
   const wired = c => Object.keys(c.pins).some(p => nets.of(c.id + ":" + p).keys.length > 1);
-  const errs = state.showChecks ? issues.filter(i => i.sev === "error") : [];
+  const errs = issues.filter(i => i.sev === "error");
   const PN = (c, pin) => (c.name + "_" + pin).toUpperCase().replace(/[^A-Z0-9_]/g, "") + "_PIN";
   const pinDef = (c, pin, note) => { const g = gpioOf(c, pin); if (g == null) return false; defs.push(`const int ${PN(c, pin)} = ${g};${" ".repeat(Math.max(1, 26 - PN(c, pin).length - String(g).length))}// ${note}`); return true; };
   let i2cStarted = false;
@@ -1494,11 +1506,11 @@ function renderInspector() {
   const pct = v => Math.round(v * 100) + "%";
   if (c.type === "pot") controls += slider("value", "Knob position", 0, 1, 0.01, v => Math.round(v * 3300) + " mV");
   if (c.type === "button") controls += check("pressed", "Pressed (you can also click the red cap)") + check("leak", "Acts as the leak switch: pressing it stops every thruster");
-  if (c.type === "sonar") controls += check("divider", "1 kΩ / 2 kΩ divider on ECHO (5 V → 3.3 V)") +
+  if (c.type === "sonar") controls += check("divider", "Illustrative divider setting (wire the physical divider separately)") +
     `<label class="field"><span>Mounting</span><select id="p-mount" data-prop="mount"><option value="upright" ${p.mount === "upright" ? "selected" : ""}>Upright: beam parallel to the ground (real use)</option><option value="flat" ${p.mount !== "upright" ? "selected" : ""}>Flat on the mat: beam points at the ceiling</option></select></label>` +
     `<label class="field"><span>Distance comes from</span><select id="p-range" data-prop="range"><option value="obstacle" ${p.range === "obstacle" ? "selected" : ""}>Obstacle blocks in the beam</option><option value="slider" ${p.range !== "obstacle" ? "selected" : ""}>World tab slider</option></select></label>` +
     (p.range === "obstacle" ? `<p class="muted" style="margin:4px 0 0">Add an <b>Obstacle block</b> from the parts bin and drag it in front of the sensor. The beam is 15° wide; ${p.mount === "upright" ? "rotate with <span class=\"kbd\">R</span> to aim it." : "flat on the mat it only sees the ceiling: set it upright."}</p>` : "");
-  if (c.type === "turb") controls += check("divider", "Voltage divider on AO (4.5 V → 3 V)");
+  if (c.type === "turb") controls += check("divider", "Illustrative divider setting (wire the physical divider separately)");
   if (API.ext.controls[c.type]) controls += API.ext.controls[c.type](c, { slider, check, pct });
   if (c.type === "resistor") controls += `<label class="field"><span>Value</span><select id="p-ohms" data-prop="ohms">${Object.keys(RES_BANDS).map(o => `<option value="${o}" ${+c.props.ohms === +o ? "selected" : ""}>${ohmsText(+o)} · ${{ 220: "LED current limit", 1000: "divider top", 2000: "divider bottom", 4700: "1-Wire / I²C pull-up", 10000: "button pull-up" }[o]}</option>`).join("")}</select></label>`;
   if (t.act && !t.noDrive) {

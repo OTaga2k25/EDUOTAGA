@@ -1,7 +1,7 @@
 // Ideal isolated rigid sphere in a Newtonian liquid; SI internally.
 export const G=9.81, STEEL=7850, FLUID=1260, MARKS=[.40,.65,.90], TUBE_D=.08;
 export const TEMPS={20:1.49,25:.945,30:.612}; // illustrative glycerol properties, not a calibration standard
-export const DIAMETERS=[1,1.5,2,2.5,3];
+export const DIAMETERS=[1,1.25,2,2.35,3];
 export function setup(diameterMm,temp){
   if(!DIAMETERS.includes(diameterMm)||!Object.hasOwn(TEMPS,temp))throw Error('Unsupported conditions');
   const d=diameterMm/1000, eta=TEMPS[temp], volume=Math.PI*d**3/6, mass=STEEL*volume;

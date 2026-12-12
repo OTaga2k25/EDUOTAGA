@@ -27,6 +27,11 @@ export default function HomeScreen() {
   const continueExperiment =
     experiments?.find((experiment) => experiment.slug === lastOpenedSlug) ?? experiments?.[0];
   const popular = experiments?.slice(0, 4) ?? [];
+  const resumed = Boolean(lastOpenedSlug && experiments?.some((experiment) => experiment.slug === lastOpenedSlug));
+  const labCount = (categoryId: string) => {
+    const n = experiments?.filter((experiment) => experiment.categoryId === categoryId).length ?? 0;
+    return `${n} ${n === 1 ? 'lab' : 'labs'}`;
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
@@ -76,7 +81,7 @@ export default function HomeScreen() {
         {isPending || !isLastOpenedLoaded ? (
           <ActivityIndicator color={theme.colors.primary} />
         ) : (
-          continueExperiment && <ContinueLearningCard experiment={continueExperiment} />
+          continueExperiment && <ContinueLearningCard experiment={continueExperiment} resumed={resumed} />
         )}
       </View>
 
@@ -93,11 +98,14 @@ export default function HomeScreen() {
             { name: 'Electronics', icon: 'hardware-chip', bg: '#86efac', categoryId: 'electronics' },
           ].map(sub => (
             <Link key={sub.name} href={{ pathname: '/experiments', params: { categoryId: sub.categoryId } }} asChild>
-              <Pressable style={{ width: '23%', alignItems: 'center', gap: 8 }}>
+              <Pressable accessibilityLabel={experiments ? `${sub.name}, ${labCount(sub.categoryId)}` : sub.name} style={{ width: '23%', alignItems: 'center', gap: 8 }}>
                 <View style={{ backgroundColor: sub.bg, width: '100%', aspectRatio: 1, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, alignItems: 'center', justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
                   <Ionicons name={sub.icon as any} size={32} color={theme.colors.foreground} />
                 </View>
-                <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: theme.colors.foreground }}>{sub.name}</Text>
+                <View style={{ alignItems: 'center' }}>
+                  <Text style={{ fontSize: 11, fontWeight: '700', textAlign: 'center', color: theme.colors.foreground }}>{sub.name}</Text>
+                  {experiments && <Text style={{ fontSize: 10, fontWeight: '600', textAlign: 'center', color: theme.colors.muted }}>{labCount(sub.categoryId)}</Text>}
+                </View>
               </Pressable>
             </Link>
           ))}

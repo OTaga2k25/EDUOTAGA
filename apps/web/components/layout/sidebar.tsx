@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ChristmasHat, ChristmasLights } from '@/components/dashboard/christmas-theme';
+import { ChristmasHat, ChristmasLights, ChristmasSidebarArt } from '@/components/dashboard/christmas-theme';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { SearchResultItem } from '@eduotaga/types';
@@ -161,6 +161,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         </nav>
 
         <div className="p-4">
+          {pathname === '/' && <ChristmasSidebarArt />}
           <div className="neo-card-no-hover bg-neo-purple dark:bg-neo-purple dark:text-black p-4 text-center">
             <h3 className="font-bold text-sm">Open Source</h3>
             <p className="mt-1 text-[11px] font-medium">

@@ -97,6 +97,7 @@ if (typeof document !== 'undefined') {
     var PIVOT = { x: 310, y: 80 };
     var CONTACT = { 1: { x: 240, y: 45 }, 2: { x: 240, y: 115 } };
 
+    var recordSequence = 0;
     var state = {
       rh: 2,
       x: 450,
@@ -177,6 +178,7 @@ if (typeof document !== 'undefined') {
 
     function record() {
       var c = current();
+      if (c.v > c.vw || c.v < 0) { say('err', 'No balance point exists on this wire at the selected gradient.'); render(); return; }
       if (Math.abs(c.defl) >= Pot.NULL_TOL) {
         say('err', 'The galvanometer is not at zero (' + fmt(c.defl, 1) + ' div). Fine-tune the jockey and try again.');
         render(); return;
@@ -188,6 +190,7 @@ if (typeof document !== 'undefined') {
         state.rows.sort(function (a, b) { return a.rh - b.rh; });
       }
       if (state.which === 1) row.l1 = state.x; else row.l2 = state.x;
+      row.recordedAt = ++recordSequence;
       state.revealed = false;
       var other = state.which === 1 ? 2 : 1;
       if (row.l1 !== null && row.l2 !== null) {
@@ -212,7 +215,7 @@ if (typeof document !== 'undefined') {
     $('keyE2').addEventListener('click', function () { setWhich(2); });
     $('recordBtn').addEventListener('click', record);
 
-    $('delLast').addEventListener('click', function () { state.rows.pop(); state.revealed = false; state.msg = null; render(); });
+    $('delLast').addEventListener('click', function () { if (state.rows.length) { var newest = state.rows.reduce(function (a, b) { return a.recordedAt > b.recordedAt ? a : b; }); state.rows.splice(state.rows.indexOf(newest), 1); } state.revealed = false; state.msg = null; render(); });
     $('resetAll').addEventListener('click', function () {
       state.rows = []; state.revealed = false; say('warn', 'Readings cleared.'); render();
     });
@@ -270,7 +273,7 @@ if (typeof document !== 'undefined') {
       tag.setAttribute('x', Pot.clamp(px, 90, 810));
       tag.textContent = fmt(state.x, 1) + ' cm';
       $('needle').setAttribute('transform', 'rotate(' + (c.defl * 1.5) + ' ' + GAL.x + ' ' + GAL.y + ')');
-      var atNull = Math.abs(c.defl) < Pot.NULL_TOL;
+      var atNull = c.v <= c.vw && c.v >= 0 && Math.abs(c.defl) < Pot.NULL_TOL;
       var galHint = $('galHint');
       $('galCircle').setAttribute('class', 'gal' + (atNull ? ' null' : ''));
       galHint.setAttribute('class', 'lbl galhint' + (atNull ? ' null' : ''));

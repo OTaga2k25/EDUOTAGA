@@ -21,6 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/christmas-exam-revision'), changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/experiments'), lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/help'), changeFrequency: 'monthly', priority: 0.3 },
+    { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.4 },
+    { url: absoluteUrl('/legal'), changeFrequency: 'yearly', priority: 0.2 },
+    { url: absoluteUrl('/terms'), changeFrequency: 'yearly', priority: 0.2 },
+    { url: absoluteUrl('/licenses'), changeFrequency: 'yearly', priority: 0.2 },
     { url: absoluteUrl('/privacy'), changeFrequency: 'yearly', priority: 0.2 },
   ];
 

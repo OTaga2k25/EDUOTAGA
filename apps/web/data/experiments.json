@@ -14119,5 +14119,306 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "probability-lab",
+    "slug": "probability-lab",
+    "title": "Probability Lab: Coins & Dice",
+    "subjectId": "probability-statistics",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "summary": "Toss coins and roll dice thousands of times to see how experimental probability compares with theoretical probability.",
+    "theory": "A **random experiment** has outcomes that cannot be predicted exactly, such as tossing a coin or rolling a die. The set of all possible outcomes is the **sample space S**, and an **event E** is a set of outcomes from S.\n\nWhen all outcomes are **equally likely**, the **theoretical (classical) probability** is **P(E) = n(E) ÷ n(S)**. For a fair die, the event \"even number\" is {2, 4, 6}, so P(E) = 3/6 = 1/2. Every probability lies between 0 and 1, the probabilities of all outcomes add up to 1, and **P(not E) = 1 − P(E)**.\n\nWhen the experiment is repeated n times and E happens f times, the **experimental (empirical) probability** is **f ÷ n**. It changes from one set of trials to the next.\n\nWith **two dice** there are 6 × 6 = **36 equally likely ordered pairs**; (2, 5) and (5, 2) are different outcomes. The sums 2 to 12 are **not** equally likely: a sum of 7 can happen in 6 ways, so P(sum = 7) = 6/36 = 1/6, while a sum of 12 happens only as (6, 6), so P(sum = 12) = 1/36.\n\nAs the number of trials grows, f ÷ n usually settles closer to P(E) (the **law of large numbers**). Its typical spread around p is about ±2√(p(1 − p)/n), which shrinks as n grows, but f ÷ n is never guaranteed to equal P(E) exactly. Each trial is independent: after several heads in a row, the probability of a head on the next toss of a fair coin is still 1/2.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose the random experiment",
+        "description": "Select one coin, one die or two dice, and write down the sample space S."
+      },
+      {
+        "order": 2,
+        "title": "Choose an event",
+        "description": "Pick an event E, list its favourable outcomes and calculate the theoretical probability P(E) = n(E) ÷ n(S)."
+      },
+      {
+        "order": 3,
+        "title": "Perform a few trials",
+        "description": "Use ×1 and ×10 to perform about 10 trials and watch how unsteady f ÷ n is for small n."
+      },
+      {
+        "order": 4,
+        "title": "Record observations",
+        "description": "Enter the number of times E happened (f) and calculate f ÷ n to 3 decimal places. Record the observation."
+      },
+      {
+        "order": 5,
+        "title": "Increase the number of trials",
+        "description": "Perform trials until n reaches about 100, then 1000 and more, recording an observation at each stage."
+      },
+      {
+        "order": 6,
+        "title": "Compare and conclude",
+        "description": "Compare f ÷ n with P(E) in the table and on the running relative frequency graph. Repeat with a new run or a different event."
+      }
+    ],
+    "observation": "For a small number of trials, f ÷ n can be far from P(E) and changes a lot from trial to trial. As n grows, the running relative frequency usually settles inside the shaded band around P(E) and the difference |f ÷ n − P(E)| tends to become small, although it does not shrink at every step and differs between runs. With two dice, the bar for a sum of 7 is the tallest and the bars form a triangular pattern, while sums of 2 and 12 are the rarest. Results are simulated with ideal fair coins and dice.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "A coin is tossed 50 times and lands heads 28 times. The experimental probability of getting a head is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0.50"
+          },
+          {
+            "id": "b",
+            "text": "0.56"
+          },
+          {
+            "id": "c",
+            "text": "0.28"
+          },
+          {
+            "id": "d",
+            "text": "0.44"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Experimental probability = f ÷ n = 28 ÷ 50 = 0.56. The theoretical probability for a fair coin is 0.5, and an experiment need not give exactly that value."
+      },
+      {
+        "id": "q2",
+        "question": "A fair die is rolled once. The probability of getting an even number is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/6"
+          },
+          {
+            "id": "b",
+            "text": "1/3"
+          },
+          {
+            "id": "c",
+            "text": "1/2"
+          },
+          {
+            "id": "d",
+            "text": "2/3"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The favourable outcomes are {2, 4, 6}, so P(E) = 3/6 = 1/2."
+      },
+      {
+        "id": "q3",
+        "question": "How many equally likely outcomes are in the sample space when two dice are rolled together?",
+        "options": [
+          {
+            "id": "a",
+            "text": "12"
+          },
+          {
+            "id": "b",
+            "text": "11"
+          },
+          {
+            "id": "c",
+            "text": "36"
+          },
+          {
+            "id": "d",
+            "text": "21"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Each die has 6 faces, giving 6 × 6 = 36 ordered pairs such as (1, 2) and (2, 1). There are only 11 possible sums, but they are not equally likely."
+      },
+      {
+        "id": "q4",
+        "question": "When two fair dice are rolled, which sum is the most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "7"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "6 and 8 are both more likely than 7"
+          },
+          {
+            "id": "d",
+            "text": "All sums are equally likely"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "A sum of 7 can be made in 6 ways: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1). Sums of 6 and 8 can each be made in only 5 ways."
+      },
+      {
+        "id": "q5",
+        "question": "The probability of getting a sum of 7 with two fair dice is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/11"
+          },
+          {
+            "id": "b",
+            "text": "1/6"
+          },
+          {
+            "id": "c",
+            "text": "7/36"
+          },
+          {
+            "id": "d",
+            "text": "1/12"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Six of the 36 equally likely outcomes give a sum of 7, so P = 6/36 = 1/6. The value 1/11 wrongly treats the 11 sums as equally likely."
+      },
+      {
+        "id": "q6",
+        "question": "A fair coin has landed heads 5 times in a row. The probability of a head on the next toss is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Exactly 1/2"
+          },
+          {
+            "id": "b",
+            "text": "Less than 1/2, because a tail is due"
+          },
+          {
+            "id": "c",
+            "text": "More than 1/2, because heads are on a streak"
+          },
+          {
+            "id": "d",
+            "text": "1/32"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Tosses of a fair coin are independent, so the next toss still has P(head) = 1/2. The value 1/32 = (1/2)⁵ is the probability of getting five heads in a row before they are tossed."
+      },
+      {
+        "id": "q7",
+        "question": "As the number of trials increases, the experimental probability of an event usually:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Becomes exactly equal to the theoretical probability"
+          },
+          {
+            "id": "b",
+            "text": "Moves further away from the theoretical probability"
+          },
+          {
+            "id": "c",
+            "text": "Settles closer to the theoretical probability, but can still differ from it"
+          },
+          {
+            "id": "d",
+            "text": "Stops changing after 100 trials"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "By the law of large numbers, f ÷ n tends to settle near P(E) as n grows, but random variation means it is not guaranteed to match exactly."
+      },
+      {
+        "id": "q8",
+        "question": "If the probability of an event E is 1/3, the probability of \"not E\" is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "1/3"
+          },
+          {
+            "id": "b",
+            "text": "1"
+          },
+          {
+            "id": "c",
+            "text": "0"
+          },
+          {
+            "id": "d",
+            "text": "2/3"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "P(not E) = 1 − P(E) = 1 − 1/3 = 2/3."
+      },
+      {
+        "id": "q9",
+        "question": "A fair die is rolled 600 times. About how many sixes would you expect?",
+        "options": [
+          {
+            "id": "a",
+            "text": "60"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "600"
+          },
+          {
+            "id": "d",
+            "text": "100"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Expected number = n × P(6) = 600 × 1/6 = 100. The actual count in an experiment will usually be close to 100, but not exactly 100."
+      },
+      {
+        "id": "q10",
+        "question": "Two fair dice are rolled. The probability that the sum is greater than 8 is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "5/18"
+          },
+          {
+            "id": "b",
+            "text": "1/4"
+          },
+          {
+            "id": "c",
+            "text": "4/11"
+          },
+          {
+            "id": "d",
+            "text": "1/3"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Sums of 9, 10, 11 and 12 can be made in 4 + 3 + 2 + 1 = 10 ways, so P = 10/36 = 5/18. The value 4/11 wrongly treats the sums as equally likely."
+      }
+    ],
+    "tags": [
+      "probability",
+      "statistics",
+      "coin",
+      "dice",
+      "sample space",
+      "experimental probability",
+      "law of large numbers",
+      "mathematics"
+    ],
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

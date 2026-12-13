@@ -1,29 +1,29 @@
 import Link from 'next/link';
-import { SITE_NAME } from '@eduotaga/constants';
+import { SITE_NAME, LEARNING_NOTICE } from '@eduotaga/constants';
 
 export function Footer() {
   return (
-    <footer className="mt-12 sm:mt-24 border-t-2 border-black dark:border-white bg-neo-yellow/20 dark:bg-neo-yellow/10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex flex-col gap-1">
-          <p className="font-black text-xl text-foreground tracking-tight">{SITE_NAME}</p>
-          <p className="text-sm font-bold text-foreground/80">
-            © {new Date().getFullYear()} Open-source virtual laboratory platform.
-          </p>
-          <p className="text-sm font-bold text-foreground/80">
-            Developed by{' '}
-            <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" className="font-black underline underline-offset-4 hover:text-neo-blue transition-colors">
-              OTAGA (otaga.in)
-            </a>
-          </p>
+    <footer className="mt-12 border-t-2 border-black bg-neo-yellow/20 dark:border-white dark:bg-neo-yellow/10 sm:mt-24">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="grid gap-6 sm:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="min-w-0">
+            <p className="text-xl font-black tracking-tight">{SITE_NAME}</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-foreground/80">Independent virtual labs for students, developed by <a href="https://otaga.in/" target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">OTAGA (otaga.in)</a>.</p>
+          </div>
+          <nav aria-label="Explore" className="flex flex-col items-start gap-2 text-sm">
+            <h2 className="font-black">Explore</h2>
+            <Link href="/subjects" className="py-1 hover:underline">Subjects</Link>
+            <Link href="/experiments" className="py-1 hover:underline">Experiments</Link>
+            <Link href="/help" className="py-1 hover:underline">Help &amp; support</Link>
+          </nav>
+          <nav aria-label="Information and policies" className="flex flex-col items-start gap-2 text-sm">
+            <h2 className="font-black">Information</h2>
+            {([['/about','About EDUOTAGA'],['/privacy','Privacy Policy'],['/legal','Legal Disclaimer'],['/terms','Terms of Use'],['/licenses','Open-source licences']] as const).map(([href,label])=><Link key={href} href={href} className="py-1 hover:underline">{label}</Link>)}
+          </nav>
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-3 font-bold text-foreground">
-          <Link href="/subjects" className="hover:underline hover:text-neo-blue transition-colors">
-            Subjects
-          </Link>
-          <Link href="/experiments" className="hover:underline hover:text-neo-blue transition-colors">
-            Experiments
-          </Link>
+        <div className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-foreground/75">
+          <p>{LEARNING_NOTICE}</p>
+          <p className="mt-2">© {new Date().getFullYear()} EDUOTAGA contributors.</p>
         </div>
       </div>
     </footer>

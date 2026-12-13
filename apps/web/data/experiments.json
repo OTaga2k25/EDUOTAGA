@@ -14420,5 +14420,307 @@
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
     "updatedAt": "2026-12-13T00:00:00.000Z"
+  },
+  {
+    "id": "conic-sections",
+    "slug": "conic-sections",
+    "title": "Conic Sections: Cutting a Cone",
+    "subjectId": "coordinate-geometry",
+    "categoryId": "mathematics",
+    "difficulty": "intermediate",
+    "summary": "Cut a double cone with a plane to obtain a circle, ellipse, parabola or hyperbola, and relate the curve and its eccentricity to the angle of the cut.",
+    "theory": "A **double right circular cone** is formed by rotating a line (the **generator**) about a fixed line (the **axis**) that it meets at the **vertex**. The constant angle between the generator and the axis is the **semi-vertical angle α**. The two parts of the cone on either side of the vertex are called **nappes**.\n\nThe curves obtained by cutting the cone with a plane are the **conic sections**. If **β** is the angle between the cutting plane and the axis, and the plane does **not** pass through the vertex:\n\n- **β = 90°** (plane perpendicular to the axis): a **circle**.\n- **α < β < 90°**: an **ellipse**.\n- **β = α** (plane parallel to a generator): a **parabola**.\n- **0° ≤ β < α**: a **hyperbola**, the only conic that cuts **both nappes**.\n\nIf the plane passes through the vertex the section is **degenerate**: a **point** when α < β ≤ 90°, a **straight line** (a generator) when β = α, and a **pair of intersecting straight lines** when 0° ≤ β < α.\n\nEvery conic (except the circle) is the set of points whose distance from a fixed point, the **focus**, is a constant multiple **e** of the distance from a fixed line, the **directrix**. This constant is the **eccentricity**, and for a cut at angle β it is **e = cos β ÷ cos α**. So e = 0 for a circle, 0 < e < 1 for an ellipse, e = 1 for a parabola and e > 1 for a hyperbola. For an ellipse the sum of the distances from the two foci is constant (2a); for a hyperbola their difference is constant (2a).",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose the cone",
+        "description": "Set the semi-vertical angle α of the double cone."
+      },
+      {
+        "order": 2,
+        "title": "Set the cutting plane",
+        "description": "Set the angle β between the plane and the axis, and the plane’s distance from the vertex. Rotate the view to see the cut clearly."
+      },
+      {
+        "order": 3,
+        "title": "Observe the section",
+        "description": "Look at the curve on the cone and at its true shape in the cutting plane, with its focus or foci."
+      },
+      {
+        "order": 4,
+        "title": "Name the conic and find e",
+        "description": "Compare β with α, name the section and calculate e = cos β ÷ cos α to 2 decimal places. Record the observation."
+      },
+      {
+        "order": 5,
+        "title": "Obtain every conic",
+        "description": "Change β to obtain a circle, an ellipse, a parabola and a hyperbola, recording each one."
+      },
+      {
+        "order": 6,
+        "title": "Pass the plane through the vertex",
+        "description": "Set the distance to zero and record the degenerate sections for β greater than, equal to and less than α. Compare your points with the graph of e against β."
+      }
+    ],
+    "observation": "With the plane perpendicular to the axis the section is a circle. Tilting the plane so that β is between α and 90° gives an ellipse that becomes longer as β approaches α. At β = α the curve opens out into a parabola, and for β less than α the plane cuts both nappes, giving the two branches of a hyperbola. The recorded eccentricities lie on the curve e = cos β ÷ cos α, crossing e = 1 exactly at β = α. Passing the plane through the vertex gives a point, a single line or a pair of lines. The cone and plane are ideal and the section is calculated exactly.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "A plane cuts a double cone perpendicular to its axis and does not pass through the vertex. The section is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "An ellipse"
+          },
+          {
+            "id": "b",
+            "text": "A parabola"
+          },
+          {
+            "id": "c",
+            "text": "A circle"
+          },
+          {
+            "id": "d",
+            "text": "A hyperbola"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "A plane perpendicular to the axis (β = 90°) meets the cone in a circle centred on the axis."
+      },
+      {
+        "id": "q2",
+        "question": "The cutting plane makes an angle β equal to the semi-vertical angle α with the axis, and misses the vertex. The section is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "A parabola"
+          },
+          {
+            "id": "b",
+            "text": "An ellipse"
+          },
+          {
+            "id": "c",
+            "text": "A hyperbola"
+          },
+          {
+            "id": "d",
+            "text": "A pair of straight lines"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "When β = α the plane is parallel to a generator, so the curve never closes: it is a parabola."
+      },
+      {
+        "id": "q3",
+        "question": "For a cone of semi-vertical angle α, a plane with α < β < 90° (not through the vertex) gives:",
+        "options": [
+          {
+            "id": "a",
+            "text": "A hyperbola"
+          },
+          {
+            "id": "b",
+            "text": "An ellipse"
+          },
+          {
+            "id": "c",
+            "text": "A parabola"
+          },
+          {
+            "id": "d",
+            "text": "A circle"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A plane steeper than a generator but not perpendicular to the axis cuts every generator of one nappe, giving a closed curve: an ellipse."
+      },
+      {
+        "id": "q4",
+        "question": "A plane with 0° ≤ β < α that does not pass through the vertex cuts the double cone in:",
+        "options": [
+          {
+            "id": "a",
+            "text": "An ellipse"
+          },
+          {
+            "id": "b",
+            "text": "A parabola"
+          },
+          {
+            "id": "c",
+            "text": "A circle"
+          },
+          {
+            "id": "d",
+            "text": "A hyperbola"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "When β is less than α the plane cuts both nappes, giving the two branches of a hyperbola."
+      },
+      {
+        "id": "q5",
+        "question": "The cutting plane passes through the vertex and β > α. The section is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "A pair of intersecting lines"
+          },
+          {
+            "id": "b",
+            "text": "A straight line"
+          },
+          {
+            "id": "c",
+            "text": "A point"
+          },
+          {
+            "id": "d",
+            "text": "A circle"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "A plane through the vertex with β > α meets the cone only at the vertex, so the section is a single point."
+      },
+      {
+        "id": "q6",
+        "question": "The cutting plane passes through the vertex and β < α. The section is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "A point"
+          },
+          {
+            "id": "b",
+            "text": "A pair of intersecting straight lines"
+          },
+          {
+            "id": "c",
+            "text": "A straight line"
+          },
+          {
+            "id": "d",
+            "text": "A parabola"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The plane cuts the cone along two generators that cross at the vertex: a pair of intersecting straight lines."
+      },
+      {
+        "id": "q7",
+        "question": "The eccentricity of every parabola is:",
+        "options": [
+          {
+            "id": "a",
+            "text": "0"
+          },
+          {
+            "id": "b",
+            "text": "Between 0 and 1"
+          },
+          {
+            "id": "c",
+            "text": "1"
+          },
+          {
+            "id": "d",
+            "text": "Greater than 1"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "For a parabola each point is equally far from the focus and the directrix, so e = 1."
+      },
+      {
+        "id": "q8",
+        "question": "A cone has α = 30° and is cut by a plane with β = 60° that misses the vertex. The section and its eccentricity are:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ellipse, e ≈ 0.58"
+          },
+          {
+            "id": "b",
+            "text": "Hyperbola, e ≈ 1.73"
+          },
+          {
+            "id": "c",
+            "text": "Ellipse, e = 0.5"
+          },
+          {
+            "id": "d",
+            "text": "Parabola, e = 1"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "β > α, so the section is an ellipse, and e = cos 60° ÷ cos 30° = 0.5 ÷ 0.866 ≈ 0.58."
+      },
+      {
+        "id": "q9",
+        "question": "Which conic section is the only one that cuts both nappes of the double cone?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Circle"
+          },
+          {
+            "id": "b",
+            "text": "Ellipse"
+          },
+          {
+            "id": "c",
+            "text": "Parabola"
+          },
+          {
+            "id": "d",
+            "text": "Hyperbola"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "A hyperbola (0° ≤ β < α) cuts both nappes, which is why it has two separate branches."
+      },
+      {
+        "id": "q10",
+        "question": "A cone has semi-vertical angle 45°. At what angle β to the axis must the plane be set to obtain a parabola?",
+        "options": [
+          {
+            "id": "a",
+            "text": "90°"
+          },
+          {
+            "id": "b",
+            "text": "45°"
+          },
+          {
+            "id": "c",
+            "text": "0°"
+          },
+          {
+            "id": "d",
+            "text": "22.5°"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "A parabola needs β = α, so β = 45°. Then e = cos 45° ÷ cos 45° = 1."
+      }
+    ],
+    "tags": [
+      "conic sections",
+      "circle",
+      "ellipse",
+      "parabola",
+      "hyperbola",
+      "eccentricity",
+      "cone",
+      "coordinate geometry",
+      "mathematics"
+    ],
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-13T00:00:00.000Z",
+    "updatedAt": "2026-12-13T00:00:00.000Z"
   }
 ]

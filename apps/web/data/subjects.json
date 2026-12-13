@@ -236,4 +236,14 @@
     "icon": "sigma",
     "color": "purple"
   }
+,
+  {
+    "id": "coordinate-geometry",
+    "slug": "coordinate-geometry",
+    "name": "Coordinate Geometry",
+    "description": "Explore curves such as circles, ellipses, parabolas and hyperbolas and the geometry behind them.",
+    "categoryId": "mathematics",
+    "icon": "sigma",
+    "color": "sky"
+  }
 ]

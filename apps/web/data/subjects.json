@@ -226,4 +226,14 @@
     "icon": "flask",
     "color": "orange"
   }
+,
+  {
+    "id": "probability-statistics",
+    "slug": "probability-statistics",
+    "name": "Probability & Statistics",
+    "description": "Explore chance, sample spaces and how experimental results compare with theory.",
+    "categoryId": "mathematics",
+    "icon": "sigma",
+    "color": "purple"
+  }
 ]

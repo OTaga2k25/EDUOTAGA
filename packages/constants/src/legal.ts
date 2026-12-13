@@ -1,0 +1,25 @@
+/** Public product notices shared by the website and native app. */
+export const LEGAL_UPDATED = '13 December 2026';
+export const LEGAL_EMAIL = 'otaga2k25@gmail.com';
+export const LEARNING_NOTICE = 'A practical learning companion. Not a replacement for required physical laboratory work or practical examinations.';
+export const LEGAL_SECTIONS = [
+  { title: 'Educational purpose', body: 'EDUOTAGA is an independent virtual laboratory developed by OTAGA. It supports conceptual understanding and practical learning. It does not replace required physical laboratory sessions, practical examinations or teacher-supervised training.' },
+  { title: 'Curriculum coverage', body: 'The platform offers selected experiments. It does not claim complete coverage of any syllabus or guarantee examination results, marks or qualifications.' },
+  { title: 'Scientific accuracy and safety', body: 'Simulations may use simplified models and illustrative values. Actual measurements may differ. Verify important results and procedures with your teacher and prescribed materials. Physical work involving chemicals, heat, electricity, biological samples or laboratory equipment requires appropriate supervision and safety precautions.' },
+  { title: 'Independent status', body: 'EDUOTAGA is not affiliated with, endorsed by or officially approved by NCERT, CBSE, educational boards or government authorities. References to curricula and educational resources are descriptive.' },
+];
+export const PRIVACY_SECTIONS = [
+  { title: 'Accounts and personal details', body: 'The current learning experience does not require an account. We do not ask for your name, phone number, school, precise location or email address to access experiments. We do not use targeted advertising or sell personal information.' },
+  { title: 'Information on your device', body: 'Saved experiments, the last opened lab and supported preferences are stored locally using browser storage or app storage. Opening a recent lab does not guarantee restoration of its previous simulation state. You can remove local information by clearing site or app storage.' },
+  { title: 'Network requests and search', body: 'The service requests experiment content and search results over the internet. Our hosting infrastructure may process IP addresses, request URLs (including search terms), timestamps, browser or device details and technical logs to deliver and secure the service. Please enter only educational search terms, not personal information.' },
+  { title: 'Service providers and external sites', body: 'The website and app use hosting services, Expo application updates and, in some simulations, external software libraries or fonts. These providers may receive technical request information and process it under their own applicable policies. External reference links lead to separate websites with their own privacy practices. We do not use these services to build advertising profiles.' },
+  { title: 'Children and contact', body: 'Students, including children, may use EDUOTAGA. Please do not submit personal details in searches or experiments. If a parent or guardian contacts us, we may receive the email address and information they voluntarily provide to respond. Children should ask a parent, guardian or teacher for help when contacting support.' },
+  { title: 'Retention and your choices', body: 'Local learning information remains until removed on your device. Technical logs may be retained by service providers according to their operational and security requirements. Support correspondence is retained as needed to address the request and applicable obligations. Contact us to ask about access, correction or deletion of information we hold, or to raise a privacy concern.' },
+];
+export const TERMS_SECTIONS = [
+  { title: 'Using EDUOTAGA', body: 'The platform provides educational simulations and selected learning resources. Use them lawfully, respect other users and do not interfere with the service or attempt unauthorized access.' },
+  { title: 'Learning and safety', body: LEARNING_NOTICE + ' Follow the educational and safety limitations in the Legal Disclaimer. The platform does not issue official academic qualifications or guarantee results.' },
+  { title: 'Availability and changes', body: 'Current experiments are free to access. Content, availability and features may change. Any future paid offering will disclose its pricing and applicable payment and cancellation terms before purchase.' },
+  { title: 'Intellectual property', body: 'The repository contains software distributed under its applicable open-source licence. Third-party software, images, educational references and trademarks remain subject to their respective rights and licence terms. The repository licence does not authorize use of unrelated third-party materials.' },
+  { title: 'Rights and concerns', body: 'Nothing in these terms removes rights or remedies that cannot lawfully be excluded. Contact OTAGA to report a scientific, technical, privacy or copyright concern.' },
+];

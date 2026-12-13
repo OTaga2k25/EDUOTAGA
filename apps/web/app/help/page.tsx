@@ -17,8 +17,9 @@ export default function HelpPage() {
       </div>
       <h1 className="text-4xl font-bold tracking-tight mb-4">Help Center</h1>
       <p className="text-muted-foreground max-w-md text-lg">
-        Our support portal is currently being set up. Please check back soon or contact support for assistance.
+        Need help with a simulation, or want to report a scientific, technical, privacy or copyright concern? Contact OTAGA. Children should ask a parent, guardian or teacher for help. Please do not include student personal details.
       </p>
+      <a className="mt-5 font-bold underline" href="mailto:otaga2k25@gmail.com">otaga2k25@gmail.com</a>
     </div>
   );
 }

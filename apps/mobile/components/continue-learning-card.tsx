@@ -21,7 +21,7 @@ export function ContinueLearningCard({
   return (
     <SnowPile>
     <Link href={{ pathname: '/experiments/[slug]', params: { slug: experiment.slug } }} asChild>
-      <Pressable accessibilityLabel={`${resumed ? 'Continue' : 'Start'} ${experiment.title}`}>
+      <Pressable accessibilityLabel={`${resumed ? 'Reopen' : 'Start'} ${experiment.title}`}>
         {({ pressed }) => (
           <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, padding: 12, flexDirection: 'row', alignItems: 'stretch', gap: 12, shadowColor: theme.colors.foreground, shadowOffset: { width: pressed ? 1 : 3, height: pressed ? 1 : 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: pressed ? 1 : 4, transform: [{ translateY: pressed ? 1 : 0 }] }}>
             {/* Subject tile */}
@@ -36,7 +36,7 @@ export function ContinueLearningCard({
             <View style={{ flex: 1, justifyContent: 'space-between', gap: 6 }}>
               <View>
                 <Text style={{ fontSize: 10, fontWeight: '900', letterSpacing: .6, color: theme.colors.muted }}>
-                  {resumed ? 'PICK UP WHERE YOU LEFT OFF' : 'SUGGESTED TO START'}
+                  {resumed ? 'RECENTLY OPENED LAB' : 'SUGGESTED TO START'}
                 </Text>
                 <Text numberOfLines={2} style={{ fontSize: 16, lineHeight: 20, fontWeight: '900', color: theme.colors.foreground, marginTop: 2 }}>{experiment.title}</Text>
               </View>

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import {
   LEARNING_PATH_STEPS,
-  MOCK_CONTINUE_LEARNING,
-  MOCK_DASHBOARD_STATS,
 } from '@eduotaga/constants';
 import { JsonLd } from '@/components/seo/json-ld';
 import { breadcrumbSchema, canonical } from '@/lib/seo';
@@ -67,8 +65,8 @@ export default async function HomePage() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="flex justify-between items-end sm:hidden px-1 mt-2">
-              <h2 className="font-black text-[18px] text-foreground tracking-tight">Popular Experiments</h2>
+            <div className="flex justify-between items-end px-1 mt-2">
+              <h2 className="font-black text-[18px] text-foreground tracking-tight">Featured Experiments</h2>
               <Link href="/experiments" className="text-sm font-bold text-neo-blue hover:underline mb-0.5">
                 View all
               </Link>

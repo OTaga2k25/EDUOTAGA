@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ExperimentSummary } from '@eduotaga/types';
-import { ArrowRight, Bookmark, Play } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { cn } from '@eduotaga/ui/web';
 import { categoryStyle, DIFFICULTY_STYLE } from '@/components/experiments/category-style';
 import { SnowPile } from './snow-pile';
@@ -36,13 +36,11 @@ export function ContinueLearningCard({
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-black uppercase tracking-wider text-muted-foreground">
-                {resumed ? 'Pick up where you left off' : 'Suggested to start'}
+                {resumed ? 'Recently opened lab' : 'Suggested to start'}
               </p>
               <h3 className="mt-0.5 line-clamp-2 text-[15px] font-black leading-tight sm:text-lg">{experiment.title}</h3>
             </div>
-            <button type="button" aria-label="Bookmark experiment" className="hidden shrink-0 hover:opacity-70 sm:block">
-              <Bookmark className="h-6 w-6" />
-            </button>
+            
           </div>
 
           {experiment.summary && <p className="hidden line-clamp-2 text-sm font-medium text-muted-foreground sm:block">{experiment.summary}</p>}
@@ -56,9 +54,9 @@ export function ContinueLearningCard({
               </span>
             )}
             <Link href={href} className="neo-btn ml-auto hidden gap-2 whitespace-nowrap sm:inline-flex">
-              {resumed ? 'Continue' : 'Start lab'} <ArrowRight className="h-4 w-4" strokeWidth={3} />
+              {resumed ? 'Reopen lab' : 'Start lab'} <ArrowRight className="h-4 w-4" strokeWidth={3} />
             </Link>
-            <Link href={href} aria-label={`${resumed ? 'Continue' : 'Start'} ${experiment.title}`} className="ml-auto flex h-8 w-8 items-center justify-center rounded-full border-2 border-black dark:border-white sm:hidden">
+            <Link href={href} aria-label={`${resumed ? 'Reopen' : 'Start'} ${experiment.title}`} className="ml-auto flex h-8 w-8 items-center justify-center rounded-full border-2 border-black dark:border-white sm:hidden">
               <ArrowRight className="h-4 w-4" strokeWidth={3} />
             </Link>
           </div>

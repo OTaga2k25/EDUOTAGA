@@ -25,7 +25,7 @@ const MAIN_NAV_ITEMS = [
   { href: '/experiments', label: 'Experiments', icon: FlaskConical },
   { href: '/search', label: 'Search', icon: Search },
   // { href: '/simulations', label: 'Simulations', icon: MonitorPlay },
-  { href: '/videos', label: 'Videos', icon: Video },
+  { href: '/videos', label: 'Videos (coming soon)', icon: Video },
   { href: '/my-lab', label: 'My Lab', icon: LayoutDashboard },
   // { href: '/reports', label: 'Reports', icon: FileText },
   // { href: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
@@ -159,6 +159,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               <HelpCircle className="h-5 w-5" />
               Help & Support
             </Link>
+            <Link href="/about" onClick={onClose} className="flex items-center gap-4 rounded-xl px-4 py-3 text-sm hover:bg-black/5 dark:hover:bg-white/5"><FileText className="h-5 w-5" />About &amp; policies</Link>
           </div>
         </nav>
 
@@ -167,7 +168,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           <div className="neo-card-no-hover bg-neo-purple dark:bg-neo-purple dark:text-black p-4 text-center">
             <h3 className="font-bold text-sm">Open Source</h3>
             <p className="mt-1 text-[11px] font-medium">
-              Free forever. Built for everyone.
+              Free to access. Built for learning.
             </p>
           </div>
         </div>

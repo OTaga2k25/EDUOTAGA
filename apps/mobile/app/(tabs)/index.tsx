@@ -6,7 +6,6 @@ import { SnowPile } from '@/components/snow-pile';
 import { Ionicons } from '@expo/vector-icons';
 import {
   CATEGORY_LIST,
-  MOCK_DASHBOARD_STATS,
 } from '@eduotaga/constants';
 import { SectionHeading } from '@/components/section-heading';
 import { ContinueLearningCard } from '@/components/continue-learning-card';
@@ -54,7 +53,7 @@ export default function HomeScreen() {
       <View style={{ backgroundColor: theme.colors.surface, borderRadius: theme.radii.xl, borderWidth: 2, borderColor: theme.colors.foreground, overflow: 'hidden', padding: theme.spacing.lg, minHeight: 160, justifyContent: 'center', shadowColor: theme.colors.foreground, shadowOffset: { width: 2, height: 2 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         <View style={{ width: '55%', zIndex: 10 }}>
           <Text style={{ fontSize: 13, fontWeight: 'bold', color: theme.colors.foreground, marginBottom: 6 }}>
-            Welcome to edUOtaga 👋
+            Welcome to EDUOTAGA 👋
           </Text>
           <Text style={{ fontSize: 24, fontWeight: '900', color: theme.colors.foreground, lineHeight: 28 }}>
             Let's learn something new today!
@@ -120,7 +119,7 @@ export default function HomeScreen() {
 
       <View style={{ gap: theme.spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ fontSize: 20, fontWeight: '900', color: theme.colors.foreground }}>Popular Experiments</Text>
+          <Text style={{ fontSize: 20, fontWeight: '900', color: theme.colors.foreground }}>Featured Experiments</Text>
           <Link href={"/experiments" as any} style={{ color: theme.colors.primary, fontWeight: '700', fontSize: theme.typography.sizes.sm }}>View all</Link>
         </View>
         {isPending ? (
@@ -136,7 +135,8 @@ export default function HomeScreen() {
         )}
       </View>
       <View style={{ borderTopWidth: 1, borderTopColor: theme.colors.border, paddingTop: theme.spacing.md, alignItems: 'center', gap: 4 }}>
-        <Text style={{ color: theme.colors.muted, fontSize: 12, textAlign: 'center' }}>EDUOTAGA · Virtual Lab</Text>
+        <Text style={{ color: theme.colors.muted, fontSize: 12, textAlign: 'center' }}>EDUOTAGA · Practical learning companion</Text>
+        <Link href="/about" style={{ color: theme.colors.primary, fontWeight: '700', paddingVertical: 12 }}>About &amp; policies</Link>
         <Link href="https://otaga.in/" asChild>
           <Pressable accessibilityRole="link" accessibilityLabel="Developed by OTAGA, visit company website" style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
             <Text style={{ color: theme.colors.foreground, fontSize: 13, fontWeight: '700', textDecorationLine: 'underline', textAlign: 'center' }}>Developed by OTAGA (otaga.in)</Text>

@@ -127,6 +127,7 @@ export default function TabsLayout() {
                 <Ionicons name="chevron-forward" size={18} color={theme.colors.muted} />
               </Pressable>
             ))}
+            <Pressable accessibilityRole="button" onPress={() => { setMenuOpen(false); router.push('/about'); }} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, marginTop: 12, borderTopWidth: 1, borderTopColor: theme.colors.border }}><Ionicons name="settings-outline" size={22} color={theme.colors.foreground} /><Text style={{ flex: 1, fontWeight: '700', color: theme.colors.foreground }}>Settings &amp; About</Text><Ionicons name="chevron-forward" size={18} color={theme.colors.muted} /></Pressable>
           </ScrollView>
         </View>
         <Pressable accessibilityLabel="Close navigation menu" onPress={() => setMenuOpen(false)} style={{ flex: 1 }} />

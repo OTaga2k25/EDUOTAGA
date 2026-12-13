@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { LEARNING_NOTICE } from '@eduotaga/constants';
 import { SimulationFrame } from '@/components/experiments/simulation-frame';
 import { SaveButton } from '@/components/experiments/save-button';
 import { TrackLastOpened } from '@/components/experiments/track-last-opened';
@@ -90,6 +92,7 @@ export default async function ExperimentPage({ params }: ExperimentPageProps) {
       </div>
       <p className="mt-2 text-sm sm:text-lg text-muted">{experiment.summary}</p>
 
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{LEARNING_NOTICE} <Link href="/legal" className="font-semibold underline">Learn more</Link></p>
       <div className="mt-4 sm:mt-8 w-full">
         <SimulationFrame
           simulationUrl={experiment.simulationUrl}

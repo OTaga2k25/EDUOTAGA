@@ -242,7 +242,7 @@
         "description": "Slide marker L one step right and marker R one step left, until they meet or cross."
       }
     ],
-    "observation": "For an 11-letter word, only 5 swaps are needed! Using two pointers is extremely memory efficient compared to creating a duplicate string.",
+    "observation": "For an 11-letter word, only 5 swaps are needed! Using two pointers is extremely memory efficient compared to creating a copy of the array.",
     "simulationEntry": "index.html",
     "videoIds": [],
     "downloads": [],
@@ -11605,7 +11605,7 @@
     "categoryId": "chemistry",
     "difficulty": "intermediate",
     "summary": "Vary thiosulfate concentration or temperature and time the appearance of sulfur turbidity until a cross becomes indistinguishable.",
-    "theory": "Acid reacts with thiosulfate to form sulfur, sulfur dioxide and water. The sulfur turbidity progressively obscures a black cross. Under matched total volume, acid concentration and optical conditions, 1/t is a relative rate proxy for the chosen endpoint, not a direct rate constant. The simulation assumes inverse dependence of endpoint time on thiosulfate concentration and a Q10 of 2 for illustration.\n\nVirtual lab only. Do not reproduce reagent handling outside an approved supervised laboratory. Never directly smell or taste samples or gases; follow the instructor's risk assessment, ventilation, PPE and disposal rules.",
+    "theory": "Acid reacts with sodium thiosulfate to form sulfur, sulfur dioxide, water and a sodium salt (for example, sodium chloride with hydrochloric acid). The sulfur turbidity progressively obscures a black cross. Under matched total volume, acid concentration and optical conditions, 1/t is a relative rate proxy for the chosen endpoint, not a direct rate constant. The simulation assumes inverse dependence of endpoint time on thiosulfate concentration and a Q10 of 2 for illustration.\n\nVirtual lab only. Do not reproduce reagent handling outside an approved supervised laboratory. Never directly smell or taste samples or gases; follow the instructor's risk assessment, ventilation, PPE and disposal rules.",
     "procedure": [
       {
         "order": 1,

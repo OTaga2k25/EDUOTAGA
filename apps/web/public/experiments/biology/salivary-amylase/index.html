@@ -15,7 +15,7 @@
   <div class="wrap">
     <div class="eyebrow">Plus Two Zoology · Digestion and Enzymes</div>
     <h1 class="disp">Salivary amylase: <span class="thin">effect of temperature and pH on starch digestion</span></h1>
-    <p class="lede">Salivary amylase digests starch into maltose, maltotriose and shorter dextrins. Iodine turns starch <b>blue-black</b>; when starch is no longer detected the drop keeps the yellowish iodine colour: the <b>achromic point</b>. The sooner it is reached, the faster the enzyme works: <b class="mono">rate = 1/time</b>.</p>
+    <p class="lede">Salivary amylase digests starch into maltose, maltotriose and shorter dextrins. Iodine turns starch <b>blue-black</b>; when starch is no longer detected the drop keeps the yellowish iodine colour: the <b>achromic point</b>. For matched substrate and endpoint conditions, a shorter endpoint time indicates faster digestion: <b class="mono">relative rate proxy = 1/time</b>.</p>
   </div>
 </header>
 
@@ -48,14 +48,14 @@
       <li>Starch <b>→ (salivary amylase) →</b> maltose, maltotriose and dextrins</li>
       <li>Iodine + starch: <b>blue-black</b>; partly digested (dextrins): violet to reddish brown; no starch: <b>yellowish</b></li>
       <li>Achromic point: the first test in which iodine gives no blue colour</li>
-      <li>Rate of enzyme action ∝ <b>1 / time to the achromic point</b></li>
+      <li>Relative rate proxy: <b>1 / time to the achromic point</b> for comparable trials</li>
       <li>Optimum: about <b>37 °C</b> and <b>pH 6.8</b>; heat denatures the enzyme, cold only slows it</li>
     </ul>
   </section>
 
   <section class="card">
     <h2 class="disp">Observations</h2>
-    <div class="tablewrap"><table><thead><tr><th>Tube</th><th>Condition</th><th>Time to achromic point (min)</th><th>Rate 1/t (per min)</th></tr></thead><tbody id="obsBody"></tbody></table></div>
+    <div class="tablewrap"><table><thead><tr><th>Tube</th><th>Condition</th><th>Time to achromic point (min)</th><th>Relative rate proxy 1/t (min⁻¹)</th></tr></thead><tbody id="obsBody"></tbody></table></div>
     <canvas id="graph" aria-label="Bar graph of the rate of enzyme action"></canvas>
     <h3 class="checks-h" id="checksH" hidden>Check your readings</h3>
     <ul class="checks" id="checks"></ul>
@@ -74,7 +74,7 @@
     <h2 class="disp">Precautions</h2>
     <ul class="plain">
       <li>Virtual samples only. In a physical school lab use an approved enzyme preparation instead of shared saliva; follow the teacher’s hygiene and biological waste rules.</li>
-      <li>Keep each tube at its temperature for a few minutes before adding saliva, and add saliva to all tubes at the same time.</li>
+      <li>In the simulation, equilibrate each tube before adding the virtual enzyme at the same time. Physical work uses a teacher-approved enzyme preparation.</li>
       <li>Use a clean dropper for each tube so that the solutions do not mix.</li>
       <li>Take drops at regular, equal intervals and compare colours against a white background.</li>
       <li>Use buffer solutions to keep the pH constant.</li>

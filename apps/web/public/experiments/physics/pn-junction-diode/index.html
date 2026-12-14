@@ -15,7 +15,7 @@
   <div class="wrap">
     <div class="eyebrow">Plus Two Physics · Semiconductor Electronics</div>
     <h1 class="disp">p-n junction diode: <span class="thin">forward and reverse bias characteristics</span></h1>
-    <p class="lede">Increase the voltage across a diode and read the current. In forward bias the current stays tiny until the <b class="mono">knee voltage</b>, then rises steeply. In reverse bias only a few microamperes flow. Find the knee voltage, the forward and reverse resistances, and tell whether the diode is silicon or germanium.</p>
+    <p class="lede">Increase the voltage across a diode and read the current. In forward bias the current stays tiny until the <b class="mono">knee voltage</b>, then rises steeply. Below reverse breakdown the leakage current is small in this model; its magnitude varies with device and temperature. Find the knee voltage, the forward and reverse resistances, and tell whether the diode is silicon or germanium.</p>
   </div>
 </header>
 
@@ -107,11 +107,11 @@
 
   <section class="card formula">
     <h2 class="disp">The idea</h2>
-    <p>A p-n junction has a depletion layer with a small potential barrier. In <b>forward bias</b> (p side to +) the applied voltage lowers the barrier. Very little current flows until the voltage reaches the barrier potential, the <b>knee (cut-in) voltage</b>: about 0.7 V for silicon and 0.3 V for germanium. Beyond it the current rises steeply. In <b>reverse bias</b> the barrier grows, and only a tiny reverse saturation current of minority carriers flows (nanoamperes for silicon, microamperes for germanium).</p>
+    <p>A p-n junction has a depletion layer with a small potential barrier. In <b>forward bias</b> (p side to +) the applied voltage lowers the barrier. Forward current rises continuously, approximately exponentially. A practical <b>knee (cut-in) voltage</b> is often near 0.7 V for silicon and 0.3 V for germanium, but depends on current, temperature and device. In <b>reverse bias</b> the barrier grows, and a small leakage current flows before breakdown; the simulated silicon and germanium currents are illustrative.</p>
     <ul class="eqs mono">
       <li>Knee voltage: extend the straight, steep part of the forward curve to meet the V axis</li>
       <li>Forward (dynamic) resistance: <b>r<sub>f</sub> = ΔV / ΔI</b> on the steep part (a few ohms)</li>
-      <li>Reverse resistance: <b>r<sub>r</sub> = ΔV / ΔI</b> on the reverse curve (megaohms)</li>
+      <li>Reverse resistance: <b>r<sub>r</sub> = ΔV / ΔI</b> on the pre-breakdown reverse curve (device- and bias-dependent)</li>
     </ul>
   </section>
 

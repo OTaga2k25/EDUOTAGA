@@ -90,11 +90,11 @@
       },
       {
         "id": "q3",
-        "question": "Total internal reflection occurs when light travels:",
+        "question": "Total internal reflection at an interface occurs when light travels:",
         "options": [
           {
             "id": "a",
-            "text": "From a denser medium into a rarer medium, above the critical angle"
+            "text": "From a higher-index medium toward a lower-index medium at an incidence angle greater than the critical angle"
           },
           {
             "id": "b",
@@ -110,7 +110,7 @@
           }
         ],
         "correctOptionId": "a",
-        "explanation": "TIR requires light moving from higher to lower refractive index, and only once the incidence angle exceeds the critical angle sin θc = 1/n."
+        "explanation": "For n₁ > n₂, the critical angle obeys sin θc = n₂/n₁. The simplified 1/n formula applies only when the second medium has refractive index 1."
       }
     ],
     "tags": [
@@ -123,7 +123,7 @@
     ],
     "estimatedDurationMinutes": 35,
     "createdAt": "2026-07-10T00:00:00.000Z",
-    "updatedAt": "2026-07-10T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "panamaCanal",
@@ -158,7 +158,7 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "How is water moved between the locks in the Panamá Canal?",
+        "question": "In the lock-filling and emptying process illustrated here, what drives water flow?",
         "options": [
           {
             "id": "a",
@@ -166,7 +166,7 @@
           },
           {
             "id": "b",
-            "text": "Gravity flow valves"
+            "text": "Gravity through controlled valves and culverts"
           },
           {
             "id": "c",
@@ -178,7 +178,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "The canal relies entirely on gravity flow valves to move water between chambers."
+        "explanation": "A difference in water levels creates a pressure difference; controlled valves permit gravity-driven flow. This is a schematic of the lock operation, not a full hydraulic model."
       },
       {
         "id": "q2",
@@ -214,7 +214,7 @@
     ],
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-07-17T00:00:00.000Z",
-    "updatedAt": "2026-07-17T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "reversearray",
@@ -2057,7 +2057,7 @@
     "categoryId": "physics",
     "difficulty": "beginner",
     "summary": "Vary the current with a rheostat, read a voltmeter and an ammeter, find an unknown resistance from the V–I graph, and verify the laws for resistors in series and in parallel.",
-    "theory": "**Ohm's law** states that, at constant temperature, the current I through a conductor is proportional to the potential difference V across its ends, so **V = I R**. The constant R is the **resistance** of the conductor, and the graph of V against I is a straight line through the origin whose slope is R. In the experiment a cell, a key, a rheostat and an **ammeter** are connected in series with the resistor, and a **voltmeter** is connected in parallel across it. The rheostat changes the current, and for each setting V and I are read. The ratio V / I is calculated for every reading and the mean is taken, which is checked against the slope of the graph. For two resistors in **series** the same current flows through both and the total resistance is **R_s = R₁ + R₂**. For two resistors in **parallel** the same potential difference is across both, and **1/R_p = 1/R₁ + 1/R₂**, so R_p = R₁R₂ / (R₁ + R₂), which is smaller than either resistance. The key is kept closed only while taking a reading, so that heating does not change the resistance. If the ammeter measures the total current through a resistor and a parallel nonideal voltmeter, V/I slightly underestimates the resistor's resistance. The error depends on the measurement circuit.",
+    "theory": "**Ohm's law** states that, at constant temperature, the current I through a conductor is proportional to the potential difference V across its ends, so **V = I R**. The constant R is the **resistance** of the conductor, and the graph of V against I is a straight line through the origin whose slope is R. In the experiment a cell, a key, a rheostat and an **ammeter** are connected in series with the resistor, and a **voltmeter** is connected in parallel across it. The rheostat changes the current, and for each setting V and I are read. The ratio V / I is calculated for every reading and the mean is taken, which is checked against the slope of the graph. For two resistors in **series** the same current flows through both and the total resistance is **R_s = R₁ + R₂**. For two resistors in **parallel** the same potential difference is across both, and **1/R_p = 1/R₁ + 1/R₂**, so R_p = R₁R₂ / (R₁ + R₂), which is smaller than either resistance. The key is kept closed only while taking a reading, so that heating does not change the resistance. If the ammeter measures the total current through a resistor and a parallel nonideal voltmeter, V/I = R R_V/(R + R_V), where R_V is the voltmeter resistance. It underestimates R, and the error is small only if R_V is much larger than R.",
     "procedure": [
       {
         "order": 1,
@@ -2222,7 +2222,7 @@
       },
       {
         "id": "q6",
-        "question": "The equivalent resistance of two resistors in parallel is always:",
+        "question": "The equivalent resistance of two positive finite resistors in parallel is always:",
         "options": [
           {
             "id": "a",
@@ -2270,7 +2270,7 @@
       },
       {
         "id": "q8",
-        "question": "In a circuit where the ammeter measures the total current through a resistor and its parallel finite-resistance voltmeter, measured V/I is:",
+        "question": "In a circuit where an ammeter measures total current through a positive resistor R and its parallel finite positive-resistance voltmeter, measured V/I is:",
         "options": [
           {
             "id": "a",
@@ -2278,7 +2278,7 @@
           },
           {
             "id": "b",
-            "text": "Very slightly less than R"
+            "text": "Less than R; the error is small only if the voltmeter resistance is much larger than R"
           },
           {
             "id": "c",
@@ -2290,7 +2290,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "The voltmeter takes a small current, so the ammeter reads slightly more than the current in the resistor. V / I is then slightly less than R."
+        "explanation": "The ammeter measures I_R + I_V. For nonzero voltage, V/I = R R_V/(R + R_V), which is less than R. The relative error depends on R_V/R."
       }
     ],
     "tags": [
@@ -2311,7 +2311,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-08T00:00:00.000Z",
-    "updatedAt": "2026-11-08T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "convex-lens-focal-length-uv",
@@ -2842,7 +2842,7 @@
     "categoryId": "physics",
     "difficulty": "intermediate",
     "summary": "Plot the I–V characteristic of a p-n junction diode in forward and reverse bias, find the knee voltage and the forward and reverse resistances, and decide whether the diode is silicon or germanium.",
-    "theory": "A **p-n junction** has a thin depletion layer with a potential barrier. In **forward bias** (p side to the positive terminal) the barrier is lowered. Current grows continuously and approximately exponentially in forward bias. The practical **knee (cut-in) voltage** is often around **0.7 V for silicon** and **0.3 V for germanium**, but depends on current, temperature and device.\n\nIn **reverse bias** (n side to the positive terminal) the barrier and the depletion layer grow. Only a very small **reverse saturation current** of minority carriers flows: nanoamperes for silicon and microamperes for germanium.\n\nThe **forward (dynamic) resistance r_f = ΔV/ΔI** is measured on the steep part of the forward curve and is a few ohms. The **reverse resistance r_r = ΔV/ΔI** on the reverse curve is of the order of megaohms. The knee voltage is found by extending the straight, steep part of the forward curve to meet the voltage axis.",
+    "theory": "A **p-n junction** has a thin depletion layer with a potential barrier. In **forward bias** (p side to the positive terminal) the barrier is lowered. Current grows continuously and approximately exponentially in forward bias. The practical **knee (cut-in) voltage** is often around **0.7 V for silicon** and **0.3 V for germanium**, but depends on current, temperature and device.\n\nIn **reverse bias** (n side to the positive terminal) the barrier and the depletion layer grow. Before breakdown, a small reverse leakage current flows. Its magnitude depends on device construction, bias and temperature; the silicon and germanium values illustrated are examples.\n\nThe **forward (dynamic) resistance r_f = ΔV/ΔI** is measured on the steep part of the forward curve and can be a few ohms at the illustrated operating point. The **reverse dynamic resistance r_r = ΔV/ΔI** before breakdown is generally much larger; neither value is a universal constant. The knee voltage is found by extending the straight, steep part of the forward curve to meet the voltage axis.",
     "procedure": [
       {
         "order": 1,
@@ -3002,7 +3002,7 @@
       },
       {
         "id": "q6",
-        "question": "Compared with the forward resistance, the reverse resistance of a diode is:",
+        "question": "Below reverse breakdown, compared with typical forward dynamic resistance, the reverse dynamic resistance of an ordinary diode is generally:",
         "options": [
           {
             "id": "a",
@@ -3018,11 +3018,11 @@
           },
           {
             "id": "d",
-            "text": "Much larger (megaohms)"
+            "text": "Much larger"
           }
         ],
         "correctOptionId": "d",
-        "explanation": "A diode conducts easily in one direction only: r_f is a few ohms while r_r is of the order of megaohms."
+        "explanation": "Reverse current varies little with reverse voltage before breakdown in this model. The resistance depends on the device, bias, temperature and whether static V/I or dynamic ΔV/ΔI is measured."
       },
       {
         "id": "q7",
@@ -3091,7 +3091,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
-    "updatedAt": "2026-11-09T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "concave-mirror-3d",
@@ -3544,7 +3544,7 @@
       },
       {
         "id": "q7",
-        "question": "The breakdown voltage V_Z is found from the characteristic by:",
+        "question": "In this simplified graph method, an approximate breakdown voltage V_Z is found by:",
         "options": [
           {
             "id": "a",
@@ -3564,7 +3564,7 @@
           }
         ],
         "correctOptionId": "a",
-        "explanation": "The nearly vertical breakdown part, extended to meet the V axis, gives V_Z."
+        "explanation": "Extrapolating the steep reverse branch gives an approximate intercept. A real diode's specified Zener voltage is measured at a stated reverse test current and temperature."
       },
       {
         "id": "q8",
@@ -3606,7 +3606,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-09T00:00:00.000Z",
-    "updatedAt": "2026-11-09T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "glass-slab-microscope-3d",
@@ -6177,12 +6177,12 @@
       {
         "order": 2,
         "title": "Test for NH₄⁺",
-        "description": "Warm the salt with NaOH solution. A smell of ammonia that turns red litmus blue shows NH₄⁺."
+        "description": "Run the virtual ammonium test and observe the simulated red-litmus-to-blue result. Do not deliberately smell gases."
       },
       {
         "order": 3,
         "title": "Anion: preliminary",
-        "description": "Treat the salt with dil. H₂SO₄, then with conc. H₂SO₄ (and copper turnings), and note gases, fumes and smells."
+        "description": "Select the virtual preliminary anion tests and observe the simulated indicators. Real gas-evolution and concentrated-acid tests require instructor-controlled ventilation and approved procedures; do not smell gases."
       },
       {
         "order": 4,
@@ -6423,7 +6423,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 30,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "organic-functional-groups",
@@ -6438,7 +6438,7 @@
       {
         "order": 1,
         "title": "Physical examination",
-        "description": "Note the state, colour and smell of the compound."
+        "description": "Observe the simulated state and colour. Any odour is supplied as a modelled observation; never deliberately smell unknown compounds."
       },
       {
         "order": 2,
@@ -6689,7 +6689,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "quadrat-method",
@@ -6814,7 +6814,7 @@
           },
           {
             "id": "b",
-            "text": "So that the sample represents the whole area without bias"
+            "text": "To reduce selection bias and obtain a representative sample"
           },
           {
             "id": "c",
@@ -6826,7 +6826,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Choosing places by hand tends to favour interesting spots and biases the estimate."
+        "explanation": "Random placement reduces systematic site-selection bias, but a particular sample may still miss parts of a heterogeneous field."
       },
       {
         "id": "q5",
@@ -6862,7 +6862,7 @@
           },
           {
             "id": "b",
-            "text": "Brings the estimate closer to the true value"
+            "text": "Improves expected sampling precision under a representative sampling design"
           },
           {
             "id": "c",
@@ -6874,7 +6874,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "A larger random sample represents the area better."
+        "explanation": "More representative observations generally reduce sampling variability; a particular larger sample is not guaranteed to be closer to the true density."
       },
       {
         "id": "q7",
@@ -6943,7 +6943,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "salivary-amylase",
@@ -6953,7 +6953,7 @@
     "categoryId": "biology",
     "difficulty": "beginner",
     "summary": "Add saliva to starch at six temperatures (or six pH values), test a drop from each tube with iodine every minute on a spot tile, mark the achromic point yourself, and find the optimum from the rate 1/t. Includes boiled saliva and an ice tube you can warm up.",
-    "theory": "**Salivary amylase** (ptyalin) is an enzyme in saliva that hydrolyses **starch** into **maltose, maltotriose and shorter dextrins**.\n\nThe progress of digestion is followed with **iodine**: starch gives a **blue-black** colour; as it is broken down into dextrins the colour changes through violet and reddish brown; when no starch is left, the drop keeps the **yellowish colour of iodine**. The first test that gives no blue colour is the **achromic point**.\n\nThe **rate** of enzyme action is taken as **1 / time to reach the achromic point**.\n\n**Temperature:** activity rises with temperature up to the **optimum (about 37 °C)**. At low temperature the enzyme is generally **less active**, not necessarily inactive or destroyed; activity can recover on warming. Sufficient heat exposure, such as boiling, denatures the enzyme and can cause irreversible loss of activity; the effect depends on temperature and exposure time.\n\n**pH:** salivary amylase works best near **pH 6.8**. Strongly acidic or alkaline conditions change the shape of the active site and stop its action, which is why salivary amylase stops working in the acidic stomach.",
+    "theory": "**Salivary amylase** (ptyalin) is an enzyme in saliva that hydrolyses **starch** into **maltose, maltotriose and shorter dextrins**.\n\nThe progress of digestion is followed with **iodine**: starch gives a **blue-black** colour; as it is broken down into dextrins the colour changes through violet and reddish brown; when no starch is left, the drop keeps the **yellowish colour of iodine**. The first test that gives no blue colour is the **achromic point**.\n\nThe **relative rate proxy** is **1 / time to reach the achromic point**, when the starting substrate amount and endpoint criterion are comparable. It is not a concentration-per-time reaction rate.\n\n**Temperature:** activity rises with temperature up to the **optimum (about 37 °C)**. At low temperature the enzyme is generally **less active**, not necessarily inactive or destroyed; activity can recover on warming. Sufficient heat exposure, such as boiling, denatures the enzyme and can cause irreversible loss of activity; the effect depends on temperature and exposure time.\n\n**pH:** salivary amylase works best near **pH 6.8**. Strongly acidic or alkaline conditions can reduce activity; stomach acid inhibits salivary amylase as food becomes acidified. Activity may persist briefly in less-acidified portions of a swallowed food bolus.\n\nVirtual samples only. In physical school labs, use an instructor-approved enzyme preparation rather than shared human saliva. Follow biological hygiene and approved waste-disposal procedures.",
     "procedure": [
       {
         "order": 1,
@@ -6963,12 +6963,12 @@
       {
         "order": 2,
         "title": "Boiled saliva",
-        "description": "For the control, boil some diluted saliva and cool it."
+        "description": "Select the virtual heat-treated enzyme control; no real saliva handling is required."
       },
       {
         "order": 3,
         "title": "Start",
-        "description": "Add 1 mL of diluted saliva to each tube at the same moment and start the stopwatch."
+        "description": "Add the simulated enzyme preparation to the virtual tubes and start the stopwatch."
       },
       {
         "order": 4,
@@ -7065,7 +7065,7 @@
       },
       {
         "id": "q4",
-        "question": "If the achromic point is reached in 5 minutes, the rate of enzyme action is:",
+        "question": "If the achromic point is reached in 5 minutes, the relative rate proxy 1/t is:",
         "options": [
           {
             "id": "a",
@@ -7085,7 +7085,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Rate = 1/t = 1/5 = 0.2 per minute."
+        "explanation": "1/5 = 0.2 min⁻¹. This inverse endpoint time compares matched tests; it is not a directly measured reaction rate in concentration per unit time."
       },
       {
         "id": "q5",
@@ -7161,7 +7161,7 @@
       },
       {
         "id": "q8",
-        "question": "Salivary amylase stops working in the stomach because:",
+        "question": "As swallowed food becomes sufficiently acidified in the stomach, salivary amylase activity usually decreases because:",
         "options": [
           {
             "id": "a",
@@ -7181,7 +7181,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "The optimum pH of salivary amylase is about 6.8; the stomach is about pH 2."
+        "explanation": "Salivary amylase works best near neutral pH. Stomach acid inhibits its activity as food acidifies; digestion by salivary amylase may briefly continue in less-acidified portions of a food bolus."
       }
     ],
     "tags": [
@@ -7204,7 +7204,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "mitosis-onion-root-tip",
@@ -7516,7 +7516,7 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "A cross between two heterozygous round-seeded plants (Rr × Rr) gives a phenotypic ratio of:",
+        "question": "Under the complete-dominance model, a cross Rr × Rr has what expected phenotypic ratio?",
         "options": [
           {
             "id": "a",
@@ -7540,7 +7540,7 @@
       },
       {
         "id": "q2",
-        "question": "The genotypic ratio of the monohybrid F₂ generation is:",
+        "question": "What is the expected genotypic ratio of an Rr × Rr cross under Mendelian segregation?",
         "options": [
           {
             "id": "a",
@@ -7588,7 +7588,7 @@
       },
       {
         "id": "q4",
-        "question": "The dihybrid F₂ phenotypic ratio is:",
+        "question": "For RrYy × RrYy with independent assortment and complete dominance, the expected F₂ phenotypic ratio is:",
         "options": [
           {
             "id": "a",
@@ -7612,7 +7612,7 @@
       },
       {
         "id": "q5",
-        "question": "How many kinds of gametes does RrYy produce?",
+        "question": "Under the independent-assortment model, how many kinds of gametes can RrYy produce?",
         "options": [
           {
             "id": "a",
@@ -7632,7 +7632,7 @@
           }
         ],
         "correctOptionId": "c",
-        "explanation": "RY, Ry, rY and ry in equal numbers."
+        "explanation": "RY, Ry, rY and ry each have probability 1/4 in the independent-assortment model; finite samples need not contain equal counts."
       },
       {
         "id": "q6",
@@ -7668,7 +7668,7 @@
           },
           {
             "id": "b",
-            "text": "To keep the proportions of the two kinds of gametes equal"
+            "text": "To preserve the original gamete probabilities for each independent draw"
           },
           {
             "id": "c",
@@ -7680,11 +7680,11 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Without replacement the proportions change and the probabilities are no longer 1/2."
+        "explanation": "Replacement keeps the original bead proportions unchanged, whether the model uses two or four gamete types."
       },
       {
         "id": "q8",
-        "question": "Out of 160 zygotes from a dihybrid cross, the expected number of wrinkled green seeds is:",
+        "question": "Out of 160 zygotes from RrYy × RrYy with independent assortment and complete dominance, the expected number of wrinkled green seeds is:",
         "options": [
           {
             "id": "a",
@@ -7727,7 +7727,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "pollen-germination",
@@ -7996,7 +7996,7 @@
     "categoryId": "biology",
     "difficulty": "beginner",
     "summary": "Test soils from a river bank, a kitchen garden and a paddy field: read sedimentation layers for texture, weigh before and after oven drying for moisture, match pH paper, and measure water holding capacity. Then relate the soils to the plants that grow there.",
-    "theory": "Soil properties decide which plants can grow in a place.\n\n**Texture** depends on the proportions of sand (coarse), silt (medium) and clay (very fine) particles. When soil is shaken with water and allowed to settle, sand settles first, then silt, then clay; relative layer thickness gives an approximate sediment-volume estimate, not an exact mass-based soil texture analysis; settling time, dispersion and organic material matter. **Sandy** soils are mostly sand, **clayey** soils have much clay, and **loamy** soils are a balanced mixture, best for most crops.\n\n**Moisture content (%) = (W₁ − W₂) ÷ W₁ × 100**, where W₁ is the fresh mass and W₂ the mass after drying at 105 °C.\n\n**pH** is found with universal indicator paper on a soil–water filtrate. Many Kerala soils are acidic.\n\n**Water holding capacity** is the amount of water a soil can retain against gravity: **water held ÷ mass of dry soil × 100**. Fine clay particles leave small pores that hold water by capillarity, so clayey soils hold much more water than sandy soils, through which water drains quickly.\n\nSandy soils support plants adapted to dryness; clayey, waterlogged soils suit plants such as rice; loamy soils suit most crops.",
+    "theory": "Soil properties decide which plants can grow in a place.\n\n**Texture** depends on the proportions of sand (coarse), silt (medium) and clay (very fine) particles. When soil is shaken with water and allowed to settle, sand settles first, then silt, then clay; relative layer thickness gives an approximate sediment-volume estimate, not an exact mass-based soil texture analysis; settling time, dispersion and organic material matter. **Sandy** soils are mostly sand, **clayey** soils have much clay, and **loamy** soils are a balanced mixture, best for most crops.\n\n**Wet-mass-basis moisture content (%) = (W₁ − W₂) ÷ W₁ × 100**, where W₁ is the fresh mass and W₂ the mass after drying at 105 °C.\n\n**pH** is found with universal indicator paper on a soil–water filtrate. Many Kerala soils are acidic.\n\n**Water holding capacity** is the amount of water a soil can retain against gravity: **water held ÷ mass of dry soil × 100**. Fine clay particles leave small pores that hold water by capillarity, so clayey soils hold much more water than sandy soils, through which water drains quickly.\n\nSandy soils support plants adapted to dryness; clayey, waterlogged soils suit plants such as rice; loamy soils suit most crops.\n\nVirtual experiment only. Unknown soil may contain biological or chemical contaminants. Avoid direct handling, ingestion and dust exposure; any drying or sampling must follow teacher-approved laboratory procedures.",
     "procedure": [
       {
         "order": 1,
@@ -8084,7 +8084,7 @@
       },
       {
         "id": "q3",
-        "question": "50.00 g of fresh soil weighs 42.00 g after drying. Its moisture content is:",
+        "question": "50.00 g of fresh soil weighs 42.00 g after drying. Its wet-mass-basis moisture content is:",
         "options": [
           {
             "id": "a",
@@ -8104,7 +8104,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "(50 − 42) ÷ 50 × 100 = 16%."
+        "explanation": "On a wet-mass basis, (50 − 42)/50 × 100 = 16%. On a dry-mass basis the result would be about 19.05%; the denominator must be specified."
       },
       {
         "id": "q4",
@@ -8248,7 +8248,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "water-analysis",
@@ -8258,7 +8258,7 @@
     "categoryId": "biology",
     "difficulty": "beginner",
     "summary": "Compare tap, pond and drain water: match pH paper, pour water over a black cross until it just disappears to measure clarity, and identify organisms in a drop under the microscope (Paramecium, Euglena, Spirogyra, Volvox, Daphnia, diatoms, bacteria).",
-    "theory": "Simple tests can compare selected aspects of water quality but cannot establish drinking-water safety.\n\n**pH:** The simulated tap water is near neutral (pH about 7). Organic decomposition can lower pH, but pollution can also occur at neutral or alkaline pH.\n\n**Clarity (transparency):** suspended particles make water **turbid**. Looking down a tube at a black cross on a white card, the depth at which the cross just disappears measures transparency: the smaller this depth, the more turbid the water. Turbidity cuts off light for aquatic plants.\n\n**Living organisms:** a healthy pond holds many kinds of organisms: producers such as **Spirogyra**, **Volvox**, **Euglena** and **diatoms**, and consumers such as **Paramecium** and **Daphnia**. Water polluted with sewage is rich in organic matter that **bacteria** decompose, using up dissolved oxygen (a high **biochemical oxygen demand, BOD**); only a few tolerant kinds survive. In this simulation no organisms are seen in the tap-water drop. Real water may contain harmful microbes or chemicals even when it is clear and near neutral. Appropriate microbiological and chemical testing is needed to establish drinking-water safety.",
+    "theory": "Simple tests can compare selected aspects of water quality but cannot establish drinking-water safety.\n\n**pH:** The simulated tap water is near neutral (pH about 7). Organic decomposition can lower pH, but pollution can also occur at neutral or alkaline pH.\n\n**Clarity (transparency):** suspended particles make water **turbid**. Looking down a tube at a black cross on a white card, the depth at which the cross just disappears measures transparency: the smaller this depth, the more turbid the water. Turbidity cuts off light for aquatic plants.\n\n**Living organisms:** a healthy pond holds many kinds of organisms: producers such as **Spirogyra**, **Volvox**, **Euglena** and **diatoms**, and consumers such as **Paramecium** and **Daphnia**. Water polluted with sewage is rich in organic matter that **bacteria** decompose, using up dissolved oxygen (a high **biochemical oxygen demand, BOD**); only a few tolerant kinds survive. In this simulation no organisms are seen in the tap-water drop. Real water may contain harmful microbes or chemicals even when it is clear and near neutral. Appropriate microbiological and chemical testing is needed to establish drinking-water safety.\n\nVirtual experiment only. Unknown environmental water may contain pathogens or chemicals. Do not taste or directly handle unknown samples; teacher-approved sample collection, hygiene and disposal are required.",
     "procedure": [
       {
         "order": 1,
@@ -8529,7 +8529,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-12-11T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "dna-isolation",
@@ -8539,7 +8539,7 @@
     "categoryId": "biology",
     "difficulty": "beginner",
     "summary": "Isolate DNA from spinach, green peas or papaya: choose how to grind, lyse, filter, remove proteins and precipitate with ethanol, watch what happens inside the cells at each step, and see how each choice changes the DNA you collect.",
-    "theory": "DNA is enclosed in the nucleus, inside the cell membrane and (in plants) the cell wall, and is wound around **histone proteins**. To isolate it:\n\n1. **Grinding** breaks the cell walls. A pinch of **salt** provides Na⁺ ions that neutralise the negative charges of DNA, so the strands can clump together.\n2. **Detergent** dissolves the lipids of the cell membrane and nuclear envelope, releasing DNA into solution. Mixing must be **gentle**, or the long DNA molecules break.\n3. **Filtering** removes cell debris.\n4. A **protease** (for example meat tenderiser or pineapple juice) digests the histones; RNase can remove RNA (cellulase can help break cell walls).\n5. **Ice-cold ethanol**, poured gently down the side, forms a layer on top. Under these extraction conditions DNA is less soluble in cold alcohol and **precipitates** at the boundary as fine white threads.\n6. The threads are wound (**spooled**) onto a glass rod. What we see is a crude nucleic-acid-rich precipitate that may also contain RNA, proteins and other material; visual appearance does not establish purity. Ethanol is flammable; physical extraction requires supervision and appropriate handling.\n\nVirtual lab only. Do not reproduce reagent handling outside an approved supervised laboratory. Never directly smell or taste samples or gases; follow the instructor's risk assessment, ventilation, PPE and disposal rules.",
+    "theory": "DNA is enclosed in the nucleus, inside the cell membrane and (in plants) the cell wall, and is wound around **histone proteins**. To isolate it:\n\n1. **Grinding** breaks the cell walls. A pinch of **salt** provides Na⁺ ions that screen the negative charges of DNA, so the strands can clump together.\n2. **Detergent** dissolves the lipids of the cell membrane and nuclear envelope, releasing DNA into solution. Mixing must be **gentle**, or the long DNA molecules break.\n3. **Filtering** removes cell debris.\n4. A **protease** (for example meat tenderiser or pineapple juice) digests the histones; RNase can remove RNA (cellulase can help break cell walls).\n5. **Ice-cold ethanol**, poured gently down the side, forms a layer on top. Under these extraction conditions DNA is less soluble in cold alcohol and **precipitates** at the boundary as fine white threads.\n6. The threads are wound (**spooled**) onto a glass rod. What we see is a crude nucleic-acid-rich precipitate that may also contain RNA, proteins and other material; visual appearance does not establish purity. Ethanol is flammable; physical extraction requires supervision and appropriate handling.\n\nVirtual lab only. Do not reproduce reagent handling outside an approved supervised laboratory. Never directly smell or taste samples or gases; follow the instructor's risk assessment, ventilation, PPE and disposal rules.",
     "procedure": [
       {
         "order": 1,
@@ -8659,7 +8659,7 @@
           },
           {
             "id": "b",
-            "text": "To neutralise the negative charges on DNA so it clumps"
+            "text": "To shield the negative charges on DNA and help it precipitate"
           },
           {
             "id": "c",
@@ -8671,7 +8671,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "Na⁺ ions shield the phosphate groups."
+        "explanation": "Positive ions screen the negatively charged phosphate groups; DNA itself retains its negatively charged backbone."
       },
       {
         "id": "q5",
@@ -8788,7 +8788,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 15,
     "createdAt": "2026-11-16T00:00:00.000Z",
-    "updatedAt": "2026-11-16T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "sonometer-tension-3d",
@@ -11856,7 +11856,7 @@
     "categoryId": "chemistry",
     "difficulty": "intermediate",
     "summary": "Assemble zinc and copper half-cells with a salt bridge and voltmeter, vary ion concentrations and measure the ideal open-circuit EMF.",
-    "theory": "In a Daniell cell, zinc is oxidized at the anode and copper ions are reduced at the cathode. Electrons flow externally from zinc toward copper when a circuit is closed. The salt bridge allows ionic charge balance. At 25 °C the ideal Nernst relation is E = 1.10 − (RT/2F) ln(a(Zn²⁺)/a(Cu²⁺)), using concentrations as activity approximations in the model.",
+    "theory": "In a Daniell cell, zinc is oxidized at the anode and copper ions are reduced at the cathode. Electrons flow externally from zinc toward copper when a circuit is closed. The salt bridge allows ionic charge balance. At 25 °C the ideal Nernst relation is E = 1.10 − (RT/2F) ln(a(Zn²⁺)/a(Cu²⁺)), using concentrations as activity approximations in the model.\n\nVirtual experiment only. Physical electrolyte handling and disposal must follow instructor-approved chemical safety procedures; copper-containing solutions must not be poured into drains without approval.",
     "procedure": [
       {
         "order": 1,
@@ -12097,7 +12097,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
-    "updatedAt": "2026-12-12T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "flower-dissection",
@@ -12673,7 +12673,7 @@
       },
       {
         "id": "q2",
-        "question": "For the same liquid and contact angle, a narrower tube gives:",
+        "question": "For a wetting liquid (contact angle below 90°), with the same liquid and contact angle, a narrower tube gives:",
         "options": [
           {
             "id": "a",
@@ -12693,7 +12693,7 @@
           }
         ],
         "correctOptionId": "b",
-        "explanation": "h is inversely proportional to internal radius."
+        "explanation": "The positive capillary rise is inversely proportional to radius when cos θ > 0. A non-wetting liquid may instead show capillary depression."
       },
       {
         "id": "q3",
@@ -12850,7 +12850,7 @@
     "isNew": true,
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-12T00:00:00.000Z",
-    "updatedAt": "2026-12-12T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "stokes-viscosity",
@@ -14216,7 +14216,7 @@
       },
       {
         "id": "q3",
-        "question": "How many equally likely outcomes are in the sample space when two dice are rolled together?",
+        "question": "How many equally likely ordered outcomes are there for two independent fair six-sided dice?",
         "options": [
           {
             "id": "a",
@@ -14240,7 +14240,7 @@
       },
       {
         "id": "q4",
-        "question": "When two fair dice are rolled, which sum is the most likely?",
+        "question": "When two independent fair six-sided dice are rolled, which sum is most likely?",
         "options": [
           {
             "id": "a",
@@ -14264,7 +14264,7 @@
       },
       {
         "id": "q5",
-        "question": "The probability of getting a sum of 7 with two fair dice is:",
+        "question": "The probability of a sum of 7 with two independent fair six-sided dice is:",
         "options": [
           {
             "id": "a",
@@ -14288,7 +14288,7 @@
       },
       {
         "id": "q6",
-        "question": "A fair coin has landed heads 5 times in a row. The probability of a head on the next toss is:",
+        "question": "A fair coin has landed heads 5 times in a row. Assuming independent tosses, the probability of a head next is:",
         "options": [
           {
             "id": "a",
@@ -14384,7 +14384,7 @@
       },
       {
         "id": "q10",
-        "question": "Two fair dice are rolled. The probability that the sum is greater than 8 is:",
+        "question": "Two independent fair six-sided dice are rolled. The probability that the sum is greater than 8 is:",
         "options": [
           {
             "id": "a",
@@ -14419,7 +14419,7 @@
     ],
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
-    "updatedAt": "2026-12-13T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "conic-sections",
@@ -14661,7 +14661,7 @@
       },
       {
         "id": "q9",
-        "question": "Which conic section is the only one that cuts both nappes of the double cone?",
+        "question": "Which nondegenerate conic section intersects both nappes of the double cone?",
         "options": [
           {
             "id": "a",
@@ -14721,7 +14721,7 @@
     ],
     "estimatedDurationMinutes": 25,
     "createdAt": "2026-12-13T00:00:00.000Z",
-    "updatedAt": "2026-12-13T00:00:00.000Z"
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   },
   {
     "id": "straight-lines",

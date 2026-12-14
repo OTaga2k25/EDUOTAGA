@@ -14973,5 +14973,498 @@
     "estimatedDurationMinutes": 20,
     "createdAt": "2026-12-14T00:00:00.000Z",
     "updatedAt": "2026-12-14T00:00:00.000Z"
+  },
+  {
+    "id": "unit-circle",
+    "slug": "unit-circle",
+    "title": "Unit Circle and Trigonometry",
+    "subjectId": "trigonometry",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "summary": "Rotate a point on a unit circle and explore sine, cosine, tangent, quadrants and radians.",
+    "theory": "On the unit circle centred at the origin, an angle θ is measured from the positive x-axis, with anticlockwise rotation positive. Its endpoint is P(cos θ, sin θ). Because the radius is one, sin² θ + cos² θ = 1. Tangent is sin θ/cos θ whenever cosine is nonzero; it is undefined at odd multiples of 90°. Degrees convert to radians by multiplying by π/180. Sine and cosine have period 360° (2π radians), while tangent has period 180° (π radians) wherever defined. Axis points do not belong to a quadrant. Negative angles rotate clockwise; coterminal angles differ by a multiple of 360°. The simulation draws the coterminal endpoint and one nonnegative arc within a revolution, and labels the original angle. Numerical labels are rounded, not exact symbolic values.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Choose an angle",
+        "description": "Set θ in degrees using the slider or presets."
+      },
+      {
+        "order": 2,
+        "title": "Observe projections",
+        "description": "The endpoint has x = cos θ and y = sin θ."
+      },
+      {
+        "order": 3,
+        "title": "Calculate functions",
+        "description": "Enter sine, cosine and tangent rounded to two decimals, or undefined for tangent when cosine is zero."
+      },
+      {
+        "order": 4,
+        "title": "Record cases",
+        "description": "Record angles in each quadrant and on the axes."
+      },
+      {
+        "order": 5,
+        "title": "Explore periodicity",
+        "description": "Add 360° when the control permits and compare the same endpoint and function values."
+      }
+    ],
+    "observation": "The signs of sine and cosine follow the endpoint's quadrant. Their squares add to one. Tangent is undefined when cosine is zero. Coterminal angles have equal sine, cosine and tangent where defined.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What are the coordinates of the point on the unit circle at angle θ?",
+        "options": [
+          {
+            "id": "a",
+            "text": "(sin θ, cos θ)"
+          },
+          {
+            "id": "b",
+            "text": "(cos θ, sin θ)"
+          },
+          {
+            "id": "c",
+            "text": "(tan θ, sin θ)"
+          },
+          {
+            "id": "d",
+            "text": "(θ, θ)"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "The horizontal projection is cosine and the vertical projection is sine."
+      },
+      {
+        "id": "q2",
+        "question": "What is sin 30°?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0"
+          },
+          {
+            "id": "b",
+            "text": "1"
+          },
+          {
+            "id": "c",
+            "text": "1/2"
+          },
+          {
+            "id": "d",
+            "text": "√3/2"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "The unit-circle y-coordinate at 30° equals 1/2."
+      },
+      {
+        "id": "q3",
+        "question": "What is cos 180°?",
+        "options": [
+          {
+            "id": "a",
+            "text": "−1"
+          },
+          {
+            "id": "b",
+            "text": "0"
+          },
+          {
+            "id": "c",
+            "text": "1"
+          },
+          {
+            "id": "d",
+            "text": "1/2"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "At 180° the endpoint is (−1, 0)."
+      },
+      {
+        "id": "q4",
+        "question": "When is tan θ undefined?",
+        "options": [
+          {
+            "id": "a",
+            "text": "When sine is zero"
+          },
+          {
+            "id": "b",
+            "text": "When θ = 0°"
+          },
+          {
+            "id": "c",
+            "text": "When sine equals cosine"
+          },
+          {
+            "id": "d",
+            "text": "When cosine is zero"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Tangent divides sine by cosine, so a zero cosine makes it undefined."
+      },
+      {
+        "id": "q5",
+        "question": "Which angle equals π radians?",
+        "options": [
+          {
+            "id": "a",
+            "text": "90°"
+          },
+          {
+            "id": "b",
+            "text": "180°"
+          },
+          {
+            "id": "c",
+            "text": "360°"
+          },
+          {
+            "id": "d",
+            "text": "45°"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "180° is π radians."
+      },
+      {
+        "id": "q6",
+        "question": "In quadrant II, what are the signs of sine and cosine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Both positive"
+          },
+          {
+            "id": "b",
+            "text": "Both negative"
+          },
+          {
+            "id": "c",
+            "text": "Sine positive, cosine negative"
+          },
+          {
+            "id": "d",
+            "text": "Sine negative, cosine positive"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "Quadrant II has positive y and negative x."
+      },
+      {
+        "id": "q7",
+        "question": "What is the fundamental positive period of sine?",
+        "options": [
+          {
+            "id": "a",
+            "text": "90°"
+          },
+          {
+            "id": "b",
+            "text": "180°"
+          },
+          {
+            "id": "c",
+            "text": "720°"
+          },
+          {
+            "id": "d",
+            "text": "360°"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "A full revolution returns the unit-circle endpoint."
+      },
+      {
+        "id": "q8",
+        "question": "Which identity holds for every real θ?",
+        "options": [
+          {
+            "id": "a",
+            "text": "sin² θ + cos² θ = 1"
+          },
+          {
+            "id": "b",
+            "text": "sin θ + cos θ = 1"
+          },
+          {
+            "id": "c",
+            "text": "tan θ = sin θ × cos θ"
+          },
+          {
+            "id": "d",
+            "text": "cos² θ − sin² θ = 1"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "The unit radius gives x² + y² = 1."
+      }
+    ],
+    "tags": [
+      "trigonometry",
+      "unit circle",
+      "sine",
+      "cosine",
+      "tangent",
+      "radians"
+    ],
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-14T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z"
+  },
+  {
+    "id": "statistics-lab",
+    "slug": "statistics-lab",
+    "title": "Statistics and Data Analysis",
+    "subjectId": "probability-statistics",
+    "categoryId": "mathematics",
+    "difficulty": "beginner",
+    "summary": "Enter numerical data and compare mean, median, mode, range and population standard deviation.",
+    "theory": "For an ungrouped data set of n observations, the arithmetic mean is Σx/n. To find the median, order all observations; for odd n use the central value, and for even n average the two middle values. A mode is a most frequent value; several values can tie. This lab reports no repeated mode when every observation occurs once. Range is maximum minus minimum. Treating the displayed data as the entire population, variance is Σ(x−mean)²/n and standard deviation is the square root of variance. Sample variance often uses n−1 instead, and is not used here. Variance has squared units; standard deviation has the original units. Adding a constant to all observations leaves variance unchanged, whereas multiplying by k multiplies variance by k². The frequency chart uses equally spaced categories for distinct values, not a continuous numeric axis.",
+    "procedure": [
+      {
+        "order": 1,
+        "title": "Enter data",
+        "description": "Enter one to thirty numbers between −100 and 100, or select a preset."
+      },
+      {
+        "order": 2,
+        "title": "Apply and observe",
+        "description": "Read the sorted values and frequency bars."
+      },
+      {
+        "order": 3,
+        "title": "Compute statistics",
+        "description": "Find mean, median and population standard deviation; enter answers to two decimal places."
+      },
+      {
+        "order": 4,
+        "title": "Record and compare",
+        "description": "Record the result and compare range, mode and variance in the table."
+      },
+      {
+        "order": 5,
+        "title": "Explore outliers",
+        "description": "Compare the typical preset and its outlier variant; then try constant data and tied modes."
+      }
+    ],
+    "observation": "An extreme observation can change the mean and spread substantially. Median depends on sorted positions and is generally less sensitive to extreme magnitudes. A constant data set has zero variance. Population standard deviation cannot be negative.",
+    "simulationEntry": "index.html",
+    "videoIds": [],
+    "downloads": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What is the mean of 2, 4 and 6?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "6"
+          },
+          {
+            "id": "c",
+            "text": "4"
+          },
+          {
+            "id": "d",
+            "text": "12"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "(2 + 4 + 6)/3 = 4."
+      },
+      {
+        "id": "q2",
+        "question": "What is the median of 1, 3, 7, 9?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "3"
+          },
+          {
+            "id": "c",
+            "text": "7"
+          },
+          {
+            "id": "d",
+            "text": "4"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "Average the two central values: (3 + 7)/2 = 5."
+      },
+      {
+        "id": "q3",
+        "question": "What are the modes of 1, 1, 3, 3, 6?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 only"
+          },
+          {
+            "id": "b",
+            "text": "3 only"
+          },
+          {
+            "id": "c",
+            "text": "6"
+          },
+          {
+            "id": "d",
+            "text": "1 and 3"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "Both 1 and 3 occur twice, more often than 6."
+      },
+      {
+        "id": "q4",
+        "question": "What is the range of −3, 2, 8?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "11"
+          },
+          {
+            "id": "c",
+            "text": "8"
+          },
+          {
+            "id": "d",
+            "text": "−11"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Maximum minus minimum is 8 − (−3) = 11."
+      },
+      {
+        "id": "q5",
+        "question": "What is the population variance of 5, 5, 5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "25"
+          },
+          {
+            "id": "c",
+            "text": "0"
+          },
+          {
+            "id": "d",
+            "text": "Undefined"
+          }
+        ],
+        "correctOptionId": "c",
+        "explanation": "All deviations from the mean are zero."
+      },
+      {
+        "id": "q6",
+        "question": "What denominator is used for population variance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "n"
+          },
+          {
+            "id": "b",
+            "text": "n−1"
+          },
+          {
+            "id": "c",
+            "text": "n+1"
+          },
+          {
+            "id": "d",
+            "text": "√n"
+          }
+        ],
+        "correctOptionId": "a",
+        "explanation": "For the entire population, average the squared deviations over all n values."
+      },
+      {
+        "id": "q7",
+        "question": "Which statistic is generally less sensitive to extreme magnitudes?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Range"
+          },
+          {
+            "id": "b",
+            "text": "Mean"
+          },
+          {
+            "id": "c",
+            "text": "Population variance"
+          },
+          {
+            "id": "d",
+            "text": "Median"
+          }
+        ],
+        "correctOptionId": "d",
+        "explanation": "The median is based on central sorted positions."
+      },
+      {
+        "id": "q8",
+        "question": "If every value is multiplied by 2, what happens to population variance?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It doubles"
+          },
+          {
+            "id": "b",
+            "text": "It becomes four times as large"
+          },
+          {
+            "id": "c",
+            "text": "It stays the same"
+          },
+          {
+            "id": "d",
+            "text": "It becomes half"
+          }
+        ],
+        "correctOptionId": "b",
+        "explanation": "Squared deviations scale by 2² = 4."
+      }
+    ],
+    "tags": [
+      "statistics",
+      "mean",
+      "median",
+      "mode",
+      "variance",
+      "standard deviation",
+      "frequency"
+    ],
+    "estimatedDurationMinutes": 25,
+    "createdAt": "2026-12-14T00:00:00.000Z",
+    "updatedAt": "2026-12-14T00:00:00.000Z"
   }
 ]

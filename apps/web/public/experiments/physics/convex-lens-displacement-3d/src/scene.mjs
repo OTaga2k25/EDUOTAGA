@@ -171,24 +171,16 @@ export function createScene(container, hooks, screenCanvas) {
     const xo = S.lx - S.u, xs = S.lx + S.vs;
     objG.position.set(wx(xo), 0, 0); scrG.position.set(wx(xs), 0, 0);
     // rays: from the object tip through three points on the lens, converging on the (true) image point
-    const tipY = AX + PH.OBJ_H, v = PH.imageDistance(S.f, S.u);
+    const tipY = AX + PH.OBJ_H;
     const lx = wx(S.lx), ox = wx(xo), sx = wx(xs);
     const heights = [4, 0, -4];
     rays.forEach((pair, i) => {
       const a = pair[0], b = pair[1];
       const ly = AX + heights[i];
       a.userData.update([new V3(ox, tipY, 0), new V3(lx, ly, 0)]);
-      let end;
-      if (v === null) {   // virtual image: rays diverge as if from a point behind the object
-        const vv = (S.u * S.f) / (S.u - S.f);           // negative
-        const ix = lx + vv, iy = AX - PH.OBJ_H * vv / S.u;
-        const dx = lx - ix, dy = ly - iy; const k = (sx - lx) / dx;
-        end = new V3(sx, ly + dy * k, 0);
-      } else {
-        const ix = lx + v, iy = AX - PH.OBJ_H * v / S.u;
-        const dx = ix - lx, dy = iy - ly; const k = (sx - lx) / dx;
-        end = new V3(sx, ly + dy * k, 0);
-      }
+      // Paraxial ray transfer: finite for real, virtual and focal-plane objects.
+      const slope = (ly - AX - PH.OBJ_H) / S.u - (ly - AX) / S.f;
+      const end = new V3(sx, ly + slope * (sx - lx), 0);
       b.userData.update([new V3(lx, ly, 0), end]);
       a.visible = b.visible = S.show;
     });

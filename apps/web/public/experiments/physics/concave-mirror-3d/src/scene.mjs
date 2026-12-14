@@ -176,19 +176,16 @@ export function createScene(container, hooks, screenCanvas) {
     const xo = PH.LENS_X - S.u, xs = PH.LENS_X - S.vs;
     objG.position.set(wx(xo), 0, ZO); scrG.position.set(wx(xs), 0, ZS);
     // rays: from the object tip to three points on the mirror, reflected towards the (true) image point
-    const tipY = AX + PH.OBJ_H, v = PH.imageDistance(S.f, S.u);
+    const tipY = AX + PH.OBJ_H;
     const lx = wx(PH.LENS_X), ox = wx(xo), sx = wx(xs);
     const heights = [4, 0, -4];
-    let ix, iy, real = true;
-    if (v !== null) { ix = lx - v; iy = AX - PH.OBJ_H * v / S.u; }
-    else { const vv = (S.u * S.f) / (S.f - S.u); ix = lx + vv; iy = AX + PH.OBJ_H * vv / S.u; real = false; }   // virtual image behind the mirror
     rays.forEach((pair, i) => {
       const a = pair[0], b = pair[1], ly = AX + heights[i];
       a.userData.update([new V3(ox, tipY, ZO), new V3(lx, ly, 0)]);
-      // reflected ray: along (I - L) for a real image, along (L - I) for a virtual one; continue to the screen plane
-      let dx = ix - lx, dy = iy - ly; if (!real) { dx = -dx; dy = -dy; }
-      const k = (sx - lx) / dx, end = new V3(sx, ly + dy * k, ZS);
-      b.userData.update([new V3(lx, ly, 0), k > 0 ? end : new V3(lx - 40, ly + dy * (-40 / dx), ZS)]);
+      // Use distance along the reflected direction; avoid infinite image coordinates at u=f.
+      const slope = (ly - AX - PH.OBJ_H) / S.u - (ly - AX) / S.f;
+      const distance = lx - sx > 0 ? lx - sx : 40;
+      b.userData.update([new V3(lx, ly, 0), new V3(lx - distance, ly + slope * distance, ZS)]);
       a.visible = b.visible = S.show;
     });
   }

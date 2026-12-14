@@ -1,0 +1,6 @@
+(function(root){const M=(function statModel(){
+ function analyze(values){if(!Array.isArray(values)||!values.length||values.some(x=>!Number.isFinite(x)))throw Error("Enter finite data");const sorted=[...values].sort((a,b)=>a-b),n=sorted.length,mean=sorted.reduce((a,b)=>a+b,0)/n,median=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;const counts=new Map();for(const x of sorted)counts.set(x,(counts.get(x)||0)+1);const max=Math.max(...counts.values()),modes=max===1?[]:[...counts].filter(([_,v])=>v===max).map(([x])=>x);const variance=sorted.reduce((a,x)=>a+(x-mean)**2,0)/n;return {sorted,n,mean,median,modes,range:sorted[n-1]-sorted[0],variance,sd:Math.sqrt(variance),counts:[...counts]};}
+ function parse(raw){const s=String(raw).trim();if(!s)return null;const parts=s.split(/[\s,]+/);if(parts.length>30||parts.some(x=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x)))return null;const values=parts.map(Number);return values.every(x=>Number.isFinite(x)&&Math.abs(x)<=100)?values:null;}
+ function check(target,answer){const s=String(answer).trim();return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)&&Math.abs(Number(s)-target)<=.0050000001;}
+ return {analyze,parse,check};
+})();if(typeof module==='object'&&module.exports)module.exports=M;else root.StatsLab=M;})(typeof globalThis==='object'?globalThis:this);

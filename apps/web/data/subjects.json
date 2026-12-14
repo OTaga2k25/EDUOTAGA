@@ -245,5 +245,14 @@
     "categoryId": "mathematics",
     "icon": "sigma",
     "color": "sky"
+  },
+  {
+    "id": "trigonometry",
+    "slug": "trigonometry",
+    "name": "Trigonometry",
+    "description": "Explore angles, radians, unit-circle coordinates and trigonometric functions.",
+    "categoryId": "mathematics",
+    "icon": "sigma",
+    "color": "sky"
   }
 ]

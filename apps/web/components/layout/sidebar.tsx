@@ -16,15 +16,13 @@ import {
   FileText, 
   Bookmark, 
   Trophy, 
-  HelpCircle, Search, X, ArrowUpRight, GraduationCap
+  HelpCircle, Search, X, ArrowUpRight
 } from 'lucide-react';
 
 
 const MAIN_NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/experiments', label: 'Experiments', icon: FlaskConical },
-  // Ultralearn is its own full-screen app; it opens in a new tab so the lab session here stays open.
-  { href: '/ultralearn/index.html', label: 'Ultralearn', icon: GraduationCap, newTab: true },
   { href: '/search', label: 'Search', icon: Search },
   // { href: '/simulations', label: 'Simulations', icon: MonitorPlay },
   { href: '/videos', label: 'Videos (coming soon)', icon: Video },
@@ -130,19 +128,6 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               const Icon = item.icon;
               return (
                 <li key={item.href}>
-                  {'newTab' in item ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener"
-                      onClick={onClose}
-                      className="flex items-center gap-4 rounded-xl px-4 py-3 text-sm text-foreground transition-all hover:bg-black/5 dark:hover:bg-white/5"
-                    >
-                      <Icon className="h-5 w-5" />
-                      {item.label}
-                      <ArrowUpRight className="ml-auto h-4 w-4 opacity-60" aria-label="opens in a new tab" />
-                    </a>
-                  ) : (
                   <Link
                     href={item.href}
                     onClick={onClose}
@@ -156,7 +141,6 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                     <Icon className="h-5 w-5" />
                     {item.label}
                   </Link>
-                  )}
                 </li>
               );
             })}

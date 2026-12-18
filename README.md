@@ -126,3 +126,7 @@ hit Metro/Expo CLI issues, upgrade Node before filing a bug.
 This is an open-source project — issues and PRs welcome. Keep changes
 scoped to one package/app where possible, and update the relevant doc in
 `docs/` alongside any architectural change.
+
+Before you start, read [`CONTRIBUTING.md`](CONTRIBUTING.md): pull the latest
+`main` first, work on a branch, and open a pull request. Never push straight
+to `main`.

@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@eduotaga/types', '@eduotaga/constants', '@eduotaga/utils', '@eduotaga/ui'],
   allowedDevOrigins: ['10.100.81.24'],
 
+  // Ultralearn is a static app in public/ultralearn; /learn is its short address.
+  async redirects() {
+    return [{ source: '/learn', destination: '/ultralearn/index.html', permanent: false }];
+  },
+
   async headers() {
     return [
       {

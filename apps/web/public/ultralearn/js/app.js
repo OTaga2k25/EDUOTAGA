@@ -10,15 +10,21 @@
   let timerId = null;
 
   const save = () => S.save(st);
-  // Inside edu.otaga.in (same-origin frame) labs open in the site; elsewhere on edu.otaga.in in a new tab.
+  // Served by the EDUOTAGA website (at /ultralearn/), labs are on the same site; anywhere else, on edu.otaga.in.
+  // Labs open in a new tab so the sprint in this tab is never lost.
+  const ON_SITE = location.pathname.startsWith('/ultralearn/');
   const SAME_SITE = (() => { try { return window.parent !== window && window.parent.location.host === location.host; } catch (e) { return false; } })();
-  // Inside the site, follow its light/dark switch (it toggles a 'dark' class on <html>).
+  const LAB_BASE = ON_SITE || SAME_SITE ? '' : 'https://edu.otaga.in';
+  // Follow the website's light/dark choice: from the parent page when embedded, else from its saved setting.
   if (SAME_SITE) {
     const root = window.parent.document.documentElement;
     const sync = () => { document.documentElement.dataset.theme = root.classList.contains('dark') ? 'dark' : 'light'; };
     sync(); new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  } else if (ON_SITE) {
+    const sync = () => { let t = null; try { t = localStorage.getItem('eduotaga-theme') || 'light'; } catch (e) {} if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+    sync(); addEventListener('storage', e => { if (e.key === 'eduotaga-theme') sync(); });
   }
-  const labLinks = n => (n.labs || []).map(l => `<a class="btn" href="${SAME_SITE ? '' : 'https://edu.otaga.in'}/experiments/${l.slug}" target="${SAME_SITE ? '_top' : '_blank'}" rel="noopener">${esc(l.title)} \u2197</a>`).join('');
+  const labLinks = n => (n.labs || []).map(l => `<a class="btn" href="${LAB_BASE}/experiments/${l.slug}" target="_blank" rel="noopener">${esc(l.title)} \u2197</a>`).join('');
   const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'today'; };
   const go = v => { if (location.hash.slice(1) === v) render(); else location.hash = v; };
   const tagLabel = t => (C.tags[t] && C.tags[t].label) || t;

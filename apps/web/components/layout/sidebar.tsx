@@ -16,13 +16,14 @@ import {
   FileText, 
   Bookmark, 
   Trophy, 
-  HelpCircle, Search, X, ArrowUpRight
+  HelpCircle, Search, X, ArrowUpRight, GraduationCap
 } from 'lucide-react';
 
 
 const MAIN_NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: Home },
   { href: '/experiments', label: 'Experiments', icon: FlaskConical },
+  { href: '/learn', label: 'Learn', icon: GraduationCap },
   { href: '/search', label: 'Search', icon: Search },
   // { href: '/simulations', label: 'Simulations', icon: MonitorPlay },
   { href: '/videos', label: 'Videos (coming soon)', icon: Video },

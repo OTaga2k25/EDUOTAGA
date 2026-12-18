@@ -42,6 +42,30 @@ git push -u origin feat/short-description
 
 Then open a pull request on GitHub from your branch into `main`.
 
+## How a change reaches edu.otaga.in
+
+```mermaid
+flowchart TD
+    A["Your computer<br/>git commit (saved only on your computer)"] -->|"git push the branch<br/>(your GitHub account, needs Write access)"| B["GitHub: OTaga2k25/EDUOTAGA<br/>branch feat/..., fix/... or docs/..."]
+    B --> C["Pull request opened"]
+    C --> D["Automatic checks<br/>GitHub Actions runs npm test (regression)<br/>Vercel builds a private preview"]
+    D -->|"someone clicks Merge"| E["main branch"]
+    E -->|"Vercel deploys, about 3 minutes"| F["edu.otaga.in is updated"]
+```
+
+1. **Commit:** saves the change on your computer only.
+2. **Push the branch:** sends it to GitHub. Git signs in with your GitHub
+   account (for example through Git Credential Manager), which must have
+   Write access to this repo.
+3. **Open a pull request** from the branch into `main`.
+4. **Automatic checks** run on every pull request: the `regression` tests,
+   and a Vercel preview build that only team members can open.
+5. **Merge:** only this step changes `main`.
+6. **Deploy:** Vercel sees the new `main` and updates edu.otaga.in.
+
+Pushing a branch or opening a pull request never changes the live site.
+Only a merge into `main` does.
+
 ## Branch names
 
 | Prefix  | Use it for                                | Example                           |

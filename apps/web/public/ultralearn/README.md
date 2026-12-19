@@ -53,6 +53,8 @@ Convention used: gamma = b/m (as in MIT 8.03 and French). Some Indian books use 
 - `js/plus.js` - Plus One and Plus Two course: classes, units, NCERT chapters and sections, labs in the 2D and 3D divisions
 - `labs/kit.js`, `labs/kit.css` - shared kit for 2D labs (canvas, sliders, graphs, clock, theme)
 - `labs/<id>.html` - one 2D lab each (first: `motion-graphs.html`)
+- `labs/motion1d.js` - 1D motion engine: bodies in phases (formula, or acceleration as any function of t, x, v), exact events (turn, meet, stop), frames (bank, water, any body), readouts, slope and area tools, and a solver that recovers an unknown parameter
+- `labs/scenes/ch02.js` - Chapter 2 scenes as data: NCERT Fig. 2.1, Examples 2.3 to 2.7, and the benchmarks Irodov 1.1 (raft and motorboat) and 1.10 (braking that depends on speed); tested in `tests/motion1d.test.mjs`
 - `COURSE-PLAN.md` - the divisions, the 2D/3D rule, NCERT source policy and build order
 - `js/sim.js` - damped and driven oscillator simulator (RK4) and resonance curve
 - `js/store.js` - saved progress (localStorage) and the spaced-review scheduler

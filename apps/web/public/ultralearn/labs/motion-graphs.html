@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion graphs: x–t, v–t and a–t · Ultralearn 2D lab</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="kit.css">
+<style>
+#road{height:96px}
+#graphs{height:min(560px,120vw)}
+</style>
+</head>
+<body data-lab="motion-graphs">
+<header class="k-top">
+  <h1>Motion graphs: x–t, v–t and a–t</h1>
+  <p>2D lab · Plus One · NCERT Chapter 2, Motion in a straight line (sections 2.2 to 2.4)</p>
+  <a href="../index.html#course">Back to the course</a>
+</header>
+<main class="k-main">
+  <div class="k-stage">
+    <div class="k-box" id="road" role="img" aria-label="A car on a straight road, with its velocity and acceleration arrows"></div>
+    <div class="k-box" id="graphs" role="img" aria-label="Position, velocity and acceleration against time"></div>
+    <div class="k-key"><span><i style="background:var(--blue2)"></i>your motion</span><span><i style="background:var(--amber)"></i>motion to match</span><span><i style="background:color-mix(in srgb,var(--blue2) 25%,transparent);height:10px"></i>area under v–t = displacement</span></div>
+  </div>
+  <div class="k-side">
+    <section class="k-panel" aria-label="Controls">
+      <h2>Set the motion</h2>
+      <div id="sliders"></div>
+      <div class="k-row">
+        <button class="k-btn primary" id="play">Play</button>
+        <button class="k-btn" id="reset">Back to t = 0</button>
+        <label class="k-row" style="gap:6px;font-size:14px"><input type="checkbox" id="whole" checked> Show the whole graph</label>
+      </div>
+    </section>
+    <section class="k-panel" aria-live="polite">
+      <div class="k-read" id="read"></div>
+    </section>
+    <section class="k-panel">
+      <h2>Challenge: match the motion</h2>
+      <p class="small">An orange x–t graph appears and your own graphs hide. Read its starting value, its starting slope and how it curves, set the sliders, then press Check.</p>
+      <div class="k-row"><button class="k-btn" id="newch">New challenge</button><button class="k-btn primary" id="check" disabled>Check</button></div>
+      <p class="k-msg" id="msg"></p>
+    </section>
+    <section class="k-panel">
+      <h2>What to notice</h2>
+      <p>The slope of the x–t graph at any moment is the velocity then. The slope of the v–t graph is the acceleration.</p>
+      <p>The shaded area under the v–t graph is the displacement. Area below the axis counts as negative.</p>
+      <p>Constant a: v–t is a straight line, and x–t is a parabola, x = x₀ + ut + ½at².</p>
+    </section>
+  </div>
+</main>
+<script src="kit.js"></script>
+<script>
+(function () {
+  const T = 8;                       // seconds shown
+  const p = { x0: 0, u: 4, a: -1 };  // the student's motion
+  let t = 0, target = null, solved = false;
+  const xAt = (q, s) => q.x0 + q.u * s + 0.5 * q.a * s * s;
+  const vAt = (q, s) => q.u + q.a * s;
+  const sample = (q, f, upto) => { const pts = [], n = 160; for (let i = 0; i <= n; i++) { const s = upto * i / n; pts.push([s, f(q, s)]); } return pts; };
+  const fmt = Kit.fmt;
+
+  const box = document.getElementById('sliders');
+  const sl = {
+    x0: Kit.slider(box, { label: 'Start position x₀', min: -20, max: 20, step: 5, value: p.x0, unit: 'm', on: v => set('x0', v) }),
+    u: Kit.slider(box, { label: 'Start velocity u', min: -10, max: 10, step: 1, value: p.u, unit: 'm/s', on: v => set('u', v) }),
+    a: Kit.slider(box, { label: 'Acceleration a', min: -3, max: 3, step: 0.5, value: p.a, unit: 'm/s²', on: v => set('a', v) })
+  };
+  function set(k, v) { p[k] = v; paint(); }
+
+  // Shared y-ranges so the road and the x–t graph use the same scale.
+  function ranges() {
+    const qs = target ? [p, target] : [p];
+    const xs = qs.flatMap(q => sample(q, xAt, T).map(d => d[1]));
+    const vs = qs.flatMap(q => [vAt(q, 0), vAt(q, T)]);
+    const as = qs.map(q => q.a);
+    return { x: Kit.range(xs), v: Kit.range(vs), a: Kit.range(as.concat([-1, 1])) };
+  }
+
+  const road = Kit.canvas(document.getElementById('road'), (ctx, w, h, col) => {
+    const r = ranges(), X = v => 46 + (v - r.x[0]) / (r.x[1] - r.x[0]) * (w - 56);
+    const y = h - 26;
+    ctx.fillStyle = col.rule; ctx.fillRect(0, y, w, 6);
+    ctx.fillStyle = col.mute; ctx.font = '12px Figtree, system-ui, sans-serif'; ctx.textAlign = 'center';
+    for (const v of Kit.ticks(r.x[0], r.x[1], 6)) { ctx.fillRect(X(v) - 0.5, y + 6, 1, 5); ctx.fillText(fmt(v) + ' m', X(v), y + 22); }
+    const x = xAt(p, t), v = vAt(p, t), cx = X(x);
+    // car
+    ctx.fillStyle = col.blue; ctx.beginPath(); ctx.roundRect(cx - 18, y - 22, 36, 16, 5); ctx.fill();
+    ctx.fillStyle = col.ink; ctx.beginPath(); ctx.arc(cx - 10, y - 4, 4, 0, 7); ctx.arc(cx + 10, y - 4, 4, 0, 7); ctx.fill();
+    // arrows: velocity (blue) and acceleration (red), scaled to fit
+    const arrow = (len, yy, c, label) => {
+      if (Math.abs(len) < 0.5) return;
+      ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, yy); ctx.lineTo(cx + len, yy); ctx.stroke();
+      const d = Math.sign(len); ctx.beginPath(); ctx.moveTo(cx + len + d * 8, yy); ctx.lineTo(cx + len, yy - 6); ctx.lineTo(cx + len, yy + 6); ctx.fill();
+      ctx.font = '600 12px Figtree, system-ui, sans-serif'; ctx.textAlign = d > 0 ? 'left' : 'right'; ctx.fillText(label, cx + len + d * 12, yy + 4);
+    };
+    arrow(v * 6, y - 38, col.blue, 'v');
+    arrow(p.a * 14, y - 56, col.red, 'a');
+  });
+
+  const graphs = Kit.canvas(document.getElementById('graphs'), (ctx, w, h, col) => {
+    const r = ranges(), gh = h / 3, hide = target && !solved, upto = hide ? 0 : document.getElementById('whole').checked ? T : t;
+    const tint = 'color-mix(in srgb, ' + col.blue + ' 22%, transparent)';
+    const tg = target ? [{ pts: sample(target, xAt, T), color: col.amber, dash: [7, 5], width: 3 }] : [];
+    Kit.plot(ctx, { x: 0, y: 0, w, h: gh }, { xr: [0, T], yr: r.x, xlabel: 't (s)', ylabel: 'x (m)',
+      series: tg.concat([{ pts: sample(p, xAt, upto), color: col.blue }]), dot: hide ? null : [t, xAt(p, t), col.blue] }, col);
+    Kit.plot(ctx, { x: 0, y: gh, w, h: gh }, { xr: [0, T], yr: r.v, xlabel: 't (s)', ylabel: 'v (m/s)',
+      series: [{ pts: sample(p, vAt, upto), color: col.blue, fill: tint }], dot: hide ? null : [t, vAt(p, t), col.blue] }, col);
+    Kit.plot(ctx, { x: 0, y: 2 * gh, w, h: gh }, { xr: [0, T], yr: r.a, xlabel: 't (s)', ylabel: 'a (m/s²)',
+      series: hide ? [] : [{ pts: [[0, p.a], [upto, p.a]], color: col.red }], dot: hide ? null : [t, p.a, col.red] }, col);
+  });
+
+  const read = document.getElementById('read');
+  function paint() {
+    road.paint(); graphs.paint();
+    const x = xAt(p, t), v = vAt(p, t);
+    read.innerHTML = `<span>time<b>${fmt(t)} s</b></span><span>position x<b>${fmt(x)} m</b></span><span>velocity v<b>${fmt(v)} m/s</b></span><span>displacement<b>${fmt(x - p.x0)} m</b></span><span>distance<b>${fmt(dist(t))} m</b></span>`;
+  }
+  // Distance travelled: displacement split at the moment v = 0, if that happens before t.
+  function dist(s) {
+    const tz = p.a ? -p.u / p.a : -1;
+    if (tz > 0 && tz < s) return Math.abs(xAt(p, tz) - p.x0) + Math.abs(xAt(p, s) - xAt(p, tz));
+    return Math.abs(xAt(p, s) - p.x0);
+  }
+
+  const play = document.getElementById('play');
+  const clk = Kit.clock(dt => { t = Math.min(T, t + dt); if (t >= T) { clk.stop(); play.textContent = 'Play'; } paint(); });
+  play.onclick = () => {
+    if (target && !solved) { msg('Check your answer first: in the challenge you predict from the graph.', 'no'); return; }
+    if (clk.running) { clk.stop(); play.textContent = 'Play'; } else { if (t >= T) t = 0; clk.start(); play.textContent = 'Pause'; }
+  };
+  document.getElementById('reset').onclick = () => { clk.stop(); play.textContent = 'Play'; t = 0; paint(); };
+  document.getElementById('whole').onchange = paint;
+
+  const msgEl = document.getElementById('msg');
+  const msg = (s, k) => { msgEl.textContent = s; msgEl.className = 'k-msg ' + (k || ''); };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  document.getElementById('newch').onclick = () => {
+    clk.stop(); play.textContent = 'Play'; t = 0; solved = false;
+    do target = { x0: pick([-20, -15, -10, -5, 0, 5, 10, 15, 20]), u: pick([-8, -6, -4, -2, 0, 2, 4, 6, 8]), a: pick([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2]) };
+    while (target.u === p.u && target.a === p.a);
+    document.getElementById('check').disabled = false;
+    msg('Match the orange curve.', ''); paint();
+  };
+  document.getElementById('check').onclick = () => {
+    if (!target) return;
+    const bad = [];
+    if (p.x0 !== target.x0) bad.push(p.x0 === -target.x0 && target.x0 ? 'Start position: right size, wrong side of zero. Read where the orange curve crosses t = 0.' : 'Start position: read the orange curve at t = 0.');
+    if (p.u !== target.u) bad.push(p.u === -target.u ? 'Start velocity: right size, wrong sign. Is the curve going up or down at t = 0?' : 'Start velocity: it is the slope of the x–t curve at t = 0.');
+    if (p.a !== target.a) bad.push(p.a === -target.a ? 'Acceleration: wrong sign. A curve that bends upward (like a smile) has a > 0.' : 'Acceleration: look at how fast the slope changes. Try a point: where is the curve flat (v = 0)? Then a = −u/t there.');
+    if (!bad.length) {
+      solved = true; document.getElementById('check').disabled = true;
+      msg('Matched. Press Play to watch the car follow it.', 'ok');
+      Kit.report('solved', { target });
+    } else msg(bad.join(' '), 'no');
+  };
+  paint();
+})();
+</script>
+</body>
+</html>

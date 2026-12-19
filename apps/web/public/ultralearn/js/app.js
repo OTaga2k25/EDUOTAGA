@@ -1,11 +1,11 @@
-// Screens and routing. Views: #today #map #sprint #review #drill #lab
+// Screens and routing. Views: #today #course #labs #map #sprint #review #drill #lab
 {
-  const C = UL.content, S = UL.store, K = UL.check, fmt = K.fmt;
+  const P = UL.plus, C = UL.content, S = UL.store, K = UL.check, fmt = K.fmt;
   const main = document.getElementById('main');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const STEPS = ['Focus', 'Recall', 'See', 'Predict and test', 'Do', 'Explain', 'Wrap up'];
   const PRINC = ['Focus', 'Retrieval', 'See: worked examples', 'Directness', 'Drill and feedback', 'Intuition', 'Retention'];
-  const VIEWS = ['today', 'map', 'sprint', 'review', 'drill', 'lab'];
+  const VIEWS = ['today', 'course', 'labs', 'map', 'sprint', 'review', 'drill', 'lab'];
   let st;
   let timerId = null;
 
@@ -85,12 +85,12 @@
     return `<section class="hero band">
       <div class="hero-in">
         <div class="hero-txt">
-          <p class="kicker">EDUOTAGA Ultralearn \u00b7 BSc Physics and BTech, from Plus One and Plus Two</p>
+          <p class="kicker">EDUOTAGA Ultralearn \u00b7 Plus One and Plus Two Physics, then BSc</p>
           <h1>Learn smarter, in less time</h1>
-          <p class="lede">The full BSc Physics course, the way IIT and MIT teach it, with proven learning methods: focused sprints, recall, worked examples, predictions you test in a simulator, step-checked problems and spaced review.</p>
+          <p class="lede">Every chapter of the NCERT Class 11 and 12 Physics books, with 2D and 3D labs, and proven learning methods: focused sprints, recall, worked examples, predictions you test in a simulator, step-checked problems and spaced review.</p>
           <div class="row">
-            ${st.sprint ? `<button class="btn big light" data-act="resume">Resume: ${esc(C.station(st.sprint.node).title)}</button>` : `<button class="btn big light" data-act="start" data-node="${nid}">Start sprint: ${esc(n.title)}</button>`}
-            <a class="btn big ghost" href="#map">See the map</a>
+            <a class="btn big light" href="#course">Open the course</a>
+            ${st.sprint ? `<button class="btn big ghost" data-act="resume">Resume: ${esc(C.station(st.sprint.node).title)}</button>` : `<a class="btn big ghost" href="#labs">Explore the labs</a>`}
           </div>
         </div>
         <div class="hero-sim" id="hero-sim"></div>
@@ -157,6 +157,77 @@
         ${n.labs ? `<h3>Do it in an EDUOTAGA lab</h3><div class="row labs">${labLinks(n)}</div>` : ''}
       </div>
     </div>`;
+  }
+
+  // ---------- Course: Plus One and Plus Two (NCERT Class 11 and 12) ----------
+  const labHref = l => l.href || (l.where === 'edu' ? `${LAB_BASE}/experiments/${l.id}` : `labs/${l.id}.html`);
+  const readOf = id => st.read[id] || [];
+  const chPct = c => Math.round(readOf(c.id).length / c.sections.length * 100);
+  const dimName = { '2d': '2D labs', '3d': '3D labs' };
+  function labItem(l) {
+    const tags = `<span class="ltag">${l.kind === 'practical' ? 'Practical' : 'Concept'}</span>${l.extra ? '<span class="ltag">Board practical, not in the NCERT book</span>' : ''}`;
+    if (l.status !== 'live') return `<li class="lab-i planned"><span class="lt">${esc(l.title)}</span><span class="ltags">${tags}<span class="ltag soon">Planned</span></span></li>`;
+    const ext = !l.href && l.where === 'edu';
+    return `<li class="lab-i"><a href="${labHref(l)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.title)}${ext ? ' \u2197' : ''}</a><span class="ltags">${tags}</span></li>`;
+  }
+  function vCourse() {
+    const cls = st.ui.cls || 11, K = P.classOf(cls);
+    const sel = P.chapter(st.ui.ch) || P.chapters.find(c => c.cls === cls);
+    return `<section class="band">
+      <div class="wrap">
+        <h1>Plus One and Plus Two Physics</h1>
+        <p class="lede">All 28 chapters of the NCERT books, in the order of the CBSE units. Each chapter has the textbook reading, 2D labs for ideas and graphs, and 3D labs for apparatus and anything that needs depth.</p>
+        <div class="seg" role="group" aria-label="Class">${P.classes.map(k => `<button class="segb${k.cls === cls ? ' on' : ''}" data-act="cls" data-cls="${k.cls}" aria-pressed="${k.cls === cls}"><b>${k.name}</b> <span>${k.sub}</span></button>`).join('')}</div>
+        <div class="units" style="--lc:${K.color}">${K.units.map(u => `<div class="unit">
+          <h2 class="uname"><span>Unit ${u.u}</span>${u.name}</h2>
+          <div class="chs">${u.ch.map(no => {
+            const c = P.chapters.find(x => x.cls === cls && x.no === no), n2 = P.labsFor(c.id, '2d').length, n3 = P.labsFor(c.id, '3d').length, pct = chPct(c);
+            return `<button class="chc${sel && sel.id === c.id ? ' sel' : ''}" data-act="ch" data-ch="${c.id}" aria-pressed="${sel && sel.id === c.id}">
+              <span class="chn">Chapter ${c.no}</span><b>${c.title}</b>
+              <span class="chm"><span>2D \u00b7 ${n2}</span><span>3D \u00b7 ${n3}</span>${pct ? `<span>${pct}% read</span>` : ''}</span>
+              <i class="bar"><i style="width:${pct}%"></i></i></button>`;
+          }).join('')}</div></div>`).join('')}</div>
+      </div>
+    </section>
+    <section class="band alt" id="detail"><div class="wrap">${sel ? chapterDetail(sel) : ''}</div></section>`;
+  }
+  function chapterDetail(c) {
+    const K = P.classOf(c.cls), u = P.unitOf(c), rd = readOf(c.id), book = P.books[c.ncert.slice(0, 5)];
+    const col = dim => { const ls = P.labsFor(c.id, dim); return `<div class="labcol"><h3>${dimName[dim]}</h3>${ls.length ? `<ul class="labl">${ls.map(labItem).join('')}</ul>` : `<p class="mute small">${dim === '3d' ? 'None planned: this chapter works best in 2D.' : 'None yet.'}</p>`}</div>`; };
+    const bsc = (c.bsc || []).map(id => C.station(id)).filter(n => n && n.live);
+    return `<div class="detail">
+      <div>
+        <p class="kicker">${K.name} \u00b7 Unit ${u.u}, ${u.name}</p>
+        <h2>Chapter ${c.no}: ${c.title}</h2>
+        <div class="row"><a class="btn primary" href="${P.ncertUrl(c.ncert)}" target="_blank" rel="noopener">Read the NCERT chapter (PDF) \u2197</a></div>
+        <p class="mute small">${book.title}, chapters ${book.chapters}. Opens the official copy on ncert.nic.in.</p>
+        <h3>Sections <span class="mute small">tick each one when you have read it and can explain it without the book</span></h3>
+        <ul class="checks secs">${c.sections.map((s, i) => `<li><label><input type="checkbox" data-act="readsec" data-ch="${c.id}" data-i="${i}" ${rd.includes(i) ? 'checked' : ''}><span>${esc(s)}</span></label></li>`).join('')}</ul>
+      </div>
+      <div>
+        ${col('2d')}${col('3d')}
+        <h3>Sprints</h3>
+        ${bsc.length ? `<p class="mute small">Chapter sprints are being written. These go one step further, to BSc level:</p><div class="row">${bsc.map(n => `<button class="btn" data-act="start" data-node="${n.id}">${esc(n.title)}</button>`).join('')}</div>` : '<p class="mute small">Sprints for this chapter are being written.</p>'}
+      </div>
+    </div>`;
+  }
+  function vLabs() {
+    const dim = st.ui.dim || '2d', cls = st.ui.lcls || 0;
+    const all = P.labs.filter(l => !cls || l.ch.startsWith('c' + cls));
+    const ls = all.filter(l => l.dim === dim), live = ls.filter(l => l.status === 'live').length;
+    const chs = P.chapters.filter(c => ls.some(l => l.ch === c.id));
+    return `<section class="band">
+      <div class="wrap">
+        <h1>Labs</h1>
+        <p class="lede">Two divisions. <b>2D labs</b> are flat and light, for ideas you see as a graph, a plane diagram or a circuit; they run on any phone. <b>3D labs</b> are for apparatus you handle, as in the board practical exam, and for ideas that need depth, like fields around a wire or a rotating body.</p>
+        <div class="seg" role="group" aria-label="Division">${['2d', '3d'].map(d => { const n = all.filter(l => l.dim === d); return `<button class="segb${d === dim ? ' on' : ''}" data-act="dim" data-dim="${d}" aria-pressed="${d === dim}"><b>${dimName[d]}</b> <span>${n.filter(l => l.status === 'live').length} live \u00b7 ${n.length} in all</span></button>`; }).join('')}</div>
+        <div class="seg small-seg" role="group" aria-label="Class">${[[0, 'Both'], [11, 'Plus One'], [12, 'Plus Two']].map(([k, n]) => `<button class="segb${k === cls ? ' on' : ''}" data-act="lcls" data-cls="${k}" aria-pressed="${k === cls}">${n}</button>`).join('')}</div>
+        <p class="mute">${live} of ${ls.length} ${dimName[dim]} are live. The rest are planned and listed so you can see the whole course.</p>
+        <div class="labgrid">${chs.map(c => `<div class="labch">
+          <h3><span class="mute small">${P.classOf(c.cls).name} \u00b7 Chapter ${c.no}</span><button class="linkb" data-act="ch" data-ch="${c.id}" data-go="course">${c.title}</button></h3>
+          <ul class="labl">${ls.filter(l => l.ch === c.id).map(labItem).join('')}</ul></div>`).join('')}</div>
+      </div>
+    </section>`;
   }
 
   // ---------- Sprint ----------
@@ -408,7 +479,7 @@
     document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
     const due = S.dueCards(st).length, badge = document.getElementById('due-badge');
     if (badge) badge.textContent = due ? String(due) : '';
-    main.innerHTML = { today: vToday, map: vMap, sprint: vSprint, review: vReview, drill: vDrill, lab: vLab }[v]();
+    main.innerHTML = { today: vToday, course: vCourse, labs: vLabs, map: vMap, sprint: vSprint, review: vReview, drill: vDrill, lab: vLab }[v]();
     if (v === 'today') UL.sim.mount(document.getElementById('hero-sim'), { id: 'hero', hero: true, p: { m: 1, k: 25, b: 0.5, F0: 0.5, w: 4.6, x0: 0 } });
     if (v === 'sprint' && st.sprint && st.sprint.step === 3) {
       const n = C.station(st.sprint.node), pr = n.predict[st.sprint.pi], el = document.getElementById('pred-sim');
@@ -440,6 +511,7 @@
   main.addEventListener('change', e => {
     const a = e.target.dataset.act, sp = st.sprint;
     if (a === 'rcget') { const i = +e.target.dataset.i; sp.recall.got = e.target.checked ? [...new Set([...sp.recall.got, i])] : sp.recall.got.filter(x => x !== i); save(); }
+    if (a === 'readsec') { const id = e.target.dataset.ch, i = +e.target.dataset.i, r = readOf(id); st.read[id] = e.target.checked ? [...new Set([...r, i])].sort((x, y) => x - y) : r.filter(x => x !== i); save(); render(); return; }
     if (a === 'choose') { sp.pred[sp.pi].choice = +e.target.dataset.i; save(); const lb = main.querySelector('[data-act=lock]'); if (lb) lb.disabled = false; }
   });
   main.addEventListener('click', e => {
@@ -448,6 +520,10 @@
     const a = el.dataset.act, sp = st.sprint, d = el.dataset;
     const acts = {
       start: () => startSprint(d.node),
+      cls: () => { st.ui.cls = +d.cls; st.ui.ch = null; save(); render(); },
+      ch: () => { st.ui.ch = d.ch; st.ui.cls = P.chapter(d.ch).cls; save(); if (d.go && view() !== d.go) { go(d.go); return; } render(); const dt = document.getElementById('detail'); if (dt) scrollTo({ top: dt.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); },
+      dim: () => { st.ui.dim = d.dim; save(); render(); },
+      lcls: () => { st.ui.lcls = +d.cls; save(); render(); },
       resume: () => go('sprint'),
       sel: () => { st.ui.sel = d.node; save(); render(); const dt = document.getElementById('detail'); if (dt && innerWidth < 900) scrollTo({ top: dt.getBoundingClientRect().top + scrollY, behavior: 'smooth' }); },
       goto: () => { sp.step = +d.step; save(); render(); scrollTo(0, 0); },

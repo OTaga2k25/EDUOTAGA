@@ -186,14 +186,16 @@
     return `<li class="lab-i"><a href="${labHref(l)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(l.title)}${ext ? ' \u2197' : ''}</a><span class="ltags">${tags}</span></li>`;
   }
   function vCourse() {
-    const cls = st.ui.cls || 11, K = P.classOf(cls);
-    const sel = P.chapter(st.ui.ch) || P.chapters.find(c => c.cls === cls);
+    const cls = st.ui.cls ? +st.ui.cls : 0, K = P.classOf(cls);
+    const sel = P.chapter(st.ui.ch) || (cls ? P.chapters.find(c => c.cls === cls) : null);
+    const tabs = [[0, 'Big picture', 'How it all fits'], ...P.classes.map(k => [k.cls, k.name, k.sub])];
     return `<section class="band">
       <div class="wrap">
         <h1>Plus One and Plus Two Physics</h1>
         <p class="lede">All 28 chapters of the NCERT books, in the order of the CBSE units. Each chapter has the textbook reading, 2D labs for ideas and graphs, and 3D labs for apparatus and anything that needs depth.</p>
-        <div class="seg" role="group" aria-label="Class">${P.classes.map(k => `<button class="segb${k.cls === cls ? ' on' : ''}" data-act="cls" data-cls="${k.cls}" aria-pressed="${k.cls === cls}"><b>${k.name}</b> <span>${k.sub}</span></button>`).join('')}</div>
-        <div class="units" style="--lc:${K.color}">${K.units.map(u => `<div class="unit">
+        <div class="seg" role="group" aria-label="View">${tabs.map(([k, n, sub]) => `<button class="segb${k === cls ? ' on' : ''}" data-act="cls" data-cls="${k}" aria-pressed="${k === cls}"><b>${n}</b> <span>${sub}</span></button>`).join('')}</div>
+        ${cls ? '' : bigPicture()}
+        ${!cls ? '' : `<div class="units" style="--lc:${K.color}">${K.units.map(u => `<div class="unit">
           <h2 class="uname"><span>Unit ${u.u}</span>${u.name}</h2>
           <div class="chs">${u.ch.map(no => {
             const c = P.chapters.find(x => x.cls === cls && x.no === no), n2 = P.labsFor(c.id, '2d').length, n3 = P.labsFor(c.id, '3d').length, pct = chPct(c);
@@ -201,10 +203,53 @@
               <span class="chn">Chapter ${c.no}</span><b>${c.title}</b>
               <span class="chm"><span>2D \u00b7 ${n2}</span><span>3D \u00b7 ${n3}</span>${pct ? `<span>${pct}% read</span>` : ''}</span>
               <i class="bar"><i style="width:${pct}%"></i></i></button>`;
-          }).join('')}</div></div>`).join('')}</div>
+          }).join('')}</div></div>`).join('')}</div>`}
       </div>
     </section>
-    <section class="band alt" id="detail"><div class="wrap">${sel ? chapterDetail(sel) : ''}</div></section>`;
+    ${sel ? `<section class="band alt" id="detail"><div class="wrap">${chapterDetail(sel)}</div></section>` : ''}`;
+  }
+  // The big picture: six strands over two years, the bridges between them, the big ideas and the marks.
+  const chTag = id => { const c = P.chapter(id); return `<b>${c.cls}.${c.no}</b> ${esc(c.title)}`; };
+  const chip = id => `<button class="bp-chip" style="--lc:${P.strandOf(id).color}" data-act="ch" data-ch="${id}">${chTag(id)}</button>`;
+  const readPct = ids => { const cs = ids.map(P.chapter), tot = cs.reduce((a, c) => a + c.sections.length, 0); return tot ? Math.round(cs.reduce((a, c) => a + readOf(c.id).length, 0) / tot * 100) : 0; };
+  function bigPicture() {
+    const live = P.labs.filter(l => l.status === 'live').length, all = P.chapters.map(c => c.id);
+    const strand = s => `<div class="bp-strand" style="--lc:${s.color}">
+        <div class="bp-sh"><h3>${s.name}</h3><p>${s.blurb}</p><span class="bp-meta">${s.ch.length} chapters \u00b7 ${readPct(s.ch)}% read</span></div>
+        <ol class="bp-line" style="--n:${s.ch.length}">${s.ch.map(id => { const c = P.chapter(id); return `<li><button class="bp-stop${st.ui.ch === id ? ' sel' : ''}" style="--p:${chPct(c)}%" data-act="ch" data-ch="${id}" aria-label="Chapter ${c.no}, ${esc(c.title)}, ${chPct(c)}% read"><i>${c.no}</i><span>${esc(c.title)}</span></button></li>`; }).join('')}</ol>
+      </div>`;
+    const marks = cls => { const K = P.classOf(cls); return `<div class="bp-mk"><b>${K.name}</b><div class="bp-bar">${P.marks[cls].map((g, i) => `<span style="flex:${g.m}" title="Units ${g.units.join(', ')}: ${g.m} marks"><b>${g.m}</b><small>Unit${g.units.length > 1 ? 's' : ''} ${g.units.length > 1 ? g.units[0] + '\u2013' + g.units[g.units.length - 1] : g.units[0]}</small></span>`).join('')}</div>
+      <ul class="bp-mkl">${P.marks[cls].map(g => `<li><b>${g.m}</b> ${g.units.map(u => K.units.find(x => x.u === u).name).join(', ')}</li>`).join('')}</ul></div>`; };
+    return `<div class="bp">
+      <div class="bp-sum">
+        <div><b>2</b><span>years</span></div><div><b>6</b><span>strands</span></div><div><b>28</b><span>chapters</span></div>
+        <div><b>${live}</b><span>labs live</span></div><div><b>${readPct(all)}%</b><span>of the course read</span></div>
+      </div>
+      <h2>Six strands, two years</h2>
+      <p class="mute">Physics in Plus One and Plus Two is six connected stories. Every chapter sits on one of them. The ring around each chapter fills as you tick its sections. Tap a chapter to open it.</p>
+      ${P.classes.map(K => `<div class="bp-year"><span>${K.name} \u00b7 ${K.sub}</span></div>${P.strands.filter(s => s.cls === K.cls).map(strand).join('')}`).join('')}
+      <h2 class="bp-h">Bridges between the years</h2>
+      <p class="mute">Plus Two reuses Plus One. Knowing where an idea comes back saves you learning it twice. <span class="small">(11.7 means Class 11, Chapter 7.)</span></p>
+      <ul class="bp-bridges">${P.bridges.map(b => `<li><div class="bp-pair">${chip(b.from)}<span class="bp-arrow">\u2193 comes back in</span>${chip(b.to)}</div><p>${b.text}</p></li>`).join('')}</ul>
+      <h2 class="bp-h">Four big ideas</h2>
+      <p class="mute">A few principles do most of the work. When a chapter feels new, look for one of these underneath.</p>
+      <div class="bp-ideas">${P.ideas.map(d => `<div class="bp-idea"><h3>${d.name}</h3><p>${d.text}</p><div class="bp-chips">${d.ch.map(chip).join('')}</div></div>`).join('')}</div>
+      <h2 class="bp-h">Where the marks are</h2>
+      <p class="mute">CBSE board theory paper, 70 marks for each year (2024\u201325 syllabus; check the current year\u2019s). Plan your time to match.</p>
+      <div class="bp-marks">${marks(11)}${marks(12)}</div>
+    </div>`;
+  }
+  function whereFits(c) {
+    const s = P.strandOf(c.id), i = s.ch.indexOf(c.id), prev = s.ch[i - 1], next = s.ch[i + 1];
+    const inB = P.bridges.filter(b => b.to === c.id), outB = P.bridges.filter(b => b.from === c.id), ids = P.ideas.filter(d => d.ch.includes(c.id));
+    return `<div class="fits" style="--lc:${s.color}">
+      <h3>Where this fits</h3>
+      <p><span class="bp-tag">${s.name}</span> chapter ${i + 1} of ${s.ch.length} on this strand.</p>
+      ${prev || next ? `<div class="bp-chips">${prev ? `<span class="mute small">Before:</span>${chip(prev)}` : ''}${next ? `<span class="mute small">Next:</span>${chip(next)}` : ''}</div>` : ''}
+      ${inB.length ? `<p class="fits-h">Builds on</p>${inB.map(b => `<div class="fits-b">${chip(b.from)}<p>${b.text}</p></div>`).join('')}` : ''}
+      ${outB.length ? `<p class="fits-h">Comes back in</p>${outB.map(b => `<div class="fits-b">${chip(b.to)}<p>${b.text}</p></div>`).join('')}` : ''}
+      ${ids.length ? `<p class="fits-h">Big ideas here</p><p>${ids.map(d => `<b>${d.name}</b>`).join(' \u00b7 ')}</p>` : ''}
+    </div>`;
   }
   function chapterDetail(c) {
     const K = P.classOf(c.cls), u = P.unitOf(c), rd = readOf(c.id), book = P.books[c.ncert.slice(0, 5)];
@@ -220,6 +265,7 @@
         <ul class="checks secs">${c.sections.map((s, i) => `<li><label><input type="checkbox" data-act="readsec" data-ch="${c.id}" data-i="${i}" ${rd.includes(i) ? 'checked' : ''}><span>${esc(s)}</span></label></li>`).join('')}</ul>
       </div>
       <div>
+        ${whereFits(c)}
         ${col('2d')}${col('3d')}
         <h3>Sprints</h3>
         ${bsc.length ? `<p class="mute small">Chapter sprints are being written. These go one step further, to BSc level:</p><div class="row">${bsc.map(n => `<button class="btn" data-act="start" data-node="${n.id}">${esc(n.title)}</button>`).join('')}</div>` : '<p class="mute small">Sprints for this chapter are being written.</p>'}
@@ -536,7 +582,7 @@
     const acts = {
       start: () => startSprint(d.node),
       cls: () => { st.ui.cls = +d.cls; st.ui.ch = null; save(); render(); },
-      ch: () => { st.ui.ch = d.ch; st.ui.cls = P.chapter(d.ch).cls; save(); if (d.go && view() !== d.go) { go(d.go); return; } render(); const dt = document.getElementById('detail'); if (dt) scrollTo({ top: dt.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); },
+      ch: () => { st.ui.ch = d.ch; if (+st.ui.cls) st.ui.cls = P.chapter(d.ch).cls; save(); if (d.go && view() !== d.go) { go(d.go); return; } render(); const dt = document.getElementById('detail'); if (dt) scrollTo({ top: dt.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); },
       dim: () => { st.ui.dim = d.dim; save(); render(); },
       lcls: () => { st.ui.lcls = +d.cls; save(); render(); },
       resume: () => go('sprint'),

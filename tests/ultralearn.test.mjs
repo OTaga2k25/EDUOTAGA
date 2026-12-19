@@ -93,3 +93,19 @@ test('every EDUOTAGA physics experiment is placed in the course', () => {
   const dir = new URL('../apps/web/public/experiments/physics/', import.meta.url);
   for (const e of readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) assert.ok(placed.has(e.name), `${e.name} is in plus.js`);
 });
+
+test('big picture: every chapter on exactly one strand; bridges, ideas and marks are consistent', () => {
+  const ids = P.chapters.map(c => c.id), onStrand = P.strands.flatMap(s => Array.from(s.ch));
+  assert.deepStrictEqual([...onStrand].sort(), [...ids].sort(), 'each chapter on one strand, none twice');
+  for (const s of P.strands) for (const id of s.ch) assert.strictEqual(P.chapter(id).cls, s.cls, `${id} is in the year of strand ${s.id}`);
+  for (const b of P.bridges) {
+    assert.ok(P.chapter(b.from) && P.chapter(b.to), `bridge ${b.from} -> ${b.to} uses real chapters`);
+    assert.ok(P.chapter(b.from).cls <= P.chapter(b.to).cls, `bridge ${b.from} -> ${b.to} goes forward`);
+  }
+  for (const d of P.ideas) for (const id of d.ch) assert.ok(P.chapter(id), `idea ${d.name} uses ${id}`);
+  for (const K of P.classes) {
+    const grouped = P.marks[K.cls].flatMap(g => Array.from(g.units));
+    assert.deepStrictEqual(grouped, K.units.map(u => u.u), `Class ${K.cls} marks cover each unit once, in order`);
+    assert.strictEqual(P.marks[K.cls].reduce((a, g) => a + g.m, 0), 70, `Class ${K.cls} marks add up to 70`);
+  }
+});

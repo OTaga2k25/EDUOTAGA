@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion graphs: x–t, v–t and a–t · Ultralearn 2D lab</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit.css">
 <style>
 #road{height:96px}
@@ -13,8 +17,11 @@
 </head>
 <body data-lab="motion-graphs">
 <header class="k-top">
-  <h1>Motion graphs: x–t, v–t and a–t</h1>
-  <p>2D lab · Plus One · NCERT Chapter 2, Motion in a straight line (sections 2.2 to 2.4)</p>
+  <a class="k-brand" href="../index.html#course" aria-label="Ultralearn course"><img class="logo-l" src="../img/logo-light.png" alt="" width="44" height="44"><img class="logo-d" src="../img/logo-dark.png" alt="" width="44" height="44"><span><b>edUOtaga</b><small>Ultralearn</small></span></a>
+  <div class="k-title">
+    <h1>Motion graphs: x–t, v–t and a–t</h1>
+    <p>2D lab · Plus One · NCERT Chapter 2, Motion in a straight line (sections 2.2 to 2.4)</p>
+  </div>
   <a href="../index.html#course">Back to the course</a>
 </header>
 <main class="k-main">
@@ -82,7 +89,7 @@
     const r = ranges(), X = v => 46 + (v - r.x[0]) / (r.x[1] - r.x[0]) * (w - 56);
     const y = h - 26;
     ctx.fillStyle = col.rule; ctx.fillRect(0, y, w, 6);
-    ctx.fillStyle = col.mute; ctx.font = '12px Figtree, system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = col.mute; ctx.font = '12px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
     for (const v of Kit.ticks(r.x[0], r.x[1], 6)) { ctx.fillRect(X(v) - 0.5, y + 6, 1, 5); ctx.fillText(fmt(v) + ' m', X(v), y + 22); }
     const x = xAt(p, t), v = vAt(p, t), cx = X(x);
     // car
@@ -94,7 +101,7 @@
       ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(cx, yy); ctx.lineTo(cx + len, yy); ctx.stroke();
       const d = Math.sign(len); ctx.beginPath(); ctx.moveTo(cx + len + d * 8, yy); ctx.lineTo(cx + len, yy - 6); ctx.lineTo(cx + len, yy + 6); ctx.fill();
-      ctx.font = '600 12px Figtree, system-ui, sans-serif'; ctx.textAlign = d > 0 ? 'left' : 'right'; ctx.fillText(label, cx + len + d * 12, yy + 4);
+      ctx.font = '600 12px Inter, system-ui, sans-serif'; ctx.textAlign = d > 0 ? 'left' : 'right'; ctx.fillText(label, cx + len + d * 12, yy + 4);
     };
     arrow(v * 6, y - 38, col.blue, 'v');
     arrow(p.a * 14, y - 56, col.red, 'a');

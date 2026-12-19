@@ -4,8 +4,8 @@ window.Kit = (function () {
   // Follow the light/dark choice of the EDUOTAGA site (same key the app uses).
   function theme() {
     let t = null;
-    try { t = localStorage.getItem('eduotaga-theme'); } catch (e) {}
-    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    try { t = localStorage.getItem('eduotaga-theme') || 'light'; } catch (e) {}
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
   }
   theme();
   addEventListener('storage', e => { if (e.key === 'eduotaga-theme') { theme(); Kit.redraw(); } });
@@ -89,7 +89,7 @@ window.Kit = (function () {
     const X = v => x + L + (v - o.xr[0]) / (o.xr[1] - o.xr[0]) * pw;
     const Y = v => y + T + ph - (v - o.yr[0]) / (o.yr[1] - o.yr[0]) * ph;
     ctx.save();
-    ctx.font = '12px Figtree, system-ui, sans-serif';
+    ctx.font = '12px Inter, system-ui, sans-serif';
     ctx.lineWidth = 1;
     ctx.fillStyle = col.mute; ctx.strokeStyle = col.rule;
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
@@ -100,7 +100,7 @@ window.Kit = (function () {
     ctx.strokeStyle = col.ink; ctx.lineWidth = 1.5;
     const y0 = Math.min(Math.max(0, o.yr[0]), o.yr[1]);
     ctx.beginPath(); ctx.moveTo(x + L, Y(y0)); ctx.lineTo(x + L + pw, Y(y0)); ctx.moveTo(x + L, y + T); ctx.lineTo(x + L, y + T + ph); ctx.stroke();
-    ctx.fillStyle = col.ink; ctx.font = '600 13px Figtree, system-ui, sans-serif';
+    ctx.fillStyle = col.ink; ctx.font = '600 13px Inter, system-ui, sans-serif';
     ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(o.ylabel || '', x + L + 6, y + T);
     ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(o.xlabel || '', x + L + pw, Y(y0) - 4);
     ctx.beginPath(); ctx.rect(x + L, y + T, pw, ph); ctx.clip();

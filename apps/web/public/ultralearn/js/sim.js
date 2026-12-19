@@ -97,7 +97,7 @@ window.UL = window.UL || {};
         const fl = Math.cos(p.w * s.t) * Math.min(60, bw * 1.2), ay = cy - bw / 2 - 14;
         g.strokeStyle = fc; g.fillStyle = fc; g.lineWidth = 3; g.beginPath(); g.moveTo(bx, ay); g.lineTo(bx + fl, ay); g.stroke();
         if (Math.abs(fl) > 6) { const d = Math.sign(fl); g.beginPath(); g.moveTo(bx + fl + d * 8, ay); g.lineTo(bx + fl - d * 2, ay - 6); g.lineTo(bx + fl - d * 2, ay + 6); g.fill(); }
-        if (!cfg.hero) { g.font = '13px Figtree, system-ui, sans-serif'; g.fillText('force', Math.min(sw - 40, bx + 34), ay - 8); }
+        if (!cfg.hero) { g.font = '13px Inter, system-ui, sans-serif'; g.fillText('force', Math.min(sw - 40, bx + 34), ay - 8); }
       }
       // trace
       let yr = 0.2; for (const [, x] of s.trace) yr = Math.max(yr, Math.abs(x) * 1.15);
@@ -112,7 +112,7 @@ window.UL = window.UL || {};
       s.trace.forEach(([t, x], i) => i ? g.lineTo(X(t), Y(x)) : g.moveTo(X(t), Y(x)));
       g.stroke();
       if (!cfg.hero) {
-        g.fillStyle = mute; g.font = '13px Figtree, system-ui, sans-serif';
+        g.fillStyle = mute; g.font = '13px Inter, system-ui, sans-serif';
         g.fillText('position x', tx + 4, ty + 14);
         if (p.F0 > 0) g.fillText('- - force', tx + 4, ty + 30);
         g.fillText('last 8 s \u2192 now', tx + tw - 100, ty + th - 4);
@@ -129,7 +129,7 @@ window.UL = window.UL || {};
       amax = Math.min(amax, 5) * 1.1 || 1;
       const X = w => L + pw * w / wmax, Y = a => 10 + ph * (1 - Math.min(a, amax) / amax);
       g.strokeStyle = mute; g.lineWidth = 1; g.beginPath(); g.moveTo(L, 10); g.lineTo(L, 10 + ph); g.lineTo(L + pw, 10 + ph); g.stroke();
-      g.fillStyle = mute; g.font = '13px Figtree, system-ui, sans-serif';
+      g.fillStyle = mute; g.font = '13px Inter, system-ui, sans-serif';
       g.fillText('\u03c9 (rad/s)', L + pw - 64, H - 6); g.fillText('A (m)', 4, 22);
       for (const w of [0, 5, 10, 15]) g.fillText(String(w), X(w) - 4, 10 + ph + 16);
       g.fillText(fmt(amax / 1.1), 2, 40);

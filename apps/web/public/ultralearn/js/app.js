@@ -22,7 +22,22 @@
     sync(); new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
   } else if (ON_SITE) {
     const sync = () => { let t = null; try { t = localStorage.getItem('eduotaga-theme') || 'light'; } catch (e) {} if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
-    sync(); addEventListener('storage', e => { if (e.key === 'eduotaga-theme') sync(); });
+    sync(); addEventListener('storage', e => { if (e.key === 'eduotaga-theme') { sync(); toggleSync(); } });
+  }
+  // The logo goes to the EDUOTAGA home page; the light/dark switch saves the same setting the site uses.
+  const home = document.getElementById('home'), tgl = document.getElementById('tgl');
+  if (home && !ON_SITE && !SAME_SITE) home.href = 'https://edu.otaga.in/';
+  const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  function toggleSync() { if (tgl) tgl.setAttribute('aria-checked', String(isDark())); }
+  if (tgl && !SAME_SITE) {
+    tgl.hidden = false; toggleSync();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', toggleSync);
+    tgl.addEventListener('click', () => {
+      const t = isDark() ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('eduotaga-theme', t); } catch (e) {}
+      toggleSync();
+    });
   }
   const labLinks = n => (n.labs || []).map(l => `<a class="btn" href="${LAB_BASE}/experiments/${l.slug}" target="_blank" rel="noopener">${esc(l.title)} \u2197</a>`).join('');
   const view = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'today'; };

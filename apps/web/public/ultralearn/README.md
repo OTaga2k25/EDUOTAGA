@@ -46,7 +46,8 @@ Convention used: gamma = b/m (as in MIT 8.03 and French). Some Indian books use 
 ## Files
 
 - `index.html` - shell, loads scripts in order
-- `css/app.css` - styles
+- `css/app.css` - styles, in the EDUOTAGA site look (cream paper, black outlines, hard shadows, Inter; dark mode follows the site's `eduotaga-theme` setting)
+- `img/` - small copies of the OTAGA logo (light and dark marks) and the site icon
 - `js/check.js` - number parser and answer checker (no eval)
 - `js/content.js` - BSc map, stations, problem generators, mistake tags
 - `js/plus.js` - Plus One and Plus Two course: classes, units, NCERT chapters and sections, labs in the 2D and 3D divisions

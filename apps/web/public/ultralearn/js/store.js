@@ -3,7 +3,7 @@ window.UL = window.UL || {};
 (function () {
   const KEY = 'eduotaga-ultralearn-v1';
   const DAY = 864e5;
-  const fresh = () => ({ v: 1, nodes: {}, tags: {}, cards: {}, focus: [], lab: [], notes: [], sprint: null, drill: null, review: null, ui: {} });
+  const fresh = () => ({ v: 1, nodes: {}, tags: {}, cards: {}, focus: [], lab: [], read: {}, notes: [], sprint: null, drill: null, review: null, ui: {} });
 
   function load() {
     try {

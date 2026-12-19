@@ -1,13 +1,14 @@
 # EDUOTAGA Ultralearn: project notes
 
-An app for Plus One / Plus Two (Class 11-12) students to get a head start on
-first-year university physics, using Scott H. Young's ultralearning method.
+An app for Plus One / Plus Two (Class 11-12) students, using Scott H. Young's ultralearning method.
+First it covers Plus One and Plus Two Physics chapter by chapter from the NCERT books, with 2D and 3D labs
+(see COURSE-PLAN.md); then it gives a head start on first-year university physics (the BSc map).
 
 ## Decisions (December 2026)
 
 | Topic | Decision | Later |
 |---|---|---|
-| Subject | BSc Physics first | BSc Computer Science next (code runs and is auto-tested in the browser, e.g. Pyodide) |
+| Subject | Plus One and Plus Two Physics (NCERT, all 28 chapters), then BSc Physics | BSc Computer Science next (code runs and is auto-tested in the browser, e.g. Pyodide) |
 | Platform | Offline web app (plain HTML/CSS/JS, no build step) | React Native Android app (reuse `js/content.js` and `js/check.js` as-is) |
 | Syllabus | IIT + MIT blend, see "Syllabus study" below | Keep checking against the official JAM syllabus PDF |
 | Language | English | Malayalam, Hindi (content strings live only in `js/content.js`) |
@@ -47,12 +48,18 @@ Convention used: gamma = b/m (as in MIT 8.03 and French). Some Indian books use 
 - `index.html` - shell, loads scripts in order
 - `css/app.css` - styles
 - `js/check.js` - number parser and answer checker (no eval)
-- `js/content.js` - map, stations, problem generators, mistake tags (all content lives here)
+- `js/content.js` - BSc map, stations, problem generators, mistake tags
+- `js/plus.js` - Plus One and Plus Two course: classes, units, NCERT chapters and sections, labs in the 2D and 3D divisions
+- `labs/kit.js`, `labs/kit.css` - shared kit for 2D labs (canvas, sliders, graphs, clock, theme)
+- `labs/<id>.html` - one 2D lab each (first: `motion-graphs.html`)
+- `COURSE-PLAN.md` - the divisions, the 2D/3D rule, NCERT source policy and build order
 - `js/sim.js` - damped and driven oscillator simulator (RK4) and resonance curve
 - `js/store.js` - saved progress (localStorage) and the spaced-review scheduler
-- `js/app.js` - screens and routing (#today, #map, #sprint, #review, #drill, #lab)
+- `js/app.js` - screens and routing (#today, #course, #labs, #map, #sprint, #review, #drill, #lab)
 
 ## Next steps
+
+See COURSE-PLAN.md for the Plus One and Plus Two build order. For the BSc map:
 
 1. Have a physics teacher check every station's content and answers
 2. Add the next stations: coupled oscillators and normal modes, then waves on a string

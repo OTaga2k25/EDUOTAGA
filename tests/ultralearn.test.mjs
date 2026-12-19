@@ -1,16 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 // Load the Ultralearn scripts the way the browser does: classic scripts sharing window.UL.
 const ctx = { matchMedia: () => ({ matches: false }), console, Math };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ['check', 'content', 'store']) {
+for (const f of ['check', 'content', 'plus', 'store']) {
   vm.runInContext(readFileSync(new URL(`../apps/web/public/ultralearn/js/${f}.js`, import.meta.url), 'utf8'), ctx, { filename: f + '.js' });
 }
-const { check: K, content: C } = ctx.UL;
+const { check: K, content: C, plus: P } = ctx.UL;
 
 test('answer parser reads the formats students type', () => {
   const cases = [['0.05', 0.05], ['5e-2', 0.05], ['5×10^-2', 0.05], ['5x10^-2', 0.05], ['2*pi/20', Math.PI / 10],
@@ -49,4 +49,47 @@ test('station lab links point at experiments that exist', () => {
     const html = readFileSync(new URL(`../apps/web/public/experiments/physics/${l.slug}/index.html`, import.meta.url), 'utf8');
     assert.ok(html.length > 0, l.slug);
   }
+});
+
+test('Plus One and Plus Two course covers all 28 NCERT chapters, each in one unit', () => {
+  for (const cls of [11, 12]) {
+    const chs = P.chapters.filter(c => c.cls === cls);
+    assert.deepEqual(Array.from(chs, c => c.no), Array.from({ length: 14 }, (_, i) => i + 1), `class ${cls} chapters 1-14`);
+    const inUnits = Array.from(P.classOf(cls).units.flatMap(u => u.ch)).sort((a, b) => a - b);
+    assert.deepEqual(inUnits, Array.from(chs, c => c.no), `class ${cls}: every chapter in exactly one unit`);
+    for (const c of chs) {
+      const book = (cls === 11 ? 'keph' : 'leph') + (c.no <= (cls === 11 ? 7 : 8) ? '1' : '2');
+      const n = cls === 11 ? (c.no <= 7 ? c.no : c.no - 7) : (c.no <= 8 ? c.no : c.no - 8);
+      assert.equal(c.ncert, book + String(n).padStart(2, '0'), `${c.id} NCERT file code`);
+      assert.ok(P.books[c.ncert.slice(0, 5)], `${c.id} book`);
+      assert.ok(c.sections.length >= 4, `${c.id} has sections`);
+      c.sections.forEach((s, i) => assert.ok(s.startsWith(`${c.no}.${i + 1} `), `${c.id} section ${i + 1} numbered: ${s}`));
+      for (const id of c.bsc || []) assert.ok(C.station(id), `${c.id} links to BSc station ${id}`);
+    }
+  }
+});
+
+test('every lab sits in one division and every live lab opens a file that exists', () => {
+  const ids = new Set();
+  for (const l of P.labs) {
+    assert.ok(!ids.has(l.id), `lab id ${l.id} is unique`); ids.add(l.id);
+    assert.ok(P.chapter(l.ch), `${l.id}: chapter ${l.ch}`);
+    assert.ok(['2d', '3d'].includes(l.dim), `${l.id}: division`);
+    assert.ok(['concept', 'practical'].includes(l.kind) && ['edu', 'ul'].includes(l.where) && ['live', 'planned'].includes(l.status), l.id);
+    if (l.status !== 'live' || l.href) continue;
+    const path = l.where === 'edu' ? `../apps/web/public/experiments/physics/${l.id}/index.html` : `../apps/web/public/ultralearn/labs/${l.id}.html`;
+    assert.ok(existsSync(new URL(path, import.meta.url)), `${l.id}: ${path}`);
+    if (l.where === 'edu') {
+      const dir = new URL(`../apps/web/public/experiments/physics/${l.id}/`, import.meta.url);
+      const src = readdirSync(dir, { recursive: true }).filter(f => /\.(html|js|mjs)$/.test(f)).map(f => readFileSync(new URL(String(f).replace(/\\/g, '/'), dir), 'utf8')).join('\n');
+      const uses3d = /THREE\.|three(\.module|\.min)?\.js|from ['"]three/.test(src);
+      assert.equal(uses3d, l.dim === '3d', `${l.id}: division matches whether the lab uses three.js`);
+    }
+  }
+});
+
+test('every EDUOTAGA physics experiment is placed in the course', () => {
+  const placed = new Set(P.labs.map(l => l.id));
+  const dir = new URL('../apps/web/public/experiments/physics/', import.meta.url);
+  for (const e of readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) assert.ok(placed.has(e.name), `${e.name} is in plus.js`);
 });

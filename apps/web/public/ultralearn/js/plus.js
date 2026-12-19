@@ -191,10 +191,62 @@ window.UL = window.UL || {};
     L('c12-14', 'logic-gates-truth-tables', 'Logic gates: truth tables with ICs', '2d', 'practical', 'edu', 'live', { extra: true })
   ];
 
+  // ---------- The big picture: how the 28 chapters hang together ----------
+  // Strands: the six lines of physics the two years are made of. Every chapter sits on exactly one.
+  const strands = [
+    { id: 'mech', cls: 11, name: 'Motion and forces', color: '#2563eb',
+      blurb: 'How things move and why: measure it, describe it, then explain it with forces, energy and momentum. Everything else in the course leans on this.',
+      ch: ['c11-01', 'c11-02', 'c11-03', 'c11-04', 'c11-05', 'c11-06', 'c11-07'] },
+    { id: 'matter', cls: 11, name: 'Matter and heat', color: '#ea580c',
+      blurb: 'Solids stretch, fluids flow, and heat moves energy around. Kinetic theory explains it all with molecules in motion.',
+      ch: ['c11-08', 'c11-09', 'c11-10', 'c11-11', 'c11-12'] },
+    { id: 'waves', cls: 11, name: 'Oscillations and waves', color: '#9333ea',
+      blurb: 'Anything that swings back and forth, and how that swing travels as a wave. The maths here returns for AC circuits, light and atoms.',
+      ch: ['c11-13', 'c11-14'] },
+    { id: 'em', cls: 12, name: 'Electricity and magnetism', color: '#16a34a',
+      blurb: 'Charges make fields, moving charges make magnetism, and changing magnetism makes current. The biggest strand in Plus Two.',
+      ch: ['c12-01', 'c12-02', 'c12-03', 'c12-04', 'c12-05', 'c12-06', 'c12-07'] },
+    { id: 'light', cls: 12, name: 'Light', color: '#ca8a04',
+      blurb: 'Light is an electromagnetic wave. Rays explain mirrors, lenses and instruments; waves explain interference and diffraction.',
+      ch: ['c12-08', 'c12-09', 'c12-10'] },
+    { id: 'modern', cls: 12, name: 'Modern physics', color: '#db2777',
+      blurb: 'Light comes in photons, matter behaves like waves, and the atom has a nucleus. Ends with the semiconductors inside every phone.',
+      ch: ['c12-11', 'c12-12', 'c12-13', 'c12-14'] }
+  ];
+  // Bridges: a Plus One idea that comes back in Plus Two (or a strand that feeds another).
+  const bridges = [
+    { from: 'c11-07', to: 'c12-01', text: 'Coulomb\u2019s law is Newton\u2019s law of gravitation with charge in place of mass: the same inverse-square shape.' },
+    { from: 'c11-05', to: 'c12-02', text: 'Electric potential is potential energy per unit charge, and the work-energy ideas carry over unchanged.' },
+    { from: 'c11-03', to: 'c12-04', text: 'A charge in a magnetic field moves in a circle; it is uniform circular motion with the magnetic force as the centripetal force.' },
+    { from: 'c11-06', to: 'c12-04', text: 'Torque on a current loop and the magnetic dipole use the torque and rotation ideas from systems of particles.' },
+    { from: 'c11-13', to: 'c12-07', text: 'An AC voltage is the same sine curve as simple harmonic motion, and phasors are the reference circle of section 13.4 used again.' },
+    { from: 'c11-14', to: 'c12-08', text: 'Electromagnetic waves are travelling waves like those in Chapter 14, made of electric and magnetic fields.' },
+    { from: 'c11-14', to: 'c12-10', text: 'Interference and diffraction of light are superposition of waves, met first with strings and sound.' },
+    { from: 'c11-12', to: 'c12-03', text: 'Drift of electrons in a wire uses the same picture of many particles in random motion as kinetic theory.' },
+    { from: 'c11-05', to: 'c12-12', text: 'The Bohr model adds circular motion and energy conservation, then quantises them.' }
+  ];
+  // Big ideas: the few principles that run through the whole course.
+  const ideas = [
+    { name: 'Conservation', text: 'Some quantities never change in a closed system: energy, momentum, angular momentum and charge. Most hard problems get easy once you spot which one is conserved.',
+      ch: ['c11-04', 'c11-05', 'c11-06', 'c11-11', 'c12-01', 'c12-03', 'c12-06', 'c12-13'] },
+    { name: 'Fields', text: 'A mass, a charge or a current changes the space around it, and other objects feel that field. Gravity, electric and magnetic fields share one way of thinking.',
+      ch: ['c11-07', 'c12-01', 'c12-02', 'c12-04', 'c12-05', 'c12-06'] },
+    { name: 'Oscillations and waves', text: 'Springs, pendulums, AC circuits, sound and light all obey the same equations. Learn them once in Plus One and reuse them in Plus Two.',
+      ch: ['c11-13', 'c11-14', 'c12-07', 'c12-08', 'c12-10'] },
+    { name: 'Models of matter', text: 'What things are made of, from molecules in a gas to electrons, nuclei and photons, and how a good model predicts what we measure.',
+      ch: ['c11-12', 'c12-03', 'c12-11', 'c12-12', 'c12-13', 'c12-14'] }
+  ];
+  // CBSE theory paper marks (out of 70) by unit group, 2024-25 syllabus. Check each year's syllabus.
+  const marks = {
+    11: [{ units: ['I', 'II', 'III'], m: 23 }, { units: ['IV', 'V', 'VI'], m: 17 }, { units: ['VII', 'VIII', 'IX'], m: 20 }, { units: ['X'], m: 10 }],
+    12: [{ units: ['I', 'II'], m: 16 }, { units: ['III', 'IV'], m: 17 }, { units: ['V', 'VI'], m: 18 }, { units: ['VII', 'VIII'], m: 12 }, { units: ['IX'], m: 7 }]
+  };
+  const strandOf = id => strands.find(s => s.ch.includes(id)) || null;
+
   const chapter = id => chapters.find(c => c.id === id) || null;
   const labsFor = (id, dim) => labs.filter(l => l.ch === id && (!dim || l.dim === dim));
   const unitOf = c => classes.find(k => k.cls === c.cls).units.find(u => u.ch.includes(c.no));
   const classOf = cls => classes.find(k => k.cls === cls);
 
-  UL.plus = { books, classes, chapters, labs, chapter, labsFor, unitOf, classOf, ncertUrl };
+  UL.plus = { books, classes, chapters, labs, chapter, labsFor, unitOf, classOf, ncertUrl, strands, bridges, ideas, marks, strandOf };
 })();

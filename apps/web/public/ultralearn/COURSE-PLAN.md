@@ -41,6 +41,15 @@ All 31 existing EDUOTAGA physics experiments are placed in a chapter (a test che
 division matches whether it really uses three.js). Three Plus Two labs (Zener diode, transistor, logic gates)
 are marked "board practical, not in the NCERT book": the rationalised NCERT edition dropped those topics.
 
+## The big picture
+
+The Course page opens on **Big picture**, so a student sees how the whole two years fit before diving into a chapter. It lives in `js/plus.js` (`strands`, `bridges`, `ideas`, `marks`) and is tested so every chapter stays on exactly one strand.
+
+- **Six strands**: Motion and forces (11.1-11.7), Matter and heat (11.8-11.12), Oscillations and waves (11.13-11.14), Electricity and magnetism (12.1-12.7), Light (12.8-12.10), Modern physics (12.11-12.14). Each chapter is a stop whose ring fills as sections are ticked.
+- **Bridges**: where a Plus One idea comes back in Plus Two (gravitation to Coulomb's law, SHM to AC, waves to light, and so on). Shown again on each chapter as "Builds on" and "Comes back in".
+- **Four big ideas**: conservation, fields, oscillations and waves, models of matter.
+- **Where the marks are**: CBSE theory marks per unit group (2024-25). Check against each year's syllabus.
+
 ## NCERT textbooks
 
 - Linked, not copied. Each chapter opens the official PDF on ncert.nic.in (`P.ncertUrl`). The PDFs are NCERT
